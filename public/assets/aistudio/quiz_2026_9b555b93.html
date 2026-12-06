@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Философия Quiz 2026 — Оқу тренажері</title>
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-2: #f9f8f4;
+      --ink: #1e1e32;
+      --ink-muted: #66657a;
+      --ink-soft: #878699;
+      --border: #e4e2dc;
+      --border-strong: #d1ced8;
+      --accent: #5448a8;
+      --accent-hover: #42378f;
+      --accent-soft: #eeecfa;
+      --accent-ring: rgba(84, 72, 168, 0.22);
+      --ok: #1f6b49;
+      --ok-bg: #eaf7f0;
+      --ok-border: #78be9b;
+      --bad: #a12d3a;
+      --bad-bg: #fff1f2;
+      --bad-border: #e0929a;
+      --warn: #9a5b08;
+      --warn-bg: #fff8e7;
+      --warn-border: #e9c275;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 14px 44px rgba(30, 30, 50, 0.06);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent-ring);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #5448a8, #7064c9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(84, 72, 168, 0.25);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #eae8e1;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(30, 30, 50, 0.06);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 36px 0 44px;
+    }
+
+    /* Home / Setup Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      margin: 12px 0 16px;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 480px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric-box b {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .quick-stats {
+      margin-top: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #dcd7f5;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #413885;
+    }
+
+    .quick-stats button {
+      border: 0;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 23px;
+      letter-spacing: -0.03em;
+      margin: 8px 0 6px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+
+    .field {
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 0 14px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    select:focus { border-color: var(--accent); }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 48px;
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.08s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #eceaf5; color: #3c347a; }
+    .btn-secondary:hover { background: #e1ddf0; }
+    .btn-ghost { background: transparent; color: var(--ink-muted); }
+    .btn-ghost:hover { background: #efeee9; color: var(--ink); }
+    .btn-danger { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+    .btn-full { width: 100%; margin-top: 6px; }
+
+    .note-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Quiz View */
+    .quiz-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .pill.timer {
+      background: #efeee9;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.timer.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .pill.timer.danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid var(--bad-border);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e3e1eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5448a8, #7b6fd4);
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-size: clamp(20px, 2.8vw, 27px);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      overflow-wrap: anywhere;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      padding: 13px 14px;
+      min-height: 54px;
+      line-height: 1.45;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .choice:not(:disabled):hover {
+      border-color: #9388d9;
+      background: #faf9ff;
+    }
+
+    .choice-key {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1eff7;
+      color: #5a528f;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .choice.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .choice.correct .choice-key {
+      background: #c8ebd8;
+      color: var(--ok);
+    }
+
+    .choice.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .choice.wrong .choice-key {
+      background: #f5cfd3;
+      color: var(--bad);
+    }
+
+    .choice:disabled { cursor: default; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .feedback.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: var(--bad-border);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* End View */
+    .end-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .end-hero {
+      text-align: center;
+    }
+
+    .score-ring {
+      width: 136px;
+      height: 136px;
+      margin: 18px auto;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 10px solid #d7d1f3;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .end-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .end-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .end-stat b { display: block; font-size: 19px; }
+    .end-stat span { font-size: 12px; color: var(--ink-muted); }
+
+    .end-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .review-section {
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .review-item {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .review-item b { display: block; margin-bottom: 4px; }
+    .review-item p { margin: 3px 0; color: var(--ink-muted); }
+    .review-item .ok { color: var(--ok); font-weight: 600; }
+    .review-item .no { color: var(--bad); font-weight: 600; }
+
+    /* Stats View */
+    .stats-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .stats-head h1 {
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      margin: 6px 0 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+    }
+
+    .kpi-card b {
+      display: block;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .stats-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .block-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .block-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: #eceaf3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-val {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .history-item-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .history-item-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .history-badge {
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 35, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-box h3 { margin: 0 0 8px; font-size: 19px; }
+    .modal-box p { margin: 0 0 20px; font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding: 16px 0 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .home-grid, .stats-columns { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .shell { padding: 0 16px; }
+      .topbar { height: auto; padding: 12px 0; flex-wrap: wrap; }
+      .card { padding: 20px; }
+      .split-2, .end-stats-grid { grid-template-columns: 1fr; }
+      .metrics-row { gap: 8px; }
+      .metric-box { padding: 12px; }
+      .metric-box b { font-size: 20px; }
+      .quiz-actions { flex-wrap: wrap; }
+      .quiz-actions .btn-primary { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Ψ</div>
+        <span>Философия Quiz 2026</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Негізгі мәзір">
+        <button id="nav-setup" class="nav-tab active" type="button">Тест тапсыру</button>
+        <button id="nav-stats" class="nav-tab" type="button">Статистика</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- SETUP / HOME -->
+      <section id="view-setup" class="home-grid">
+        <div class="hero">
+          <div class="eyebrow">Философия 2026 · Оқу тренажері</div>
+          <h1>Біліміңді<br>сынап көр.</h1>
+          <p>3 блоктағы 397 сұрақты блок бойынша немесе аралас күйде тапсыр. Уақыт шектеуін баптап, нәтижелер тарихын бақыла.</p>
+
+          <div class="metrics-row">
+            <div class="metric-box"><b>397</b><span>барлық сұрақ</span></div>
+            <div class="metric-box"><b>3</b><span>оқу блогы</span></div>
+            <div class="metric-box"><b id="home-best-pct">—</b><span>үздік нәтиже</span></div>
+          </div>
+
+          <div id="quick-stats-bar" class="quick-stats" hidden>
+            <span id="quick-stats-text"></span>
+            <button id="quick-stats-btn" type="button">Толығырақ →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Дайындық</div>
+          <h2>Тестті баптау</h2>
+          <p class="card-sub">Тест нөмірін, сұрақ санын және уақыт режимін таңда.</p>
+
+          <label class="field">
+            <span class="field-label">Тестті таңдау</span>
+            <select id="block-select">
+              <option value="all">Барлық блок · 397 сұрақ</option>
+              <option value="1">1-блок · 130 сұрақ</option>
+              <option value="2">2-блок · 133 сұрақ</option>
+              <option value="3">3-блок · 134 сұрақ</option>
+            </select>
+          </label>
+
+          <div class="split-2">
+            <label class="field">
+              <span class="field-label">Сұрақ саны</span>
+              <select id="count-select">
+                <option value="10">10 сұрақ</option>
+                <option value="15">15 сұрақ</option>
+                <option value="20" selected>20 сұрақ</option>
+                <option value="50">50 сұрақ</option>
+                <option value="all">Барлығы</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Уақыт шектеуі</span>
+              <select id="timer-select">
+                <option value="none">Таймерсіз (еркін)</option>
+                <option value="q30" selected>Әр сұраққа 30 сек</option>
+                <option value="q45">Әр сұраққа 45 сек</option>
+                <option value="t5">Жалпы 5 минут</option>
+                <option value="t10">Жалпы 10 минут</option>
+                <option value="t20">Жалпы 20 минут</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="start-btn" class="btn btn-primary btn-full" type="button">Ойынды бастау →</button>
+
+          <div class="note-box">
+            <b>Кеңес:</b> Әр ойында сұрақтар мен жауап нұсқалары араласады. Пернетақтадан <b>1–5</b> батырмаларымен жауап беруге болады.
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="view-quiz" class="quiz-wrap" hidden>
+        <div class="quiz-hud">
+          <div class="hud-left">
+            <span id="hud-progress">Сұрақ 1 / 20</span>
+          </div>
+          <div class="hud-right">
+            <span id="hud-timer" class="pill timer" hidden>00:30</span>
+            <span id="hud-score" class="pill">0 ұпай</span>
+            <button id="quit-btn" class="btn btn-ghost" style="min-height:34px;padding:6px 10px;font-size:12px;" type="button">Шығу</button>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Ойын барысы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="card">
+          <div class="q-meta">
+            <span id="q-block-tag" class="pill">1-тест</span>
+            <span id="q-num-tag" style="font-size:12px;color:var(--ink-soft);font-weight:600;"></span>
+          </div>
+          <h2 id="q-prompt" class="q-title"></h2>
+          <div id="q-choices" class="choices" role="group" aria-label="Жауап нұсқалары"></div>
+          <div id="q-feedback" class="feedback" aria-live="polite" hidden></div>
+
+          <div class="quiz-actions">
+            <button id="skip-btn" class="btn btn-ghost" type="button">Өткізу</button>
+            <button id="next-btn" class="btn btn-primary" type="button" hidden>Келесі →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- END -->
+      <section id="view-end" class="end-wrap" hidden>
+        <div class="card">
+          <div class="end-hero">
+            <div class="eyebrow">Раунд аяқталды</div>
+            <h1 id="end-heading" style="font-size:34px;letter-spacing:-0.04em;margin:8px 0;">Жарайсың!</h1>
+            <div class="score-ring" id="end-ring">0%</div>
+            <p id="end-summary" class="card-sub" style="margin-bottom:0;"></p>
+
+            <div class="end-stats-grid">
+              <div class="end-stat"><b id="end-correct">0 / 0</b><span>дұрыс жауап</span></div>
+              <div class="end-stat"><b id="end-time">00:00</b><span>жұмсалған уақыт</span></div>
+              <div class="end-stat"><b id="end-mode">Таймерсіз</b><span>уақыт режимі</span></div>
+            </div>
+
+            <div class="end-actions">
+              <button id="retry-btn" class="btn btn-primary" type="button">Қайта ойнау</button>
+              <button id="toggle-review-btn" class="btn btn-secondary" type="button">Жауаптарды қарау</button>
+              <button id="to-stats-btn" class="btn btn-secondary" type="button">Статистика</button>
+              <button id="to-setup-btn" class="btn btn-ghost" type="button">Баптауға оралу</button>
+            </div>
+          </div>
+
+          <div id="review-section" class="review-section" hidden>
+            <div class="review-header">
+              <h2 style="margin:0;font-size:20px;">Жауаптарды шолу</h2>
+              <div class="filter-pills">
+                <button class="filter-pill active" data-filter="all" type="button">Барлығы</button>
+                <button class="filter-pill" data-filter="wrong" type="button">Тек қателер</button>
+                <button class="filter-pill" data-filter="correct" type="button">Дұрыстары</button>
+              </div>
+            </div>
+            <div id="review-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section id="view-stats" hidden>
+        <div class="stats-head">
+          <div>
+            <div class="eyebrow">Оқу үлгерімі</div>
+            <h1>Статистика және нәтижелер тарихы</h1>
+          </div>
+          <button id="clear-stats-btn" class="btn btn-danger" style="min-height:40px;padding:8px 14px;font-size:13px;" type="button">Тарихты тазалау</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><b id="st-rounds">0</b><span>тапсырылған тест</span></div>
+          <div class="kpi-card"><b id="st-avg">0%</b><span>орташа нәтиже</span></div>
+          <div class="kpi-card"><b id="st-best">0%</b><span>ең үздік нәтиже</span></div>
+          <div class="kpi-card"><b id="st-total-q">0</b><span>жауап берілген сұрақ</span></div>
+        </div>
+
+        <div class="stats-columns">
+          <div class="card">
+            <h2 style="margin-top:0;font-size:19px;">Тесттер бойынша үлгерім</h2>
+            <p class="card-sub" style="margin-bottom:16px;">Әр блок бойынша дұрыс жауап үлесі (1–3)</p>
+            <div id="block-stats-list" class="block-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-top:0;font-size:19px;">Соңғы нәтижелер</h2>
+            <p class="card-sub" style="margin-bottom:16px;">Аяқталған ойындар тізімі</p>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Философия Quiz 2026 · Барлық 397 сұрақ · Интернетсіз жұмыс істейді</footer>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Растау</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">Болдырмау</button>
+        <button id="modal-confirm" class="btn btn-danger" type="button">Иә, растаймын</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const QUESTIONS = [{"block": 1, "prompt": "«Философия» сөзі грек тілінен аударғанда қандай мағына береді?", "answers": ["Даналыққа құштарлық", "Табиғатты зерттеу", "Қоғамды басқару", "Діни сенім", "Ғылыми тәжірибе"]}, {"block": 1, "prompt": "Философия тарихында «философия» атауын алғаш қолданған ойшыл кім?", "answers": ["Пифагор", "Сократ", "Платон", "Аристотель", "Демокрит"]}, {"block": 1, "prompt": "Адамның өзінің ойына, іс-әрекетіне және тәжірибесіне саналы түрде талдау жасауы қалай аталады?", "answers": ["Рефлексия", "Догматизм", "Эклектика", "Софистика", "Сенсуализм"]}, {"block": 1, "prompt": "Философиялық білімнің басты ерекшелігі неде?", "answers": ["Білім мен ақыл-ойға негізделуінде", "Тек діни қағидаларға сүйенуінде", "Тек қана нақты эксперименттер жасауында", "Аңыз-әңгімелерге негізделуінде", "Тек табиғат құбылыстарын сипаттауында"]}, {"block": 1, "prompt": "Табиғат құбылыстарына жан бітіру және фантастикалық құдайлар арқылы әлемді түсіндіру қай дүниетанымға тән?", "answers": ["Мифологияға", "Ғылымға", "Логикаға", "Праксиологияға", "Рационализмге"]}, {"block": 1, "prompt": "Бәрінен жоғары жаратушы күшке деген сенім-нанымға негізделген көзқарас формасы:", "answers": ["Дін", "Миф", "Философия", "Диалектика", "Агностицизм"]}, {"block": 1, "prompt": "Философияның дүниетаным ретіндегі эволюциясы қандай үш кезеңнен өтті?", "answers": ["Космоцентризм, теоцентризм, антропоцентризм", "Монизм, дуализм, плюрализм", "Эмпиризм, рационализм, сенсуализм", "Диалектика, метафизика, догматизм", "Материализм, идеализм, деизм"]}, {"block": 1, "prompt": "Әлемді түсіндіруде ғарыштың шексіз сыртқы күшіне сүйенетін ежелгі дәуірдегі көзқарас:", "answers": ["Космоцентризм", "Теоцентризм", "Антропоцентризм", "Субъективті идеализм", "Агностицизм"]}, {"block": 1, "prompt": "Ортағасырлық Еуропа философиясына тән, барлық тіршілікті Құдай арқылы түсіндіретін бағыт:", "answers": ["Теоцентризм", "Космоцентризм", "Антропоцентризм", "Материализм", "Сенсуализм"]}, {"block": 1, "prompt": "Негізгі орталық мәселесі адам болып табылатын, Қайта өрлеу және Жаңа заманға тән көзқарас:", "answers": ["Антропоцентризм", "Космоцентризм", "Теоцентризм", "Догматизм", "Дуализм"]}, {"block": 1, "prompt": "Рухани құндылықтар туралы философиялық ілім қалай аталады?", "answers": ["Аксиология", "Онтология", "Гносеология", "Праксиология", "Логика"]}, {"block": 1, "prompt": "Дұрыс ой-қорыту заңдылықтары жөніндегі философиялық ілім:", "answers": ["Логика", "Этика", "Эстетика", "Онтология", "Аксиология"]}, {"block": 1, "prompt": "Адам болмысын зерттейтін философия саласы қалай аталады?", "answers": ["Философиялық антропология", "Натурфилософия", "Тарих философиясы", "Ғылым философиясы", "Құқық философиясы"]}, {"block": 1, "prompt": "«Материя алғашқы, ал сана екінші» деп есептейтін философиялық бағыт:", "answers": ["Материализм", "Идеализм", "Дуализм", "Агностицизм", "Рационализм"]}, {"block": 1, "prompt": "Дүниенің негізі бір ғана бастамадан тұрады деп мойындайтын ілім:", "answers": ["Монизм", "Дуализм", "Плюрализм", "Эклектика", "Деизм"]}, {"block": 1, "prompt": "Дүниенің негізі екі бастамадан (материя мен рухтан) тұрады деп есептейтін, Р. Декарт негізін салған бағыт:", "answers": ["Дуализм", "Монизм", "Плюрализм", "Деизм", "Сенсуализм"]}, {"block": 1, "prompt": "Құдай дүниені жаратты, бірақ адам мен қоғам өміріне араласпайды деп тұжырымдайтын бағыт:", "answers": ["Деизм", "Теоцентризм", "Субъективті идеализм", "Тұрпайы материализм", "Агностицизм"]}, {"block": 1, "prompt": "Дүниені танып-білу мүмкіндігін теріске шығаратын философиялық ілім:", "answers": ["Агностицизм", "Гностицизм", "Эмпиризм", "Рационализм", "Сенсуализм"]}, {"block": 1, "prompt": "Таным процесі мен білімнің негізінде сезімдік тәжірибе жатады деп түсінетін бағыт:", "answers": ["Эмпиризм", "Рационализм", "Догматизм", "Объективті идеализм", "Герменевтика"]}, {"block": 1, "prompt": "Нағыз шынайы білім тек ақыл-ой арқылы алынады деп есептейтін бағыт:", "answers": ["Рационализм", "Эмпиризм", "Сенсуализм", "Агностицизм", "Тұрпайы материализм"]}, {"block": 1, "prompt": "Заттар мен құбылыстарды ішкі қайшылықтары мен даму барысында қарастыратын зерттеу әдісі:", "answers": ["Диалектика", "Метафизика", "Догматизм", "Эклектика", "Софистика"]}, {"block": 1, "prompt": "Ежелгі мәтіндер мен шығармалардың мағынасын дұрыс оқу және түсіндіру әдісі:", "answers": ["Герменевтика", "Софистика", "Эклектика", "Догматизм", "Метафизика"]}, {"block": 1, "prompt": "Конфуций іліміндегі «жэнь» ұғымы қандай мағына береді?", "answers": ["Адамсүйгіштік, адамгершілік", "Әділеттілік пен парыз", "Дәстүр мен әдептілік", "Даналық пен білімділік", "Шынайылық пен адалдық"]}, {"block": 1, "prompt": "Ежелгі Қытай философиясындағы даосизм бағытының негізін қалаушы кім?", "answers": ["Лао-цзы", "Конфуций", "Шан Ян", "Хань Фэй", "Мэн-цзы"]}, {"block": 1, "prompt": "Даосизм ілімі бойынша дүниенің пайда болуы мен дамуын реттейтін Ұлы Жол, Ғарыш заңы:", "answers": ["Дао", "Ли", "Инь", "Ци", "Дэ"]}, {"block": 1, "prompt": "Ежелгі Қытай философиясындағы мемлекетті қатаң заңдар арқылы басқаруды қолдайтын мектеп:", "answers": ["Легизм", "Даосизм", "Конфуцийшілдік", "Буддизм", "Моизм"]}, {"block": 1, "prompt": "Ежелгі Қытай дәстүрінде бір-бірін толықтырып тұратын екі қарама-қарсы бастама қалай аталады?", "answers": ["Инь және Ян", "Атман және Брахман", "Карма және Сансара", "Форма және Материя", "Рух және Дене"]}, {"block": 1, "prompt": "Ежелгі Үнді философиясының қалыптасуына негіз болған қасиетті жазбалар:", "answers": ["Ведалар", "Лунь юй", "Дао дэ цзин", "Авеста", "Трипитака"]}, {"block": 1, "prompt": "Ведалардың философиялық түсініктемелер берілетін соңғы бөлімі қалай аталады?", "answers": ["Упанишадтар", "Самхиталар", "Брахмандар", "Араньякилер", "Сутралар"]}, {"block": 1, "prompt": "Ежелгі Үнді философиясындағы «жанның мәңгілік айналым шеңбері» ұғымы:", "answers": ["Сансара", "Нирвана", "Ахимса", "Манас", "Атман"]}, {"block": 1, "prompt": "Адамның іс-әрекеті мен өмірлік сынақтары арқылы тағдырының айқындалу заңы:", "answers": ["Карма", "Мокша", "Ахимса", "Брахман", "Самаведа"]}, {"block": 1, "prompt": "Буддизм ілімінің негізін қалаушы Сиддхартха Гаутама ұсынған басты идея:", "answers": ["Адамды азаптан құтқару", "Мемлекеттік билікті күшейту", "Табиғатты техникалық игеру", "Қоғамды касталарға бөлу", "Ғылыми тәжірибелер жүргізу"]}, {"block": 1, "prompt": "«Өзіңді-өзің таны» қағидасын ұстанып, ізгілікті біліммен байланыстырған антикалық философ:", "answers": ["Сократ", "Фалес", "Демокрит", "Парменид", "Лукреций"]}, {"block": 1, "prompt": "Шынайы болмыстың негізін «идеялар әлемінен» іздеген ежелгі грек философы:", "answers": ["Платон", "Сократ", "Гераклит", "Анаксимен", "Эпикур"]}, {"block": 1, "prompt": "Ортағасырлық философияның негізгі дүниетанымдық ерекшелігі:", "answers": ["Теоцентризм", "Космоцентризм", "Антропоцентризм", "Наукацентризм", "Материализм"]}, {"block": 1, "prompt": "Жаңа заман философиясының басты назарында болған мәселе:", "answers": ["Ғылыми танымның әдістері мен ақыл-ойдың мүмкіндіктері", "Құдайдың болмысын діни догмалармен дәлелдеу", "Ежелгі мифтер мен аңыздарды жүйелеу", "Адамның о дүниедегі өмірін сипаттау", "Цифрлық қоғамның виртуалды мәселелері"]}, {"block": 1, "prompt": "XX ғасырда кең тараған, адам болмысы мен еркіндігін зерттейтін философиялық бағыт:", "answers": ["Экзистенциализм", "Натурфилософия", "Схоластика", "Деизм", "Неоплатонизм"]}, {"block": 1, "prompt": "Бүкіләлемдік заң – Ұлы Дао туралы ежелгі қытай ілімі:", "answers": ["Даосизм", "Легизм", "Буддизм", "Конфуцийшілдік", "Джайнизм"]}, {"block": 1, "prompt": "Ежелгі Үнді философиясында адамның өмір сүру мен қайта туылу заңын білдіретін ұғымдар:", "answers": ["Карма және сансара", "Нирвана және медитация", "Креационизм және дуализм", "Дао және мокша", "Атман және брахман"]}, {"block": 1, "prompt": "Конфуций іліміндегі «қайырымды ердің» (бекзат адамның) басты өмірлік қағидасы:", "answers": ["Өзіңе тілемейтінді басқаға жасама (жэнь)", "Өзінен емес, үнемі өзгелерден талап ету", "Ата-ананы құрметтеп, үлкендерге бағынбау", "Қоғамдық парыз бен заңдарды елемеу", "Аспан еркін (минді) білмей-ақ билік жүргізу"]}, {"block": 1, "prompt": "«Платон менің досым, бірақ ақиқат одан қымбат» деген қанатты сөздің авторы:", "answers": ["Аристотель", "Пифагор", "Гераклит", "Анаксимандр", "Эпикур"]}, {"block": 1, "prompt": "Дүниенің алғашқы бастамасы «От» деп есептеген ежелгі грек философы:", "answers": ["Гераклит", "Фалес", "Пифагор", "Платон", "Аристотель"]}, {"block": 1, "prompt": "Болмыс мәселесін қарастыратын философия бөлімі:", "answers": ["онтология", "аксиология", "диалектика", "антропология", "гносеология"]}, {"block": 1, "prompt": "Дүниеде өмір сүретін барлық материалдық және рухани құбылыстарды қамтитын философиялық категория:", "answers": ["Болмыс", "Бейболмыс", "Субстанция", "Атрибут", "Акциденция"]}, {"block": 1, "prompt": "Өмір сүрудің болмауын немесе белгілі бір нәрсенің өмір сүруден айырылуын білдіретін ұғым:", "answers": ["Бейболмыс", "Материя", "Болмыс", "Кеңістік", "Қозғалыс"]}, {"block": 1, "prompt": "Болмыстың түпкі негізі ретінде бөлінбейтін ең ұсақ бөлшектер – атомдарды қарастырған ойшылдар:", "answers": ["Демокрит пен Левкипп", "Платон мен Аристотель", "Фалес пен Анаксимен", "Сократ пен Пифагор", "Парменид пен Зенон"]}, {"block": 1, "prompt": "«Болмыс бар, бейболмыс жоқ» деген тұжырымды алғаш ұсынған ежелгі грек философы кім?", "answers": ["Парменид", "Гераклит", "Демокрит", "Аристотель", "Эпикур"]}, {"block": 1, "prompt": "Аристотель бойынша әрбір нақты зат қандай екі бастаманың бірлігінен тұрады?", "answers": ["Материя мен форманың", "Рух пен тәннің", "Кеңістік пен уақыттың", "Себеп пен салдардың", "Сан мен сапаның"]}, {"block": 1, "prompt": "Фома Аквинский онтологиясында мән (эссенция) мен өмір сүру (экзистенция) қай болмыста толық сәйкес келеді?", "answers": ["Құдайда", "Адамда", "Періштелерде", "Табиғатта", "Минералдарда"]}, {"block": 1, "prompt": "Әл-Фараби мен Ибн Сина ілімінде әлемнің Бірінші Болмыстан таралуы қалай аталады?", "answers": ["Эманация", "Креационизм", "Эволюция", "Реинкарнация", "Симуляция"]}, {"block": 1, "prompt": "Қожа Ахмет Яссауи философиясында адамның шынайы болмысы немен айқындалады?", "answers": ["Рухани тазалығы мен Аллаға бағытталған ішкі дүниесімен", "Сыртқы дүниедегі материалдық байлығымен", "Қоғамдағы саяси билігі мен атағымен", "Физикалық күші мен денсаулығымен", "Ғылыми-техникалық жетістіктерімен"]}, {"block": 1, "prompt": "Табиғат пен Құдайды біртұтас жалғыз субстанция ретінде қарастырған (пантеизм) философ:", "answers": ["Бенедикт Спиноза", "Рене Декарт", "Готфрид Лейбниц", "Томас Гоббс", "Джордж Беркли"]}, {"block": 1, "prompt": "Г. Лейбниц философиясында дүниенің негізінде жатқан бөлінбейтін, белсенді рухани субстанция:", "answers": ["Монада", "Атом", "Эйдос", "Модус", "Апейрон"]}, {"block": 1, "prompt": "Мартин Хайдеггердің белгілі тұжырымы бойынша «Болмыстың үйі» не?", "answers": ["Тіл", "Табиғат", "Ғылым", "Техника", "Қоғам"]}, {"block": 1, "prompt": "Материяның өмір сүру тәсілін білдіретін негізгі атрибуты:", "answers": ["Қозғалыс", "Тыныштық", "Тұрақтылық", "Сана", "Сезім"]}, {"block": 1, "prompt": "Құбылыстардың өзгеру ретін, ұзақтығын сипаттайтын және қайтымсыздық қасиетіне ие материя атрибуты:", "answers": ["Уақыт", "Кеңістік", "Қозғалыс", "Субстанция", "Модус"]}, {"block": 1, "prompt": "«Бір өзенге екі рет түсе алмайсың» деп стихиялы диалектиканы негіздеген антикалық ойшыл:", "answers": ["Гераклит", "Парменид", "Платон", "Аристотель", "Зенон"]}, {"block": 1, "prompt": "Дамудың ішкі қозғаушы күші мен қайнар көзін ашып көрсететін диалектика заңы:", "answers": ["Қарама-қарсылықтардың бірлігі мен күресі заңы", "Сандық өзгерістердің сапалық өзгерістерге өту заңы", "Терістеуді терістеу заңы", "Бүкіләлемдік тартылыс заңы", "Энергияның сақталу заңы"]}, {"block": 1, "prompt": "Әл-Фараби неге «Екінші ұстаз» атанды?", "answers": ["Аристотель ілімін түсіндіріп, дамытып, философия мен логиканы жүйелегені үшін", "Ежелгі грек философиясын жоққа шығарғаны үшін", "Ислам дінінің негізін қалағаны үшін", "Үнді философиясының мектептерін біріктіргені үшін", "Еуропалық схоластиканың негізін қалағаны үшін"]}, {"block": 1, "prompt": "Түркі дүниетанымындағы «Құт» ұғымы нені білдіреді?", "answers": ["Береке, игілік, бақ-дәулет және биліктің киелі негізін", "Табиғат күштерінің әрекетін", "Материалдық байлықты ғана", "Құқықтық жазалау жүйесін", "Дүниеден бас тартуды"]}, {"block": 1, "prompt": "Қазақ жыраулар поэзиясының қоғамдық-философиялық қызметі қандай?", "answers": ["Ел бірлігі, жер, билік, адамгершілік және әділеттілікті насихаттау", "Табиғатты тәжірибе арқылы зерттеу", "Діни рәсімдерді сипаттау", "Мемлекеттік басқару ережелерін жасау", "Өндірістің математикалық заңдарын анықтау"]}, {"block": 1, "prompt": "Жыраулар мен билер мұрасының басты ерекшелігі қандай?", "answers": ["Қоғамдық мәселелерді шешендік сөз, толғау және адамгершілік ойлар арқылы жеткізу", "Философиялық ойларды тек жазбаша тарату", "Қоғамды табиғат заңдарымен ғана түсіндіру", "Философияны діни қағидалармен шектеу", "Адам мен қоғам мәселелерін талдамау"]}, {"block": 1, "prompt": "Философияда болмыстың негізгі формаларына нелер жатады?", "answers": ["Табиғат болмысы, адам болмысы, әлеуметтік болмыс және рухани болмыс", "Тек материалдық заттар мен табиғи құбылыстар", "Тек адамның сезімдері мен эмоциялары", "Діни сенімдер мен моральдық қағидалар", "Кеңістік пен уақыттың математикалық өлшемдері"]}, {"block": 1, "prompt": "Ежелгі грек философиясында болмысты біртұтас, өзгермейтін және мәңгі деп қарастырған ойшыл кім?", "answers": ["Парменид", "Гераклит", "Демокрит", "Эпикур", "Анаксимандр"]}, {"block": 1, "prompt": "Демокриттің атомистік ілімінің негізгі тұжырымы қандай?", "answers": ["Әлем атомдар мен бос кеңістіктен тұрады, ал атомдар бөлінбейтін мәңгілік бөлшектер болып табылады", "Әлем өзгермейтін идеялардан ғана тұрады", "Барлық болмыстың негізі біртұтас рухани субстанция болып табылады", "Дүниенің негізін су құрайды", "Болмыс тек адамның санасында өмір сүреді"]}, {"block": 1, "prompt": "Қозғалыс философиялық тұрғыдан нені білдіреді?", "answers": ["Материяның өмір сүру тәсілі және кез келген өзгеріс", "Заттардың тек кеңістіктегі орын ауыстыруы", "Адамның саналы әрекетінің бір түрі", "Табиғаттағы өзгермейтін тұрақтылық", "Тек механикалық құбылыстардың жиынтығы"]}, {"block": 1, "prompt": "Ортағасырлық философиядағы сенім мен ақылдың арақатынасы мәселесінің негізгі мазмұны қандай?", "answers": ["Діни ақиқат пен рационалды танымның өзара байланысын анықтау", "Ғылыми білімді толығымен жоққа шығару", "Адамның сезімдік қабылдауын абсолюттендіру", "Материалдық дүниенің өмір сүруін теріске шығару", "Ақыл мен сенімді бір-біріне мүлдем қатыссыз құбылыстар деп қарастыру"]}, {"block": 1, "prompt": "Августин Аврелийдің философиясында Құдай мен болмыстың арақатынасы қалай түсіндіріледі?", "answers": ["Құдай – мәңгілік және өзгермейтін болмыстың түпкі негізі, ал әлем оның жаратылысы", "Құдай табиғаттың бір бөлігі ғана болып саналады", "Болмыс Құдайдан тәуелсіз және өздігінен пайда болған", "Құдай мен материалдық әлем бір-біріне қарсы екі тең субстанция", "Әлем адамның санасында ғана өмір сүреді"]}, {"block": 1, "prompt": "Әл-Фараби философиясында алғашқы себеп немесе Бірінші болмыс қандай сипатқа ие?", "answers": ["Барлық болмыстың түпкі себебі болып табылатын кемел және қажетті бастама", "Материалдық дүниедегі уақытша құбылыс", "Адамның сезімдік қабылдауының нәтижесі", "Табиғаттағы кездейсоқ өзгерістердің жиынтығы", "Кеңістікте орналасқан шектеулі дене"]}, {"block": 1, "prompt": "Хайдеггердің Dasein ұғымы нені білдіреді?", "answers": ["Өз болмысын түсініп, өмір сүру мүмкіндіктерін ойлайтын адам болмысы", "Кеңістіктегі материалдық зат", "Табиғаттағы механикалық қозғалыс", "Құдайдың мәңгілік болмысы", "Адам санасынан тәуелсіз физикалық дене"]}, {"block": 1, "prompt": "Абай философиясындағы «жан» мен «тән» байланысы нені білдіреді?", "answers": ["Адамның тәндік және рухани болмысының байланысын", "Адам өмірін тек физиологиямен түсіндіруді", "Жан мен тәннің байланыссыз болуын", "Рухани дамуды материалдық байлықпен байланыстыруды", "Жанның бар екенін жоққа шығаруды"]}, {"block": 1, "prompt": "Қазақ дүниетанымындағы «жарық дүние» мен «жан дүние» нені білдіреді?", "answers": ["Адамның сыртқы өмірі мен ішкі рухани әлемінің байланысын", "Жарық пен қараңғылықтың физикалық қасиеттерін", "Экономикалық және саяси байланыстарды", "Адамның биологиялық тіршілігін", "Материалдық әлемнің математикалық өлшемдерін"]}, {"block": 1, "prompt": "Сана философиясының негізгі зерттеу нысаны қандай?", "answers": ["Адамның психикалық және рухани өмірі", "Табиғаттың физикалық заңдары", "Қоғамның экономикалық құрылымы", "Мемлекеттің саяси жүйесі", "Биологиялық эволюция"]}, {"block": 1, "prompt": "Сананың философиялық мәні неде?", "answers": ["Шындықты бейнелеу, түсіну және мақсатты әрекет ету қабілеті", "Қоршаған ортаны механикалық қабылдау", "Физиологиялық реакциялар жиынтығы", "Адамның сыртқы қозғалысы", "Туа біткен инстинктер"]}, {"block": 1, "prompt": "Сананың материалдық негізі болып не табылады?", "answers": ["Ми", "Қоғам", "Тіл", "Еңбек", "Мәдениет"]}, {"block": 1, "prompt": "Сана мен материяның арақатынасы қай философиялық мәселенің негізі?", "answers": ["Онтологиялық мәселе", "Эстетикалық мәселе", "Гносеологиялық мәселе", "Әлеуметтік мәселе", "Аксиологиялық мәселе"]}, {"block": 1, "prompt": "Идеализм бағыты сана туралы қандай пікір ұстанады?", "answers": ["Рухани бастама немесе сана дүниенің негізі болып табылады", "Сана тек биологиялық құбылыс", "Сана тек тіл арқылы қалыптасады", "Материя ғана бастапқы болып табылады", "Сана адамға қажет емес"]}, {"block": 1, "prompt": "Тілдің негізгі қызметі қандай?", "answers": ["Ойды қалыптастыру және қарым-қатынас жасау", "Тек эмоцияны білдіру", "Адамдарды басқару", "Биологиялық қажеттілікті қамтамасыз ету", "Қозғалысты реттеу"]}, {"block": 1, "prompt": "Тіл мен ойлаудың байланысы қандай?", "answers": ["Тіл ойды білдіру және қалыптастыру құралы", "Бір-біріне мүлдем тәуелсіз", "Тіл ойлауға кедергі келтіреді", "Ойлау тек жазу арқылы жүзеге асады", "Тіл тек қоғамға қажет"]}, {"block": 1, "prompt": "Тіл философиясының негізгі зерттеу мәселесі:", "answers": ["Тілдің мәні, мағынасы және танымдағы рөлі", "Адамның дене құрылысы", "Экономикалық қатынастар", "Табиғаттың өзгеруі", "Саяси билік"]}, {"block": 1, "prompt": "Ойлау дегеніміз не?", "answers": ["Шындықты жалпылама және жанама түрде тану үдерісі", "Сезім мүшелерінің физиологиялық қызметі", "Қозғалыс әрекеті", "Тек эмоциялық күй", "Инстинктивті әрекет"]}, {"block": 1, "prompt": "Логикалық ойлаудың негізгі формалары:", "answers": ["Ұғым, пікір, ой қорытындысы", "Сезім, эмоция, түйсік", "Қиял, арман, ерік", "Қабылдау, түйсіну, сезіну", "Инстинкт, рефлекс, әрекет"]}, {"block": 1, "prompt": "Ұғым дегеніміз не?", "answers": ["Заттар мен құбылыстардың маңызды белгілерін бейнелейтін ойлау формасы", "Заттың жеке қасиетін сезіну", "Құбылыстың эмоциялық бағасы", "Адамның ерік-жігері", "Кез келген пікір"]}, {"block": 1, "prompt": "Пікір дегеніміз:", "answers": ["Заттар мен құбылыстар туралы бір нәрсені бекітетін немесе жоққа шығаратын ой", "Зат туралы ешқандай ақпарат бермейтін сөз", "Тек сезімнің көрінісі", "Қиялдың түрі", "Тілдік дыбыс"]}, {"block": 1, "prompt": "Ой қорытындысы дегеніміз:", "answers": ["Бірнеше пікір негізінде жаңа пікір шығару", "Жаңа ақпаратты сезім арқылы қабылдау", "Сөздерді жаттау", "Эмоцияны білдіру", "Тек бақылау жасау"]}, {"block": 1, "prompt": "Сана мен тілдің қалыптасуына маңызды әсер еткен фактор:", "answers": ["Еңбек және қоғамдық қатынастар", "Тек тұқым қуалаушылық", "Климат", "Жеке адамның ұйқысы", "Табиғи апаттар"]}, {"block": 1, "prompt": "Философияда рефлексия ұғымы нені білдіреді?", "answers": ["Адамның өз санасы мен ойлауын талдауы", "Қоршаған ортаға бейімделу", "Табиғатты бақылау", "Басқа адамдарды бағалау", "Эмоцияны басу"]}, {"block": 1, "prompt": "Сыни ойлаудың басты ерекшелігі:", "answers": ["Ақпаратты талдау, дәлелдерді бағалау және негізделген қорытынды жасау", "Ақпаратты дәлелсіз қабылдау", "Өз пікірінен бас тартпау", "Басқалардың пікірін қайталау", "Эмоцияға ғана сүйену"]}, {"block": 1, "prompt": "Сана, тіл және ойлаудың өзара байланысын дұрыс сипаттайтын тұжырым:", "answers": ["Сана, тіл және ойлау адам танымы мен әлеуметтік өмірінде өзара тығыз байланысты", "Үшеуі бір-бірінен толық тәуелсіз", "Тіл ойлауға қатыспайды", "Сана тек биологиялық үдеріс", "Ойлау тек жазбаша тілде жүзеге асады"]}, {"block": 1, "prompt": "Вербалды ойлау дегеніміз:", "answers": ["Сөздер мен тілдік құрылымдар арқылы жүзеге асатын ойлау", "Тек бейнелер арқылы ойлау", "Эмоциялық реакция", "Инстинктивті әрекет", "Сезім мүшелерінің жұмысы"]}, {"block": 1, "prompt": "Адамның өзіндік санасы дегеніміз:", "answers": ["Өзінің жеке тұлғасын, қасиеттерін және әрекеттерін түсінуі", "Қоршаған ортаны қабылдау", "Басқа адамдардың мінезін бақылауы", "Табиғатты зерттеу", "Қоғамдық тәртіпке бағынуы"]}, {"block": 1, "prompt": "Таным философиясы нені зерттейді?", "answers": ["Адамның дүниені тану үдерісін, білімнің табиғаты мен мүмкіндіктерін", "Қоғамның экономикалық құрылымын", "Мемлекеттің саяси жүйесін", "Табиғат құбылыстарының физикалық заңдарын", "Адамның эстетикалық талғамын"]}, {"block": 1, "prompt": "Гносеология ұғымы нені білдіреді?", "answers": ["Таным туралы философиялық ілім", "Болмыс туралы ілім", "Мораль туралы ілім", "Саясат туралы ілім", "Өнер туралы ілім"]}, {"block": 1, "prompt": "Эпистемологияның негізгі зерттеу мәселесі қандай?", "answers": ["Білімнің табиғаты, негіздері, ақиқаттылығы және шектері", "Мемлекеттің пайда болуы", "Адамның биологиялық дамуы", "Қоғамның әлеуметтік құрылымы", "Өнердің тарихи дамуы"]}, {"block": 1, "prompt": "Танымның негізгі субъектісі кім?", "answers": ["Танымдық әрекетті жүзеге асыратын адам", "Табиғат", "Қоғамдық институт", "Материалдық зат", "Техника"]}, {"block": 1, "prompt": "Таным объектісі дегеніміз не?", "answers": ["Таным субъектісінің назарын бағыттайтын дүниедегі құбылыс немесе нәрсе", "Таным процесін жүзеге асыратын адам", "Адамның эмоциялық жағдайы", "Адамның дүниетанымы", "Танымның субъективті нәтижесі"]}, {"block": 1, "prompt": "Танымның негізгі деңгейлері қандай?", "answers": ["Сезімдік және рационалдық таным", "Қоғамдық және саяси таным", "Тарихи және мәдени таным", "Биологиялық және физиологиялық таным", "Эстетикалық және этикалық таным"]}, {"block": 1, "prompt": "Сезімдік танымның негізгі формалары қандай?", "answers": ["Түйсік, қабылдау, елестету", "Ұғым, пікір, ой қорытындысы", "Теория, гипотеза, заң", "Талдау, синтез, дедукция", "Индукция, аналогия, дәлелдеу"]}, {"block": 1, "prompt": "Рационалдық танымның негізгі формалары қандай?", "answers": ["Ұғым, пікір, ой қорытындысы", "Түйсік, қабылдау, елестету", "Эмоция, сезім, ерік", "Қиял, интуиция, түйсік", "Бақылау, тәжірибе, сезім"]}, {"block": 1, "prompt": "Түйсік дегеніміз не?", "answers": ["Заттар мен құбылыстардың жеке қасиеттерінің сезім мүшелеріне әсер ету арқылы бейнеленуі", "Заттардың толық бейнесін қалыптастыру", "Ойлау арқылы жаңа білім алу", "Құбылыстардың себептерін анықтау", "Теориялық білімді жүйелеу"]}, {"block": 1, "prompt": "Объективті ақиқат дегеніміз не?", "answers": ["Адамның субъективті көзқарасына тәуелсіз мазмұны бар ақиқат", "Тек жеке адамға қатысты білім", "Өзгермейтін эмоциялық пікір", "Қоғамдық келісімге негізделген ой", "Дәлелсіз сенім"]}, {"block": 1, "prompt": "Абсолютті ақиқат дегеніміз не?", "answers": ["Толық, жан-жақты және түпкілікті білім идеалы", "Уақытша болжам", "Қате білім", "Жеке адамның пікірі", "Салыстырмалы көзқарас"]}, {"block": 1, "prompt": "Салыстырмалы ақиқат дегеніміз не?", "answers": ["Тарихи жағдайларға байланысты толық емес, нақтылануы мүмкін білім", "Өзгермейтін және толық білім", "Тек субъективті пікір", "Ақиқатқа қатысы жоқ білім", "Қате тұжырым"]}, {"block": 1, "prompt": "Танымдағы практиканың негізгі қызметі қандай?", "answers": ["Білімнің ақиқаттылығын тексеру және растау", "Адамның эмоциясын қалыптастыру", "Қиялды дамыту", "Білімді субъективті ету", "Таным процесін шектеу"]}, {"block": 1, "prompt": "Платон танымның ең жоғары деңгейі деп нені есептеді?", "answers": ["Идеялар әлемін ақыл арқылы тануды", "Сезімдік қабылдауды", "Күнделікті тәжірибені", "Қоғамдық пікірді", "Эмоциялық әсерді"]}, {"block": 1, "prompt": "Скептицизм философиялық бағыт ретінде нені білдіреді?", "answers": ["Танымның мүмкіндігіне немесе білімнің ақиқаттылығына күмән келтіру", "Білімді абсолютті ақиқат деп қабылдау", "Тек сезімдік танымды мойындау", "Дүниенің материалдық табиғатын зерттеу", "Адамгершілік нормаларын зерттеу"]}, {"block": 1, "prompt": "Агностицизмнің негізгі ұстанымы қандай?", "answers": ["Дүниені толық әрі түпкілікті тану мүмкіндігіне күмән келтіру", "Барлық білім абсолютті ақиқат", "Таным тек тәжірибеге сүйенеді", "Ақиқат тек дін арқылы танылады", "Танымның жалғыз формасы — сезім"]}, {"block": 1, "prompt": "Эмпиризм дегеніміз не?", "answers": ["Білімнің негізгі көзі тәжірибе деп есептейтін философиялық бағыт", "Білімнің негізі тек ақыл деп есептейтін бағыт", "Таным мүмкіндігін жоққа шығаратын бағыт", "Ақиқатты тек діни сеніммен түсіндіру", "Танымды эмоциямен байланыстыру"]}, {"block": 1, "prompt": "Рационализмнің негізгі қағидасы қандай?", "answers": ["Ақыл-ойды танымның негізгі көзі деп қарастыру", "Сезімдерді білімнің жалғыз көзі деп санау", "Таным мүмкіндігін жоққа шығару", "Білімді тек әлеуметтік тәжірибемен түсіндіру", "Ақиқатқа жету мүмкін емес деп есептеу"]}, {"block": 1, "prompt": "Декарттың таным теориясындағы негізгі қағида қандай?", "answers": ["«Мен ойлаймын, демек, мен бармын»", "«Білім тек тәжірибеден пайда болады»", "«Ақиқатқа жету мүмкін емес»", "«Адам — қоғамдық қатынастардың нәтижесі»", "«Барлық білім сезімнен басталады»"]}, {"block": 1, "prompt": "Иммануил Канттың таным философиясындағы негізгі идеясы қандай?", "answers": ["Таным субъектісі тәжірибені априорлық формалар арқылы ұйымдастырады", "Таным тек сезім мүшелеріне тәуелді", "Адам дүниені ешбір шектеусіз толық таниды", "Білім тек қоғамдық пікірге негізделеді", "Танымның қажеті жоқ"]}, {"block": 1, "prompt": "Ғылыми танымның негізгі мақсаты қандай?", "answers": ["Объективті білім алу, құбылыстардың заңдылықтарын анықтау және түсіндіру", "Жеке пікірді қалыптастыру", "Эмоциялық әсер тудыру", "Қоғамдық дәстүрлерді сақтау", "Қиял мен сенімді дамыту"]}, {"block": 1, "prompt": "Шығармашылық дегеніміз не?", "answers": ["Жаңа, бірегей дүниені жасау", "Ерекше шығармашылық қабілеттері бар адам", "Шындықта жоқ бейнелерді жасау қабілеті", "Қиял мен ойлау қабілеті", "Білімді жүйелі түрде меңгеру"]}, {"block": 1, "prompt": "Шығармашылықтың қандай түрлері бар?", "answers": ["Ғылыми, көркемдік, техникалық", "Түйсік, қабылдау, елестету", "Ұғым, пайымдау, ой қорытындысы", "Сезімдік және рационалдық", "Теориялық және практикалық"]}, {"block": 1, "prompt": "Танымның түпкі мақсаты қандай?", "answers": ["Ақиқатқа қол жеткізу", "Жаңа, бірегей дүниені жасау", "Расталған білімдер жүйесін қалыптастыру", "Шындықта жоқ бейнелерді жасау", "Шығармашылық қабілетті дамыту"]}, {"block": 1, "prompt": "Ғылыми таным дегеніміз не?", "answers": ["Шындықты жүйелі әрі ұйымдасқан түрде зерттеу", "Сезімдік және рационалдық таным", "Расталған білімдер жүйесі", "Әлем туралы білім алу үдерісі", "Ақиқатты интуитивті түрде түсіну"]}, {"block": 1, "prompt": "Ақиқаттың өлшемі дегеніміз не?", "answers": ["Ақиқаттың дұрыстығын тексеретін құрал (практика)", "Ойланбастан тікелей түсіну", "Ойлау және түсіну қабілеті", "Шындықты жүйелі түрде зерттеу", "Расталған білімдер жүйесі"]}, {"block": 1, "prompt": "Интеллект дегеніміз не?", "answers": ["Ойлау және түсіну қабілеті", "Ойланбастан тікелей түсіну", "Расталған білімдер жүйесі", "Дәлелдеуді қажет ететін болжам"]}, {"block": 1, "prompt": "Ақиқат дегеніміз не?", "answers": ["Білімнің шындыққа сәйкестігі", "Ақиқаттың дұрыстығын тексеру құралы", "Ойланбастан тікелей түсіну", "Ойлау және түсіну қабілеті", "Әлем туралы білім алу үдерісі"]}, {"block": 1, "prompt": "Қателесу (адасу) дегеніміз не?", "answers": ["Шындық деп қабылданатын қате білім", "Расталған білімдер жүйесі", "Әлем туралы білім алу үдерісі", "Білімнің шындыққа сәйкестігі", "Ақиқаттың дұрыстығын тексеру құралы"]}, {"block": 1, "prompt": "Гипотеза дегеніміз не?", "answers": ["Дәлелдеуді қажет ететін болжам", "Расталған білімдер жүйесі", "Білімнің шындыққа сәйкестігі", "Ойлау және түсіну қабілеті", "Шындықты жүйелі түрде зерттеу"]}, {"block": 1, "prompt": "Теория дегеніміз не?", "answers": ["Расталған білімдер жүйесі", "Шындық деп қабылданатын қате білім", "Дәлелдеуді қажет ететін болжам", "Шындықты сезім арқылы қабылдау", "Жаңа дүниені жасау үдерісі"]}, {"block": 1, "prompt": "Джон Локк адамның санасын дүниеге келгенде қалай сипаттады?", "answers": ["«Таза тақта» (tabula rasa), яғни тәжірибе арқылы білім қалыптасатын сана", "Туа біткен дайын идеяларға толы сана", "Танымға қабілетсіз сана", "Тек интуицияға негізделген сана", "Өзгермейтін білімге ие сана"]}, {"block": 1, "prompt": "Иммануил Канттың пікірінше, адам танымының мүмкіндігі қандай?", "answers": ["Адам дүниені өз танымының формалары арқылы танып, «заттың өзіне» толық жете алмайды", "Адам дүниені ешқандай шектеусіз толық тани алады", "Таным тек сезімдерден тұрады", "Білім тек тәжірибеге тәуелді және ақылдың рөлі жоқ", "Ақиқат тек діни сенім арқылы танылады"]}, {"block": 1, "prompt": "Аристотельдің пікірінше, танымның бастауы неде?", "answers": ["Сезімдік тәжірибеден басталып, ақыл-ой арқылы дамиды", "Тек туа біткен идеялардан қалыптасады", "Діни сенімнен туындайды", "Қиял мен эмоцияға негізделеді", "Таным мүмкін емес"]}, {"block": 1, "prompt": "Рене Декарт танымның сенімді негізін қайдан іздеді?", "answers": ["Ақыл-ойдан және күмән арқылы анықталатын айқын білімнен", "Қоғамдық дәстүрден", "Сезімдік тәжірибеден ғана", "Көпшіліктің пікірінен", "Діни рәсімдерден"]}, {"block": 1, "prompt": "Көшпелілер мәдениетінің басты ерекшелігі неде?", "answers": ["Табиғатпен үйлесімді өмір сүріп, кеңістікті еркін игеруінде", "Өндірісті дамытып, үлкен қалалар салуында", "Табиғатты өзгертіп, отырықшы өмірге көшуінде", "Қоғамды жазбаша заңдармен басқаруында", "Сыртқы әлемнен оқшаулануында"]}, {"block": 1, "prompt": "Мұхаммед Хайдар Дулатидің Қазақ хандығының құрылуы мен Орталық Азия тарихын баяндайтын әйгілі еңбегі қалай аталады?", "answers": ["«Тарих-и Рашиди»", "«Құтты білік»", "«Жамиғ ат-тауарих»", "«Диуани хикмет»", "«Түрік шежіресі»"]}, {"block": 1, "prompt": "Қадырғали Жалайыридің қазақ тілінде жазылған аса құнды тарихи-шежірелік еңбегі қайсы?", "answers": ["«Жамиғ ат-тауарих»", "«Тарих-и Рашиди»", "«Диуани лұғат ат-түрк»", "«Құтты білік»", "«Оян, қазақ!»"]}, {"block": 1, "prompt": "Алаш зиялыларының басты саяси мақсаты қандай болды?", "answers": ["Ұлттық тәуелсіздікке қол жеткізу, автономия құру және елді жаңғырту", "Отарлық билікпен келісіп, сауда мен өндірісті дамыту", "Көшпелі шаруашылықты қалпына келтіріп, қаладан бас тарту", "Таптық күрес пен революция арқылы қоғамды өзгерту", "Елді оқшаулап, хандық билікті қайта орнату"]}, {"block": 2, "prompt": "Эмпирикалық зерттеудің әдістері қандай?", "answers": ["Бақылау, өлшеу, эксперимент", "Талдау, синтез, жалпылау", "Аксиомалау, формалдау, ойша модельдеу", "Индукция, абстракциялау, дедукция", "Талдау, қорытынды жасау, сұрыптау"]}, {"block": 2, "prompt": "Ғылыми білімнің күнделікті білімнен айырмашылығы қандай?", "answers": ["Жүйелі әдістерге сүйеніп, сыни тұрғыдан тексеріледі", "Практикалық қажеттіліктерге тәуелді емес", "Күрделі тілмен баяндалады", "Көпшілік пікіріне сай келеді", "Өзгермейтін абсолютті білім болып саналады"]}, {"block": 2, "prompt": "Әл-Фарабидің ғылымдарды жіктеуінің маңызы неде?", "answers": ["Ғылымдарды жүйелеп, олардың байланысын көрсетуінде", "Барлық білімді жаратылыстануға біріктіруінде", "Ғылымды тек теориямен бағалауында", "Ғылымдарды бір-бірінен бөлек қарастыруында", "Барлық ғылымды бір салаға біріктіруінде"]}, {"block": 2, "prompt": "Шоқан Уәлихановтың ғылыми зерттеу әдісінің ерекшелігі қандай?", "answers": ["Тарихи және этнографиялық деректерді жинап, салыстырып, талдау", "Ауызша деректерді тарихтан бөлек қарастыру", "Қоғамды жеке пікірмен бағалау", "Қалыптасқан пікірлерді тексерусіз қабылдау", "Деректерді салыстырмай зерттеу"]}, {"block": 2, "prompt": "Жаңа Заман философиясында қалыптасқан екі бағыт:", "answers": ["Эмпиризм, рационализм", "Индивидуализм, сенсуализм", "Плюрализм, универсализм", "Монизм, деизм", "Стоицизм, эпикуреизм"]}, {"block": 2, "prompt": "Абайдың «Ғылым таппай мақтанба» өлеңіндегі ғылым-білімге ұмтылуды қолдайтын қасиеттер қайсы?", "answers": ["Талап, қанағат, терең ой, рақым, еңбек", "Еңбек, жігер, бостандық", "Кішіпейілдік, зеректік, әділет", "Жауапкершілік, адалдық, дарындылық", "Талап, еңбек, мақтаншақтық, ысырапшылық"]}, {"block": 2, "prompt": "Аристотельдің ғылымдарды жіктеуінде этика мен саясат қай топқа жатады?", "answers": ["Практикалық ғылымдарға", "Математикалық ғылымдарға", "Шығармашылық ғылымдарға", "Теориялық ғылымдарға", "Логикалық ғылымдарға"]}, {"block": 2, "prompt": "Ыбырай Алтынсариннің ағартушылық идеяларына сәйкес білімді адам қандай болуы керек?", "answers": ["Білімін еңбекпен, адамгершілікпен және қоғамға пайдалы іспен ұштастыратын адам", "Білімді мансабын көтеру үшін қолданатын адам", "Өз білімі мен беделін жеке мүддеге негіздейтін адам", "Дәстүрлі пікірлерді сыни тұрғыда қабылдайтын адам", "Дайын ережелерді жаттайтын адам"]}, {"block": 2, "prompt": "Бақылау, өлшеу және эксперимент ғылыми танымның қай деңгейіне жатады?", "answers": ["Эмпирикалық танымға", "Теориялық танымға", "Көркемдік танымға", "Діни танымға", "Мифологиялық танымға"]}, {"block": 2, "prompt": "Ғылым, техника және технологияның байланысы қандай?", "answers": ["Ғылыми жаңалық негізінде дамиды", "Техника ғылымсыз дамиды", "Технология ғылымға тәуелсіз", "Ғылым техникаға қажеттілікті жояды", "Әр құрылғы үшін жаңа ғылыми жаңалық қажет"]}, {"block": 2, "prompt": "Ғылыми және ғылыми емес білімді ажырату өлшемдерін анықтау мәселесі қалай аталады?", "answers": ["Демаркация", "Жіктеу", "Модельдеу", "Дедукция", "Индукция"]}, {"block": 2, "prompt": "Ғылымның дамуын парадигмалардың ауысуы арқылы түсіндірген философ кім?", "answers": ["Томас Кун", "Пол Фейерабенд", "Имре Лакатос", "Карл Поппер", "Огюст Конт"]}, {"block": 2, "prompt": "Ғылыми қауымдастық қабылдаған және зерттеу жүргізуге бағыт беретін теориялар, әдістер мен үлгілер жүйесі қалай аталады?", "answers": ["Парадигма", "Эксперимент", "Ғылыми факт", "Жеке болжам", "Ғылыми заң"]}, {"block": 2, "prompt": "Тәжірибеге сүйенетін индуктивтік әдіске ерекше мән берген философ кім?", "answers": ["Ф. Бэкон", "Т. Кун", "Г. Гегель", "О. Конт", "Р.Декарт"]}, {"block": 2, "prompt": "Қазақ тіл білімінің дамуына үлес қосып, «Тіл-құрал» оқулығын жазған қазақ зиялысы:", "answers": ["Ахмет Байтұрсынұлы", "Шоқан Уәлиханов", "Ыбырай Алтынсарин", "Шәкәрім Құдайбердіұлы", "Міржақып Дулатов"]}, {"block": 2, "prompt": "Жасанды интеллектіні қолдануда қандай этикалық мәселе бар?", "answers": ["Алгоритм шешімдерінің әділдігі мен адам жауапкершілігін анықтау", "Жеке ақпаратты еркін пайдалану", "Жасанды интеллект қатесіне тек жасаушының жауап беруі", "Ақпаратты өңдеу жылдамдығын арттыру", "Деректерді сақтау"]}, {"block": 2, "prompt": "Сциентизм мен антисциентизмнің айырмашылығы қандай?", "answers": ["Сциентизм ғылымды жоғары бағалайды, антисциентизм оның мүмкіндіктерін сынайды", "Сциентизм ғылымды жоққа шығарады, антисциентизм оны қолдайды", "Бірі табиғатты, екіншісі қоғамды зерттейді", "Екеуі де ғылымның қоғамға әсерін жоққа шығарады", "Екеуі де ғылымды барлық мәселенің шешімі деп санайды"]}, {"block": 2, "prompt": "Шәкәрімнің білім мен ар-ұждан туралы көзқарасы қандай?", "answers": ["Білім адамгершілікпен ұштасқанда адамға пайда әкеледі", "Білім адамның беделін арттырады", "Ғылым адамды өздігінен кемел етеді", "Ақиқатты пікір арқылы тану керек", "Білім тек материалдық пайда үшін қажет"]}, {"block": 2, "prompt": "Рационализм мен эмпиризмнің айырмашылығы неде?", "answers": ["Рационализм ақылға, эмпиризм тәжірибеге сүйенеді", "Рационализм тәжірибеге, эмпиризм туа біткен идеяларға сүйенеді", "Екеуі де дәстүрді білім көзі санайды", "Рационализм мен эмпиризм ғылыми зерттеуді жоққа шығарады", "Рационализм табиғатты, эмпиризм қоғамды зерттейді"]}, {"block": 2, "prompt": "Индивидуалдық (даралық) дегеніміз не?", "answers": ["Адамның мінезі, қабілеті мен қызығушылығы ерекшелігі", "Адамзатқа ортақ биологиялық белгілер", "Белгілі бір әлеуметтік топқа жату", "Қоғамдағы атқаратын қызметі", "Азаматтық және құқықтық мәртебесі"]}, {"block": 2, "prompt": "Абайдың «Толық адам» ілімінде қандай қасиеттердің үйлесімі маңызды?", "answers": ["Ыстық қайрат, жылы жүрек, нұрлы ақыл", "Жоғары білім, дарындылық, үлкен бедел", "Күшті талап, сыртқы тәртіп, қоғамдық атақ", "Қанағат, табандылық, бедел", "Байлық, атақ, билік"]}, {"block": 2, "prompt": "Платонның түсінігінде адам жанының негізгі бөліктері қайсы?", "answers": ["Ақыл-ой, жігер және құмарлық", "Түйсік, қабылдау және елестету", "Жады, жігер және сезім", "Білім, тәжірибе және дағды", "Зейін, ес және сөйлеу"]}, {"block": 2, "prompt": "Қазақ дүниетанымындағы ар-намыс, ұят және адамгершілік қандай құндылықтарға жатады?", "answers": ["Моральдық құндылықтарға", "Экономикалық құндылықтарға", "Техникалық құндылықтарға", "Материалдық құндылықтарға", "Эстетикалық құндылықтарға"]}, {"block": 2, "prompt": "Яссауидің кемел адам түсінігі мен Абайдың толық адам ілімін жақындастыратын ортақ ой қандай?", "answers": ["Адамның рухани жетілуі мен адамгершілік қасиеттерін дамытуы", "Адамның қоғамдық мәртебесін барлық құндылықтан жоғары қоюы", "Адамның кемелдігін материалдық жетістікпен өлшеуі", "Адамның өзін жетілдіру үшін қоғамнан толық оқшаулануы", "Адамның кемелдігін дене күшімен бағалауы"]}, {"block": 2, "prompt": "Философияда құндылықтар мен олардың адам өміріндегі маңызын зерттейтін сала қалай аталады?", "answers": ["Аксиология", "Онтология", "Гносеология", "Логика", "Эстетика"]}, {"block": 2, "prompt": "Христиан антропологиясында адамның тәнімен қатар қандай қырына ерекше мән беріледі?", "answers": ["Оның жаны мен рухани өміріне", "Оның еркіндігіне", "Оның гуманистік ерекшеліктеріне", "Оның қоғамдық беделіне", "Оның кәсіби шеберлігіне"]}, {"block": 2, "prompt": "М. Шелер, Х. Плеснер және А. Гелен дамытқан философиялық антропологияның негізгі зерттеу мәселесі қандай?", "answers": ["Адамның болмысын, табиғатын және дүниедегі ерекше орнын түсіндіру", "Мемлекетті басқарудың тиімді үлгілерін анықтау", "Ғылыми теориялардың математикалық құрылымын зерттеу", "Өнер туындыларын тарихи кезеңдерге бөлу", "Адамды дүниежүзілік ақыл ой мен абсолютті рухпен теңестіру"]}, {"block": 2, "prompt": "Л. Фейербах философиясының антропологиялық сипаты неден көрінеді?", "answers": ["Адамның табиғаты және сезімдік болмысы", "Адамды тек өндірістік қатынастар арқылы түсіндіруінен", "Адамның денесін рухтан толық тәуелсіз қарастыруынан", "Адам мәселесін философиядан тыс қарастыруынан", "Адамның болмысын саяси билік арқылы түсіндіруінен"]}, {"block": 2, "prompt": "Философияда индивид ұғымы нені білдіреді?", "answers": ["Адамзаттың жеке өкілін", "Адамның қайталанбас мінез ерекшеліктерін", "Адамның бостандығы мен жауапкершілігін", "Адамның рухани кемелдену деңгейін", "Ортақ мүддесі бар адамдар тобын"]}, {"block": 2, "prompt": "Аристотельдің адамды қоғамдық-саяси тіршілік иесі деп түсіндіруінің мәні қандай?", "answers": ["Адамның қоғамда өмір сүруі және ортақ әрекетке қатысуы", "Саяси өмірге араласу тек билік өкілдеріне тән әрекет", "Адамдар қоғамға тек қауіпсіздік үшін ғана бірігеді", "Адамдар жеке мүддесін қорғау үшін саяси әрекетке араласады", "Қоғамдық өмір адамның табиғатына қайшы келеді"]}, {"block": 2, "prompt": "Ф. Ницшенің «Асқақ адам» идеясы қандай ұмтылысты білдіреді?", "answers": ["Өзін-өзі еңсеріп, жаңа құндылықтар жасауға ұмтылуды", "Басқаларға күш көрсету арқылы үстемдік етуді", "Қоғам қабылдаған пікірлерге ойланбай бағынуды", "Жеке таңдау мен жауапкершіліктен бас тартуды", "Материалдық байлықты өмірдің жалғыз мақсатына айналдыруды"]}, {"block": 2, "prompt": "Экзистенциализмде адамның қандай мәселелері басты орын алады?", "answers": ["Еркіндік, таңдау, жауапкершілік және өмірдің мәні", "Адамның ғылыми жауапкершілігі", "Адам танымы мен санасы", "Мемлекеттік басқару мен құқықтық жауапкершілік", "Сенім, білім, ғылым"]}, {"block": 2, "prompt": "Шәкәрімнің адам туралы философиясында ұжданның орны қандай?", "answers": ["Ынсап, әділет және мейірімнің бірлігі адамның моральдық таңдауына бағыт береді", "Адамның қоғамдағы беделі мен мәртебесін анықтайды", "Адамның ақыл-ойы мен ғылыми білімін алмастырады", "Адамның адамгершілігін өзіне деген құрметімен өлшейді", "Адамның әр шешімін жеке пайдасына қарап қабылдауға жетелейді"]}, {"block": 2, "prompt": "Философияда адам қай тұрғыдан қарастырылады?", "answers": ["Табиғи, әлеуметтік және рухани қырлары біртұтас болмыс ретінде", "Биологиялық құрылысы мен психикалық ерекшеліктері тұрғысынан", "Өндірістік міндеттерді орындайтын еңбек күші ретінде", "Сыртқы ортаға бейімделетін тіршілік иесі ретінде", "Тек құқықтары мен міндеттері арқылы сипатталатын азамат ретінде"]}, {"block": 2, "prompt": "Прагматизмдегі әрекетшіл адам қандай ұстанымға сүйенеді?", "answers": ["Идеялар мен білімнің маңызы, оларды тәжірибеде қолдану нәтижелері", "Идеялардың құндылығы олардың көнелігімен анықталады", "Ақиқатқа жету үшін практикалық әрекеттен бас тарту қажет", "Адамның тәжірибесі білім қалыптастыруға қатыспайды", "Идеяның құндылығы оны қанша адам қолдайтынымен ғана анықталады"]}, {"block": 2, "prompt": "Абайдың «Адам бол» ұстанымының негізгі мәні неде?", "answers": ["Білімге, еңбекке және адамгершілікке ұмтылуында", "Адамның өзгелерден жоғары мәртебеге жетуінде", "Қалыптасқан әдеттерді өзгертпей ұстануында", "Жеке мүддесін барлық құндылықтан жоғары қоюында", "Дарындылық қабілетін шыңдауында"]}, {"block": 2, "prompt": "Э. Кассирер адамды неге «рәміздік жаратылыс» деп атады?", "answers": ["Адам дүниені тіл, миф, өнер және басқа рәміздік формалар арқылы таниды", "Адам тек табиғи инстинктер арқылы әрекет етеді", "Адамның рәміздік табиғаты тек абстрактілі ойлауынан көрініп, миф пен өнер дүниені тануда қосалқы рөл атқарады", "Адамның өмірі техникалық құралдарға тәуелді болады", "Адамның дүниені, ойды күмәнмен қабылдайды"]}, {"block": 2, "prompt": "Й. Хейзинганың «Ойнайтын адам» тұжырымдамасында ойын қалай түсіндіріледі?", "answers": ["Мәдениеттің қалыптасуы мен дамуындағы маңызды құбылыс ретінде", "Еңбекке кедергі келтіретін әрекет ретінде", "Балалық шаққа ғана тән іс-әрекет ретінде", "Ережелер мен мағынадан тәуелсіз әрекет ретінде", "Ережелерді қабылдап, оны әрқашан ғылыми тексерістен өткізуші ретінде"]}, {"block": 2, "prompt": "Платон бойынша өмірдің мәні", "answers": ["Жанға қамқорлық жасауда", "Өмірден ләззәт алуда", "Материалдық құндылықтарда", "Білім іздеуде", "Еркіндікке қол жеткізуде"]}, {"block": 2, "prompt": "«Бақытқа жол сілтеу» трактатында адамның бақытқа жету жолын философиялық таныммен, парасатты ойлаумен және ізгі қасиеттермен байланыстырған ойшыл:", "answers": ["Әл-Фараби", "Аристотель", "Ахмет Яссауи", "Ибн-Сина", "Ибн-Халдун"]}, {"block": 2, "prompt": "Ләззат пен рақат алуды адам өмірінің ең жоғары мақсаты әрі адам әрекеттерінің негізгі қозғаушы күші деп қарастыратын философиялық-этикалық ілім", "answers": ["Гедонизм", "Фатализм", "Эвдемонизм", "Стоицизм", "Прагматизм"]}, {"block": 2, "prompt": "Моралдық, діни  мұраттарға жету үшін саналы түрде табиғи қызықтардан, өмір игіліктері мен ләззаттардан бас тарту", "answers": ["Аскетизм", "Фатализм", "Эвдемонизм", "Стоицизм", "Прагматизм"]}, {"block": 2, "prompt": "Адам өмірінің ең жоғары мақсаты мен басты құндылығы бақытқа жету деп есептейтін философиялық-этикалық ілім.", "answers": ["Эвдемонизм", "Аскетизм", "Фатализм", "Стоицизм", "Прагматизм"]}, {"block": 2, "prompt": "Волюнтаризм философиясы бойынша адам әрекеті мен болмысының негізгі қозғаушы күші не болып саналады?", "answers": ["Ерік-жігер", "Ақыл-ой", "Сана", "Жауапкершілік", "Табиғи заңдар"]}, {"block": 2, "prompt": "Функционализмнің әлеуметтік философиядағы көрнекті өкілі", "answers": ["Э. Дюркгейм", "Р.Декарт", "Ф.Бэкон", "А.Августин", "Ф.Аквинский"]}, {"block": 2, "prompt": "Метафизика тұрғысынан өлім мәселесі қандай  сұрақпен байланысты?", "answers": ["Өлімнен кейін адам болмысы қалай жалғасады?", "Адамның қоғамдағы орны қандай?", "Адам қалай білім алады?", "Қоғам қалай дамиды?", "Еркіндік дегеніміз не?"]}, {"block": 2, "prompt": "Үнді философиясындағы сансара ұғымы нені білдіреді?", "answers": ["Тіршілік иесінің туу, өлу және қайта туу айналымын", "Адамның рухани кемелденуін", "Адамның қоғамнан оқшаулануын", "Адамның жаттануын", "Қоғамдағы әлеуметтік топтарды"]}, {"block": 2, "prompt": "Қорқыттың мәңгілік өмір туралы идеясы нені білдіреді?", "answers": ["Мәңгілікке өнер мен шығармашылық арқылы ұмтылу", "Байлық арқылы мәңгі өмір сүру", "Өлімді толық қабылдау", "Өмірді діни рәсімдермен шектеу", "Билік пен даңққа жету"]}, {"block": 2, "prompt": "Платон философиясында жанның басты қасиеті қандай?", "answers": ["Жан – өлмейтін, тәннен тәуелсіз өмір сүретін мән", "Жан – материалдық дүниенің бір бөлігі", "Жан тәнмен бірге пайда болып, тәнмен бірге жойылады", "Жан тек адамның сезім мүшелері арқылы танылады", "Жан адамның биологиялық қажеттіліктерін ғана басқарады"]}, {"block": 2, "prompt": "Эпикурдың  тұжырымын табыңыз", "answers": ["Біз бар кезде өлім жоқ, ал өлім келгенде, біз енді жоқпыз", "Болмыс бар, бейболмыс жоқ", "Бір өзенге екі рет түсуге болмайды", "Менің білетінім, ештеңе білмейтінім", "Адам іздеп жүрмін"]}, {"block": 2, "prompt": "«Мұсылмандықтың тұтқасы» деген еңбегінде өліні де, тіріні де, адамды қоршаған барша дүниені жаратқан құдіретті Құдайдың бар екендігі жайлы айтқан қазақ ағартушысы", "answers": ["Ы.Алтынсарин", "Ш.Уәлиханов", "А.Құнанбайұлы", "Ш.Құдайбердіұлы", "Ә.Бөкейханов"]}, {"block": 2, "prompt": "Өмірдің мәні туралы ұғым дәстүрлермен, діни идеалдармен және діни  құндылықтармен  байланысты болған кезең", "answers": ["Орта ғасыр", "Қайта Өрлеу дәуірі", "Ежелгі Шығыс", "Жаңа Заман", "Классикалық неміс философиясы"]}, {"block": 2, "prompt": "Адам мен дүниенің арасындағы абсурд қайшылықты философиялық тұрғыдан талдаған философ:", "answers": ["А.Камю", "А.Августин", "И.Кант", "Ф.Ницще", "М.Фуко"]}, {"block": 2, "prompt": "Адам өмірінің мәні бақытқа ұмтылуда деп есептеген философтар", "answers": ["Ежелгі грек философтары", "Жаңа Заман философтары", "18 ғ. француз ағартушылары", "20 ғ. батыс еуропа философтары", "Цифрлық дәуір философтары"]}, {"block": 2, "prompt": "Камюдің абсурд философиясындағы негізгі қайшылық қандай?", "answers": ["Адамның өмірден мән іздеуі мен дүниенің дайын жауап бермеуі", "Материалдық қажеттіліктерді өтей алмау", "Табиғат заңдарын өзгертуге ұмтылу", "Қоғамнан тәуелсіз болуға ұмтылу", "Сыртқы әлемге тәуелді болу"]}, {"block": 2, "prompt": "Ницшенің «Құдай өлді» деген тұжырымы нені білдіреді?", "answers": ["Дәстүрлі діни құндылықтардың бұрынғы беделінен айырылуын", "Атеизмнің пайда болуын", "Философиялық бағыттардың көбеюін", "Адамзат өмірінің аяқталуын", "Цифрлық дәуірдің басталуын"]}, {"block": 2, "prompt": "Экзистенциализмде адам өмірінің мәні қалай түсіндіріледі?", "answers": ["Адам өмірінің мәнін өз таңдауы мен жауапкершілігі арқылы қалыптастырады", "Өмірдің мәні алдын ала белгіленген", "Адам тағдыры өзгермейді", "Өмірдің мәні тек дінге байланысты", "Адам қоғамға толық бағынуы керек"]}, {"block": 2, "prompt": "Үш анық еңбегінде: “… өлімнен соң бір түрлі тіршілік бар. Екі өмірге де керекті іс — ұждан” деп жазған философ", "answers": ["Шәкәрім Құдайбердіұлы", "Абай Құнанбайұлы", "Шоқан Уәлиханов", "Ахмет Байтұрсынов", "Мағжан Жұмабаев"]}, {"block": 2, "prompt": "Шәкәрім Құдайбердіұлының «Үш анық» еңбегінде адам өмірінің мәнін айқындайтын негізгі моральдық ұғым қайсы?", "answers": ["Ар-ұждан", "Ерік", "Билік", "Байлық", "Даңқ"]}, {"block": 2, "prompt": "М. Хайдеггер философиясындағы Dasein ұғымы нені білдіреді?", "answers": ["Адамның өзінің болмысы туралы сұрақ қоя алатын ерекше өмір сүру тәсілін", "Адамның биологиялық тіршілік етуін", "Қоғамдық қатынастардың жиынтығын", "Бейболмыс мәселесін", "Табиғаттың материалдық негізін"]}, {"block": 2, "prompt": "Абайдың «Өлсе өлер табиғат, адам өлмес» деген өлең жолдарындағы негізгі философиялық идеяны көрсетіңіз", "answers": ["Адамның рухани болмысы мен игі істері мәңгі өлместікке әкеледі", "Адамның жаны мен тәні біртұтас, мәңгі өлмейді", "Адамзат табиғат заңына бағынбайды", "Адам табиғаттан жоғары", "Өлім – адам өміріндегі кездейсоқ құбылыс"]}, {"block": 2, "prompt": "Абайдың отыз төртінші қара сөзінде өмір мен өлімге қатысты қандай мәселе көтеріледі?", "answers": ["Өлімнің ақиқаттығы және адамның осы ақиқатты саналы түрде қабылдауы", "Адамның қоғамдағы әлеуметтік орны", "Табиғат пен адам арасындағы байланыс", "Адамның білім алу қажеттілігі", "Қоғамдағы мәселелерді шешу жөнінде"]}, {"block": 2, "prompt": "Шәкәрімнің «Үш анық» еңбегіндегі жан мен тән арақатынасы туралы көзқарасын анықтаңыз.", "answers": ["Тән өледі, ал жан жоғалмайды", "Жан тек адамның қиялынан пайда болады", "Тән өлгеннен кейін жан да біржола жойылады", "Адамның болмысы тек тәннен тұрады", "Жан идеялар әлемінде өмір сүреді"]}, {"block": 2, "prompt": "Философияның “Аксиология”  бөлімі зерттейді:", "answers": ["құндылықтарды", "танымды", "адамды", "болмысты", "қоғамды"]}, {"block": 2, "prompt": "Құндылықтар мәселелерін зерттейтін философиялық пән:", "answers": ["аксиология", "гносеология", "онтология", "индукция", "дедукция"]}, {"block": 2, "prompt": "Этика терминін алғаш рет ғылымға енгізу үшін қолданған:", "answers": ["Аристотель", "Парменид", "Пифагор", "Платон", "Фалес"]}, {"block": 2, "prompt": "Конфуций іліміндегі адамгершіліктің алтын қағидасын көрсетіңіз", "answers": ["Өзіңе қаламағанды басқаға жасама", "Өзіңді өзің таны", "Адам-барлық заттың өлшемі", "Адам іздеп жүрмін", "Бір өзенге екі рет түсуге болмайды"]}, {"block": 2, "prompt": "Конфуций философиясындағы  “Жэнь” ұғымының мағынасы", "answers": ["Адамсүйгіштік", "Әділеттілік", "Парыз", "Еркіндік", "Ерік"]}, {"block": 2, "prompt": "Канттың “Адамды құрал ретінде пайдаланба, әрқашан мақсат тұт” қағидасы нені білдіреді?", "answers": ["Адамның қадір-қасиетін құрметтеуді", "Материалдық құндылықты арттыруды", "Адамды міндет орындаушы деп қарастыруды", "Жеке мүддені жоғары қоюды", "Адам еркіндігін шектеуді"]}, {"block": 2, "prompt": "Жүсіп Баласағұн философиясындағы “Құт” категориясының мағынасы", "answers": ["Бақыт, береке, игілік және рухани-әлеуметтік табыс", "Саяси билік пен үстемдік", "Әлеуметтік мәселелерді шешу", "Табиғат құбылыстарын зерттеу", "Философиямен айналысу"]}, {"block": 2, "prompt": "“Құтты білік” дастанындағы Күнтолды бейнесі қандай философиялық категорияны білдіреді?", "answers": ["Әділет – заң үстемдігі мен әділ биліктің қоғам тұрақтылығының негізі болуы", "Қанағат – адамның нәпсісін тежеп, рухани үйлесімге ұмтылуы", "Бақыт – материалдық игіліктерге қол жеткізу", "Сабыр – қиындықтарға төзімділік таныту", "Ақыл – дұрыс шешім қабылдаудың негізі"]}, {"block": 2, "prompt": "Утилитаризм этикалық теориясының негізгі қағидасы қандай?", "answers": ["Іс-әрекетті оның көпшілікке әкелетін пайдасы мен бақытына қарай бағалау", "Моральдық әрекетті адамның парызға адалдығы негізінде бағалау", "Моральдық әрекетті жеке адамның ләззаты арқылы бағалау", "Моральдық әрекетті дәстүрлі нормаларға сәйкестігі арқылы бағалау", "Адамның жеке мүддесін қоғамдық мүддеден жоғары қою"]}, {"block": 2, "prompt": "Этика философиялық пән ретінде нені зерттейді?", "answers": ["Адам мінез-құлқын реттейтін моральдық қағидаларды, нормалар мен құндылықтарды", "Қоғам салаларының даму заңдылықтарын", "Мемлекеттің саяси құрылымын, саяси партияларды", "Адамның танымдық қабілеттерін", "Әлеуметтік құбылыстардың пайда болуы мен қоғамға әсерін"]}, {"block": 2, "prompt": "Мораль дегеніміз не?", "answers": ["Адамдардың мінез-құлқын реттейтін нормалар мен құндылықтар жүйесі", "Мемлекет бекіткен заңдар жүйесі", "Қоғамның экономикалық қатынастары", "Дүниені сезім арқылы таным білуге болады деп есептейтін бағыт", "Шешендік өнер ілімі"]}, {"block": 2, "prompt": "Этика құрылымы қандай үш бөліктен тұрады?", "answers": ["Теоретикалық, нормативті, эмпирикалық этика", "Саяси, құқықтық, діни этика", "Жеке, қоғамдық, мемлекеттік этика", "Практикалық, эстетикалық, әлеуметтік этика", "Тарихи, мәдени, философиялық этика"]}, {"block": 2, "prompt": "Аристотельдің “Алтын орта” қағидасы нені білдіреді?", "answers": ["Қарама-қарсы шектен шыққан қасиеттердің арасындағы үйлесімді ұстануды", "Адамның барлық тілегін қанағаттандыруын", "Қоғамдық тәртіпке толық бағынуды", "Адамның жеке мүддесін қорғауды", "Адамның барлық тілегін қанағаттандыруын"]}, {"block": 2, "prompt": "Деонтология ұғымы нені білдіреді?", "answers": ["Моральдық міндет пен парыз туралы ілім", "Бақыт пен ләззат туралы ілім", "Құндылықтар туралы философиялық ілім", "Қоғамдық қатынастар туралы ілім", "Адамның танымдық қабілеттері туралы ілім"]}, {"block": 2, "prompt": "Кәсіби этика дегеніміз", "answers": ["Белгілі бір кәсіптегі мамандардың моральдық қағидалары мен мінез-құлық нормалары", "Мемлекеттік басқарудың құқықтық ережелері", "Адамның жеке өміріндегі әдет-ғұрыптар", "Қоғамның саяси құндылықтары", "Ғылыми зерттеудің әдіснамалық қағидалары"]}, {"block": 2, "prompt": "Ғалымның кәсіби этикасына қай қағида сәйкес келеді?", "answers": ["Ғылыми нәтижелерді бұрмаламау және плагиатқа жол бермеу", "Басқа зерттеушілердің еңбегін дереккөзсіз пайдалану<variant> Зерттеу нәтижелерін тексерусіз жариялау", "Қарама-қайшы деректерді жасыру", "Ғылыми нәтижелерді өз мүддесіне қарай өзгерту"]}, {"block": 2, "prompt": "Шәкәрім Құдайбердіұлының этикалық философиясындағы негізгі ілім қалай аталады?", "answers": ["Ар ілімі", "Бақыт ілімі", "Еркіндік ілімі", "Таным ілімі", "Қоғам ілімі"]}, {"block": 2, "prompt": "Аристотель этика мәселелерін қай еңбегінде жүйелі түрде қарастырған?", "answers": ["“Никомах этикасы”", "“Мемлекет”", "“Саясат”", "“Метафизика”", "“Поэтика”"]}, {"block": 2, "prompt": "Утилитаризмнің дамуына үлес қосқан ойшылдар қатарын көрсетіңіз.", "answers": ["А. Смит, И. Бентам, Дж. С. Милль", "Аристотель, Платон, Сократ", "И. Кант, Г. Гегель, И. Фихте", "Ч. Пирс, Дж. Дьюи, У. Джеймс", "Р. Декарт, Б. Спиноза, Г. Лейбниц"]}, {"block": 2, "prompt": "«Адам еркін болуға мәжбүр» деген әйгілі философиялық сөздің авторы кім?", "answers": ["Жан-Поль Сартр", "Иммануил Кант", "Жан-Жак Руссо", "Бенедикт Спиноза", "Мартин Хайдеггер"]}, {"block": 2, "prompt": "Жан-Поль Сартрдың «Экзистенциализм – гуманизм» еңбегі бойынша адамның кім болатыны не арқылы қалыптасады?", "answers": ["Өзінің таңдаулары мен әрекеттері арқылы", "Алдын ала дайын берілген тағдыр арқылы", "Қоғамның қатаң заңдары мен ережелері арқылы", "Ата-анасының әлеуметтік жағдайы арқылы", "Табиғи инстинкттер мен сезімдер арқылы"]}, {"block": 2, "prompt": "Сартрдың «Мәннен бұрын өмір сүру» тұжырымы нені білдіреді?", "answers": ["Адам өз таңдауы арқылы қалыптасып, әрекетіне жауап береді", "Адамның тағдыры алдын ала белгіленген", "Адам қоғам заңдарына ғана тәуелді", "Адам өз әрекетіне жауап бермейді", "Адам сыртқы жағдайларды өзгерте алмайды"]}, {"block": 2, "prompt": "Руссоның «Адам еркін болып туады, бірақ барлық жерде бұғауда» деген сөзі нені білдіреді?", "answers": ["Табиғи еркіндік пен қоғамдық тәуелділік арасындағы қайшылықты", "Жеке меншік пен жұмысшылар арасындағы қайшылықты", "Ғылым мен дін арасындағы қайшылықты", "Ақыл мен сезім арасындағы қайшылықты", "Ұлттық дәстүр мен жаһандану арасындағы қайшылықты"]}, {"block": 2, "prompt": "Жан-Жак Руссоның пікірінше, азаматтық қоғамдағы шынайы саяси еркіндік дегеніміз не?", "answers": ["Адамның өзі қатысып қабылдаған ортақ заңдар мен жалпы ерікке бағынуы", "Мемлекеттік заңдардың ешбіріне бағынбай, өз қалауынша өмір сүруі", "Жеке билеушінің бұйрықтарын сөзсіз орындауы", "Қоғамдық міндеттерден босатылып, тек жеке мүддесін көздеуі", "Кез келген мемлекеттік институттарды толығымен жоюы"]}, {"block": 2, "prompt": "Дүниедегі барлық құбылыстар мен адам әрекеттерінің белгілі бір себеп-салдарлық байланыстарға тәуелді екенін мойындайтын философиялық ұстаным?", "answers": ["Детерминизм", "Индетерминизм", "Волюнтаризм", "Экзистенциализм", "Агностицизм"]}, {"block": 2, "prompt": "Адамның еркі мен таңдауын тек сыртқы себептер арқылы толық түсіндіруге болмайды, адам еркін шешім қабылдауға қабілетті деп есептейтін көзқарас қайсы?", "answers": ["Индетерминизм", "Фатализм", "Позитивизм", "Прагматизм", "Детерминизм"]}, {"block": 2, "prompt": "Жан-Поль Сартрдың «Адам еркін болуға мәжбүр» деген тұжырымы нені білдіреді?", "answers": ["Адам таңдау жасаудан бас тартса да, бәрібір таңдау жасайды", "Адам таңдау жасай алмайды", "Бостандықтың ешқандай маңызы жоқ", "Таңдау жасау әрдайым оңай", "Адам өз әрекеттері үшін жауап бермейді"]}, {"block": 2, "prompt": "Жауапкершілік дегеніміз не?", "answers": ["Қабылданған шешімнің салдарын түсіну және оған жауап беру", "Өзгелердің шешімдерін қабылдау", "Шешімнің салдарын елемеу", "Кездейсоқ әрекет ету", "Өз міндеттерінен бас тарту"]}, {"block": 2, "prompt": "Абайдың «Толық адам» тұжырымдамасы еркіндік философиясында қандай тұлғаны сипаттайды?", "answers": ["Ақыл, қайрат, жүрек үйлесіміне негізделген, білімді, әділетті және мейірімді тұлғаны", "Тек өз қара басының пайдасын ойлайтын, дербес өмір сүретін тұлғаны", "Қоғамдық өмірден оқшауланып, тақуалық жолға түскен тұлғаны", "Билік пен байлық арқылы өзгелерге үстемдік жүргізетін тұлғаны", "Дәстүрлі құндылықтардан толық бас тартқан тұлғаны"]}, {"block": 2, "prompt": "Алаш қозғалысының жетекшісі Әлихан Бөкейхан ұлттық еркіндікке қол жеткізудің басты саяси-құқықтық жолы ретінде нені ұсынды?", "answers": ["Ұлттық автономия құруды және халықтың өзін-өзі басқаруын", "Отарлық әкімшіліктің саясатын өзгеріссіз қабылдауды", "Барлық саяси партиялардың қызметін тоқтатуды", "Көшпелі өмір салтын сақтау үшін білім беруден бас тартуды", "Басқа мемлекеттердің құрамына толықтай сіңісіп кетуді"]}, {"block": 2, "prompt": "Ахмет Байтұрсынұлының философиялық көзқарасы бойынша халықтың рухани тәуелсіздігі мен ұлттық бірегейлігінің ең басты негізі неде?", "answers": ["Ана тілінде, білім мен ұлттық сананың оянуында", "Тек экономикалық сауда-саттықтың дамуында", "Көршілес елдердің мәдениетін толық көшіріп алуда", "Әскери күш-қуатты арттыруда", "Діни рәсімдерді қатаң сақтауда"]}, {"block": 2, "prompt": "«Оян, қазақ!» жинағы арқылы халықтың саяси-рухани санасын оятып, азаттық идеясын көтерген Алаш қайраткері кім?", "answers": ["Міржақып Дулатұлы", "Мағжан Жұмабаев", "Жүсіпбек Аймауытов", "Әлихан Бөкейхан", "Шәкәрім Құдайбердіұлы"]}, {"block": 2, "prompt": "Адам еркіндігінің негізгі шекарасы қай жерден басталады?", "answers": ["Басқа адамдардың құқықтары мен бостандықтары басталған жерден", "Материалдық мүмкіндіктері таусылған жерден", "Мемлекеттік шекарадан", "Қоғамдық дәстүрлер аяқталған жерден", "Адамның физикалық күші шектелген жерден"]}, {"block": 2, "prompt": "Рене Декарт бойынша адам еркіндігінің негізі неде?", "answers": ["Ойлау, күмәндану және саналы шешім қабылдау", "Мемлекетке бағыну", "Материалдық байлық", "Табиғи инстинкттер", "Дәстүрді сақтау"]}, {"block": 2, "prompt": "Канттың категориялық императиві бойынша адам өзгелерге қалай қарауы керек?", "answers": ["Оларды тек құрал емес, дербес мақсат ретінде құрметтеуі керек", "Оларды бәсекелес ретінде қабылдауы керек", "Оларды тек орындаушы деп қарауы керек", "Өз мүддесіне пайдалануы керек", "Еріксіз тіршілік иесі деп қарауы керек"]}, {"block": 2, "prompt": "Сартрдың еркіндік туралы негізгі тұжырымы қандай?", "answers": ["Адам өз болмысын таңдауы мен әрекеті арқылы қалыптастырады", "Адам барлық жерде шектеулі", "Еркіндік – қажеттілікті түсіну", "Еркіндік – құмарлықтан арылу", "Еркіндік – тек ойлау қабілеті"]}, {"block": 2, "prompt": "Цифрлық еркіндік дегеніміз не?", "answers": ["Ақпарат алу, пікір білдіру және жеке деректерді қорғау құқығы", "Интернетте ақпаратты шектеусіз тарату", "Цифрлық технологиялардан бас тарту", "Алгоритмдерге толық сену", "Жеке деректерді шексіз жинауға рұқсат беру"]}, {"block": 2, "prompt": "Шәкәрім Құдайбердіұлының «Үш анық» еңбегінде адамның ішкі еркіндігі мен адамгершілік өмірін реттейтін басты ішкі моральдық тірек ретінде не аталады?", "answers": ["Ар-ұждан", "Заңдық жаза", "Қоғамдық бедел", "Материалдық дәулет", "Саяси билік"]}, {"block": 2, "prompt": "Ахмет Байтұрсынұлының халықты рухани ұйқыдан оянуға, білім мен еңбекке, қоғамдық белсенділікке шақырған шығармалар жинағы қалай аталады?", "answers": ["«Маса»", "«Оян, қазақ!»", "«Үш анық»", "«Тәрбиеге жетекші»", "«Шолпанның күнәсі»"]}, {"block": 2, "prompt": "«Сизиф туралы миф» және «Бүлікшіл адам» еңбектерінде абсурдтық әлемдегі адамның ішкі еркіндігі мен бүлік мәселесін зерттеген экзистенциализм философы кім?", "answers": ["Альбер Камю", "Жан-Поль Сартр", "Карл Ясперс", "Мартин Хайдеггер", "Габриэль Марсель"]}, {"block": 2, "prompt": "«Тақсыр» («Патша») еңбегінде саяси ерік, билік және қоғамдық тәртіпті сақтау үшін билеушінің әрекет ету қағидаларын қарастырған Қайта өрлеу дәуірінің ойшылы кім?", "answers": ["Никколо Макиавелли", "Джон Локк", "Жан-Жак Руссо", "Шарль Луи Монтескье", "Томас Мор"]}, {"block": 2, "prompt": "Платонның «Мемлекет» диалогындағы үңгір туралы аллегория бойынша адамның шынайы еркіндікке жету жолы неден басталады?", "answers": ["Көлеңкелер әлемінен шығып, ақиқат пен білім нұрын танудан", "Үңгір ішіндегі тәртіпке толықтай бейімделуден", "Сезімдік ләззаттар мен құмарлықтарды арттырудан", "Мемлекеттік билікті күшпен басып алудан", "Қоғамдық пікірді еш күмәнсіз қабылдаудан"]}, {"block": 2, "prompt": "Бенедикт Спинозаның «Этика» еңбегіндегі еркіндік туралы басты философиялық формула қандай мағынаны білдіреді?", "answers": ["Еркіндік дегеніміз - танылған қажеттілік", "Еркіндік дегеніміз - ешқандай заңға бағынбау", "Еркіндік дегеніміз - кездейсоқ таңдау жасау", "Еркіндік дегеніміз - сыртқы ортадан оқшаулану", "Еркіндік дегеніміз - билікке қарсы шығу"]}, {"block": 2, "prompt": "Қожа Ахмет Яссауидің «Диуани хикмет» еңбегінде рухани еркіндікке жетудің басты жолы қандай?", "answers": ["Нәпсіні тәрбиелеу, сабыр сақтау, қанағат ету және ақиқатқа ұмтылу", "Байлық пен билікке ұмтылу", "Саяси күрес жүргізу", "Табиғатты зерттеу", "Өзге мәдениеттерді қабылдау"]}, {"block": 2, "prompt": "Алаш қайраткерлері ұлттық еркіндіктің негізі деп нені санады?", "answers": ["Ұлттық автономия, жер тұтастығы, ана тілі мен білімді дамыту", "Отарлық тәртіпті сақтау", "Көшпелі өмір салтын ғана ұстану", "Шетелдік басқару жүйесін қабылдау", "Қоғамдық ұйымдарға тыйым салу"]}, {"block": 2, "prompt": "Әлихан Бөкейханның ұлттық өзін-өзі анықтау идеясының негізі қандай?", "answers": ["Халықтың өз тағдырын өзі шешуі және жеріне иелік етуі", "Билікті бір қолға шоғырландыру", "Жеке меншікті жою", "Шетелдік мемлекеттерге тәуелді болу", "Халық құқықтарын шектеу"]}, {"block": 2, "prompt": "А. Байтұрсынұлының ағартушылық идеясының негізгі мақсаты қандай?", "answers": ["Ана тілін сақтау, білім мен ғылымды дамыту", "Кәсіпкерлікті ғана дамыту", "Оқуды шетел тілдеріне көшіру", "Саяси партияларды шектеу", "Шетел мәдениетінен бас тарту"]}, {"block": 2, "prompt": "Міржақып Дулатұлының «Оян, қазақ!» еңбегінің негізгі идеясы қандай?", "answers": ["Ұлттық сананы ояту, тарихтан сабақ алу және тәуелсіздікке ұмтылу", "Сауда-саттықты дамыту", "Тағдырға мойынсұну", "Ескі дәстүрлерді өзгеріссіз сақтау", "Шетелдік билікке сүйену"]}, {"block": 2, "prompt": "Түркі және қазақ философиясындағы «этикоцентризм» дегеніміз не?", "answers": ["Адамгершілік пен ар-ұжданды басты құндылық санау", "Табиғатты ғылыми тұрғыдан зерттеу", "Материалдық байлықты жоғары қою", "Саяси билікті басты орынға қою", "Ақыл-ой мүмкіндіктерін дәріптеу"]}, {"block": 2, "prompt": "Жүсіп Баласағұнның «Құтты білік» дастанының негізгі идеясы қандай?", "answers": ["Әділет, ақыл, қанағат және ізгілікке негізделген қоғам құру", "Табиғат заңдарын зерттеу", "Ғарыш қозғалысын түсіндіру", "Материалдық байлықты арттыру", "Саяси билікті күшейту"]}, {"block": 2, "prompt": "«Құтты білік» дастанындағы төрт кейіпкер қандай құндылықтарды білдіреді?", "answers": ["Әділет, дәулет, ақыл және қанағат", "Күш, байлық, билік және атақ", "Жер, су, ауа және от", "Өткен, бүгін, болашақ және мәңгілік", "Ғылым, өнер, дін және құқық"]}, {"block": 2, "prompt": "Қожа Ахмет Яссауидің «Диуани хикмет» еңбегінің негізгі идеясы қандай?", "answers": ["Ар тазалығы, рухани тазару және адамгершілікке жету", "Материалдық байлық жинау", "Ғылым мен логиканы дамыту", "Мемлекеттік басқаруды үйрену", "Қоғамнан оқшаулану"]}, {"block": 2, "prompt": "Яссауи іліміндегі «хәл ілімі» нені білдіреді?", "answers": ["Ақиқатты жүрекпен сезіну және рухани тәжірибе арқылы тану", "Діни рәсімдерді орындау", "Табиғатты ғылыми зерттеу", "Қоғамдық тәртіпке бағыну", "Мемлекеттік басқару өнерін меңгеру"]}, {"block": 2, "prompt": "Яссауи бойынша кемел адам болудың басты шарты қандай?", "answers": ["Нәпсіні жеңу, рухани тазару және халыққа қызмет ету", "Қоғамнан оқшаулану", "Байлық пен мансапқа жету", "Шешендік пен білімді меңгеру", "Дәстүрді өзгеріссіз сақтау"]}, {"block": 2, "prompt": "Қазақ дүниетанымындағы «Құт» ұғымы нені білдіреді?", "answers": ["Бақ-береке, рухани игілік және өмірлік қуат", "Материалдық байлық пен табыс", "Саяси билік пен бедел", "Тағдырға мойынсұну", "Туыстық байланыс"]}, {"block": 2, "prompt": "«Қанағат» ұғымының мағынасы қандай?", "answers": ["Барға шүкір ету, ашкөздік пен нәпсіні тежеу", "Қоғамнан оқшаулану", "Рухани ізденіспен ғана айналысу", "Бәсекеден бас тарту", "Еңбекті шектеу"]}, {"block": 2, "prompt": "Қазақ дүниетанымындағы «Тәуба» ұғымы нені білдіреді?", "answers": ["Қателігін мойындау, рухани тазару және шүкіршілік ету", "Қоғамдық істерден бас тарту", "Заң бұзғаны үшін жазалану", "Өз әрекетін ақтау", "Өткенді ғана еске алу"]}, {"block": 2, "prompt": "«Обал» ұғымының негізгі мәні қандай?", "answers": ["Табиғатқа қиянат жасамау және ысыраптан сақтану", "Материалдық шығынды есептеу", "Айыппұл төлеу", "Өз құқығын қорғау", "Табиғи байлықтарды бөлу"]}, {"block": 2, "prompt": "Қазақ этикасындағы «Намыс» ұғымы нені білдіреді?", "answers": ["Ар-ождан мен абыройды қорғайтын рухани қасиет", "Бәсекелестік пен көшбасшылық", "Өз пікірін өзгелерге мойындату", "Қоғамнан оқшаулану", "Байлық арқылы ерекшелену"]}, {"block": 2, "prompt": "Қазақ дүниетанымындағы «Көңіл» және «Пейіл» ұғымдары нені сипаттайды?", "answers": ["Жан тазалығы, ақ ниет, жомарттық пен мейірімділік", "Мінез бен темперамент", "Іскерлік пен ынтымақтастық", "Ақыл мен логикалық ойлау", "Қуаныш пен шаттық"]}, {"block": 2, "prompt": "Қазақ философиясындағы «Нала» ұғымы нені білдіреді?", "answers": ["Әділетсіздік пен ауыр тағдырдан туған мұң мен күйзеліс", "Өткенді сағынышпен еске алу", "Қиындықты жеңуге деген жігер", "Қоғамнан оқшаулану", "Қателікті түсініп, ойлану"]}, {"block": 2, "prompt": "Абайдың «Толық адам» іліміндегі үш негізгі қасиет қандай?", "answers": ["Нұрлы ақыл, ыстық қайрат, жылы жүрек", "Ғылым, еңбек және заң", "Сабыр, қанағат және ерік", "Дәстүр, тіл және тарих", "Білім, өнер және белсенділік"]}, {"block": 2, "prompt": "Абайдың «Адам бол!» қағидасының мәні қандай?", "answers": ["Білім алу, еңбек ету, әділетті болу және рухани жетілу", "Кәсіпкерлікті дамыту", "Дәстүрді өзгеріссіз сақтау", "Қоғамнан оқшаулану", "Билікке араласу"]}, {"block": 2, "prompt": "Абай атаған «Бес дұшпан» қандай қасиеттер?", "answers": ["Өсек, өтірік, мақтаншақтық, еріншектік, бекер мал шашу", "Талап, еңбек, терең ой, қанағат, рақым", "Ақыл, қайрат, жүрек, әділет, сабыр", "Ашу, қорқыныш, қызғаныш, күмән, өкініш", "Оқшаулану, үнсіздік, енжарлық, немқұрайлылық, жалқаулық"]}, {"block": 2, "prompt": "Шәкәрім Құдайбердіұлының негізгі этикалық ілімі қалай аталады?", "answers": ["Ар ілімі", "Қоғамдық келісім", "Тарихи прогресс", "Ашық қоғам", "Мәдени-тарихи типтер"]}, {"block": 2, "prompt": "Шәкәрім бойынша «Ұждан» қандай үш қасиеттен тұрады?", "answers": ["Ынсап, әділет және мейірім", "Ақыл, қайрат және жүрек", "Сабыр, қанағат және шүкір", "Білім, еңбек және талап", "Намыс, жігер және батылдық"]}, {"block": 2, "prompt": "Шәкәрім бойынша бақытты өмір сүрудің басты шарты қандай?", "answers": ["Ар тазалығы, адал еңбек және білім", "Заңға бағыну", "Байлық жинау", "Діни рәсімдерді орындау", "Дәстүрді сақтау"]}, {"block": 2, "prompt": "Көшпелілердің уақыт пен кеңістікті қабылдау ерекшелігі қандай?", "answers": ["Табиғат ырғағына сай өмір сүру және кеңістікті еркін игеру", "Уақытты қатаң күнтізбемен өлшеу", "Тұйық кеңістікте өмір сүру", "Қалалық өмірге бейімделу", "Уақытты тек діни мейрамдармен өлшеу"]}, {"block": 2, "prompt": "Қазақ халқының ұлттық идеясының негізгі құндылықтары қандай?", "answers": ["Тәуелсіздік, бірлік, ана тілі, тарихи жады және әділеттілік", "Еркін сауда мен кәсіпкерлік", "Цифрландыру мен индустрияландыру", "Қатаң тәртіп пен әскери қуат", "Рулық және діни тұйықтық"]}, {"block": 2, "prompt": "Махмұд Қашғаридің «Диуани лұғат ат-түрк» еңбегінің маңызы неде?", "answers": ["Түркі халықтарының тілі, тарихы, дүниетанымы мен мәдениетін танытуында", "Түркілердің әскери жорықтарын баяндауында", "Араб және парсы мәдениетін зерттеуінде", "Сауда ережелерін түсіндіруінде", "Түркі жазуының емлесін ғана қарастыруында"]}, {"block": 3, "prompt": "Эстетика философиясының негізгі зерттеу нысаны қандай?", "answers": ["адамның дүниені эстетикалық қабылдауы, сұлулық пен өнердің мәні", "қоғамның саяси құрылымы мен билік қатынастары", "табиғаттың физикалық заңдылықтары", "адамның экономикалық әрекеттері", "қоғамның құқықтық нормалары"]}, {"block": 3, "prompt": "Эстетикалық категориялардың ішінде адамның қорқыныш пен таңданыс сезімдерін қатар тудыратын категория қайсысы?", "answers": ["асқақтық", "комедиялық", "күнделіктілік", "ұсқынсыздық", "ирониялық"]}, {"block": 3, "prompt": "Көне грек тілінен аударғанда «мимесис» ұғымы қандай мағына береді?", "answers": ["еліктеу, бейнелеу және қайта жасау", "тазару, арылу және рухани жаңару", "ойлау, пайымдау және логикалық талдау", "басқару, ұйымдастыру және тәртіп орнату", "зерттеу, бақылау және тәжірибе жасау"]}, {"block": 3, "prompt": "Қазақ этноэстетикасына не әсер етті?", "answers": ["Көшпелі өмір, табиғатпен байланыс және ұлттық дүниетаным", "Цифрлық технологиялар мен жаһандану", "Экономика, нарық және қаржы жүйесі", "Саяси басқару мен мемлекеттік билік", "Шетелдік мәдениет пен батыстық үлгілер"]}, {"block": 3, "prompt": "Қазақ ою-өрнегінің мәдени маңызы неде?", "answers": ["Ұлттық дүниетаным, талғам және мәдени белгілерді бейнелеуінде", "Бұйымдардың бағасы мен сапасын арттыруында", "Киімнің пішіні мен сәнін өзгертуде", "Қолөнер мен өндірісті жетілдіруде", "Геометриялық пішіндер мен симметрияны қайталауда"]}, {"block": 3, "prompt": "«Өнер» ұғымының түп-төркіні латынның «ars, artis» сөздерінен шыққан, ол бастапқыда қандай мағынаны білдірген?", "answers": ["Кәсіп, қолөнер, белгілі бір істі шеберлікпен орындау", "Табиғат заңдылықтарын логикалық талдау", "Мемлекетті басқару және саяси шешім қабылдау", "Сезімдік түйсіктерден бас тартып, ақылға сүйену", "Қоғамдық қатынастарды құқықтық реттеу"]}, {"block": 3, "prompt": "«Мимесис» және «катарсис» ұғымдарын эстетикалық термин ретінде жүйелеп енгізген көне грек философы кім?", "answers": ["Аристотель", "Сократ", "Демокрит", "Пифагор", "Гераклит"]}, {"block": 3, "prompt": "Өнердің адамға эстетикалық ләззат пен рухани қанағат сыйлауы оның қандай қызметіне жатады?", "answers": ["Гедонистік қызметіне", "Тәрбиелік қызметіне", "Сендіру және иландыру қызметіне", "Көркемдік-тұжырымдамалық қызметіне", "Ақпараттық-коммуникативтік қызметіне"]}, {"block": 3, "prompt": "Грек тілінен аударғанда «aisthetikos» (эстетика) сөзі қандай мағына береді?", "answers": ["Сезіну, сезімдік, сезім арқылы қабылданатын", "Ақылмен пайымдау, логикалық ойлау", "Еліктеу, шындықты дәлме-дәл көшіру", "Тазару, рухани жеңілдеу", "Үйлесімділік, математикалық тәртіп"]}, {"block": 3, "prompt": "Көркем мәтіннің таңбалық табиғатын, оның мағыналық құрылымы мен белгілер жүйесін зерттейтін эстетикалық бағыт қайсы?", "answers": ["Семиотикалық эстетика", "Биологизаторлық эстетика", "Сенсуалистік эстетика", "Ортағасырлық діни эстетика", "Эмпирикалық эстетика"]}, {"block": 3, "prompt": "Өмір мен өлім, мәңгілік, тағдыр және адам болмысының шектеулілігі туралы философиялық толғаныстар қай тұлғаның қобыз сарындары мен аңыздарында көрініс тапқан?", "answers": ["Қорқыт ата", "Дәулеткерей", "Тәттімбет", "Дина Нұрпейісова", "Бұқар жырау"]}, {"block": 3, "prompt": "Қазақтың дәстүрлі эстетикалық мәдениетінде сөз өнері мен қоғамдық-рухани мәселелерді ұштастырған, Абылай ханның ақылшысы болған ұлы жырау кім?", "answers": ["Бұқар жырау", "Асан қайғы", "Қазтуған жырау", "Шалкиіз жырау", "Доспамбет жырау"]}, {"block": 3, "prompt": "«Поэтика» еңбегінің авторы, өнердегі мимесис пен трагедияның катарсис қызметін теориялық тұрғыдан негіздеген антикалық философ кім?", "answers": ["Аристотель", "Платон", "Сократ", "Пифагор", "Гесиод"]}, {"block": 3, "prompt": "Эстетикалық дүниетаным адамның қандай қабілеттерінің бірлігі арқылы қалыптасады?", "answers": ["сезім, қиял, интуиция және ақыл-ойдың бірлігі арқылы", "тек логикалық ойлау арқылы", "тек практикалық әрекет арқылы", "тек биологиялық қажеттіліктер арқылы", "тек әлеуметтік нормаларды қабылдау арқылы"]}, {"block": 3, "prompt": "Эстетика дегеніміз не?", "answers": ["Әсемдік пен көркемдікті зерттейтін философиялық ғылым", "Табиғат пен қоғамның даму заңдарын зерттейтін ілім", "Адамның танымы мен ақиқатқа жету жолдарын зерттейтін ғылым", "Адамгершілік нормалары мен құндылықтарды зерттейтін ілім", "Болмыстың негізі мен құрылымын зерттейтін сала"]}, {"block": 3, "prompt": "Өнер философиясы нені зерттейді?", "answers": ["Өнердің мәнін, құндылығын және адам өміріндегі орнын", "Бейнелеу және сәулет өнерінің техникалық әдістерін", "Халықтардың тұрмысы мен шаруашылығын", "Адам психикасының физиологиялық үдерістерін", "Саяси билік пен мемлекеттік басқаруды"]}, {"block": 3, "prompt": "Аристотельдің «мимесис» ұғымы нені білдіреді?", "answers": ["Табиғат пен өмірге шығармашылықпен еліктеуді", "Өнер арқылы пайда табуды", "Саяси билік пен заңдарды нығайтуды", "Табиғатты өзгеріссіз көшіруді", "Ғылыми есептеулерді қолдануды"]}, {"block": 3, "prompt": "Аристотель бойынша «катарсис» көрерменге қалай әсер етеді?", "answers": ["Қорқыныш пен аяушылық арқылы рухани тазартады", "Тұрмыстық мәселелерді шешіп, жағдайын жақсартады", "Ғылыми білім мен жаңалықтарды меңгертеді", "Қоғамдық ережелер мен басқаруды үйретеді", "Дене күшін және еңбек өнімділігін арттырады"]}, {"block": 3, "prompt": "Ежелгі гректегі «калокагатия» ұғымы нені білдіреді?", "answers": ["Сыртқы сұлулық пен ішкі адамгершіліктің үйлесімін", "Музыка мен ғарыштың сандық үйлесімін", "Трагедиялық кейіпкердің тағдырмен күресін", "Материалдық дүниенің идеялар әлеміне тәуелділігін", "Шығарманың мазмұны мен формасының қайшылығын"]}, {"block": 3, "prompt": "Этноэстетика дегеніміз не?", "answers": ["Халықтың сұлулық пен өнер туралы түсінігін зерттейтін бағыт", "Әлемдік өнер мен мәдениет үлгілерін қалыптастыратын ілім", "Цифрлық технологиялар мен виртуалды өнерді зерттейтін сала", "Ежелгі мүсін мен сәулет өнерін зерттейтін пән", "Бейсаналықтың шығармашылыққа әсерін зерттейтін бағыт"]}, {"block": 3, "prompt": "Өнердің қоғам мәселелерін көркемдік тұрғыдан талдап, бағалау қызметі қалай аталады?", "answers": ["Көркемдік-тұжырымдамалық қызметі", "Гедонистік қызметі", "Жұбатушы-өтемдік қызметі", "Болжау қызметі", "Сендіру қызметі"]}, {"block": 3, "prompt": "Өнердің ғылыми таным үшін қолжетімділігі шектеулі өмір құбылыстарын көркем бейнелер арқылы танып, жаңа ойлар ашуға мүмкіндік беретін қызметі қайсы?", "answers": ["Танымдық-эвристикалық қызметі", "Эстетикалық қызметі", "Қоғамдық-түрлендірушілік қызметі", "Гедонистік қызметі", "Тәрбиелік қызметі"]}, {"block": 3, "prompt": "Эстетиканың негізгі қарама-қарсы категориялары қайсы?", "answers": ["Әсемдік пен ұсқынсыздық, асқақтық пен төмендік, трагедиялық пен комедиялық", "Сана мен материя, кеңістік пен уақыт, себеп пен салдар", "Себептілік пен кездейсоқтық, қажеттілік пен еркіндік, мән мен құбылыс", "Игілік пен зұлымдық, парыз бен ар-ождан, бақыт пен өмір мәні", "Сезім мен ақыл, тәжірибе мен теория, ақиқат пен адасу"]}, {"block": 3, "prompt": "Өнердің тәрбиелік қызметі адам бойындағы қандай қасиеттерді дамытады?", "answers": ["Адамгершілікті, эстетикалық талғамды және рухани мәдениетті", "Материалдық байлыққа ұмтылу мен тұтынушылықты", "Техникалық дағдылар мен еңбек өнімділігін", "Дарашылдық пен қоғамнан оқшаулануды", "Өзгенің пікірін қабылдамау мен біржақтылықты"]}, {"block": 3, "prompt": "Қоғам философиялық ұғым ретінде нені білдіреді?", "answers": ["Адамдардың бірлескен өмір сүру жүйесін", "Табиғат құбылыстарының жиынтығын", "Жеке адамның психологиялық ерекшеліктерін", "Мемлекеттік басқару органдарының жүйесін", "Материалдық және экономикалық қатынастар жиынтығын"]}, {"block": 3, "prompt": "Әлеуметтік философия нені зерттейді?", "answers": ["Қоғамның мәнін және дамуының жалпы заңдылықтарын", "Табиғаттың физикалық заңдары мен құбылыстарын", "Адамның биологиялық құрылысы мен эволюциясын", "Тілдің грамматикалық құрылымы мен заңдылықтарын", "Жеке адамның физиологиялық және жүйке ерекшеліктерін"]}, {"block": 3, "prompt": "Әлеуметтік эпистемология нені зерттейді?", "answers": ["Білімнің қоғамда қалыптасуы мен таралуын", "Табиғат заңдылықтарын", "Адамның биологиялық дамуын", "Мемлекеттің саясатын", "Өнер мен эстетиканы"]}, {"block": 3, "prompt": "Платонның мінсіз мемлекеті қандай үш топтан тұрады?", "answers": ["Философ-билеушілер, сақшылар, өндірушілер", "Ақсүйектер, шаруалар, құлдар", "Жұмысшылар, кәсіпкерлер, саудагерлер", "Дінбасылар, әскерилер, қолөнершілер", "Азаматтар, шетелдіктер, құлдар"]}, {"block": 3, "prompt": "Аристотель бойынша мемлекеттің мақсаты қандай?", "answers": ["Азаматтардың бақытты өмірін қамтамасыз ету", "Әскерді күшейту", "Байлықты бөлу", "Билеушінің билігін арттыру", "Әлеуметтік айырмашылықтарды жою"]}, {"block": 3, "prompt": "Августиннің «Құдайы қала» және «Жер қаласы» идеясы нені білдіреді? <variant> Рухани және жердегі өмірдің айырмашылығын", "answers": ["Мемлекеттің екіге бөлінуін", "Байлар мен кедейлердің айырмашылығын", "Шіркеу мен мемлекеттің бәсекесін", "Монархия мен демократияны"]}, {"block": 3, "prompt": "Томас Мордың «Утопиясында» қандай қоғам сипатталады?", "answers": ["Ортақ еңбек пен теңдікке негізделген қоғам", "Жеке меншік пен бәсекеге негізделген қоғам", "Әскери диктатура", "Діни билік үстем қоғам", "Әлеуметтік теңсіздік қоғамы"]}, {"block": 3, "prompt": "Кампанелланың «Күн қаласы» шығармасының негізгі идеясы қандай? <variant> Ортақ меншік пен теңдікке негізделген қоғам", "answers": ["Жеке меншік пен бәсеке", "Монархтың шексіз билігі", "Қатаң таптық бөлініс", "Еркін нарық"]}, {"block": 3, "prompt": "Макиавеллидің саяси көзқарасының ерекшелігі қандай?", "answers": ["Саясатты діни моральдан бөліп қарастыру", "Мемлекетті дін арқылы басқару", "Жеке меншікті жою", "Барлық азаматқа бірдей билік беру", "Мемлекеттік биліктен бас тарту"]}, {"block": 3, "prompt": "Гоббс адамдардың табиғи жағдайын қалай сипаттады?", "answers": ["Барлығының барлығына қарсы күресі", "Толық бейбітшілік", "Экономикалық тұрақтылық", "Заңмен реттелген өмір", "Діни бірлік"]}, {"block": 3, "prompt": "Гоббс бойынша қоғамдық келісімнің мақсаты қандай?", "answers": ["Қауіпсіздік пен тәртіп орнату", "Жеке меншікті жою", "Діни билікті күшейту", "Экономиканы тоқтату", "Әлеуметтік топтарды жою"]}, {"block": 3, "prompt": "Билікті бөлу принципі нені білдіреді?", "answers": ["Заң шығарушы, атқарушы және сот билігін бөлу", "Барлық билікті бір адамға беру", "Мемлекеттік билікті жою", "Сотты заң шығарушыға бағындыру", "Билікті әскерге беру"]}, {"block": 3, "prompt": "Ағартушылық дәуірінің басты идеясы қандай?", "answers": ["Ақыл, білім, еркіндік және табиғи құқықтар", "Діни догмаларға бағыну", "Монархтың шексіз билігі", "Ғылымды жоққа шығару", "Ескі тәртіпті сақтау"]}, {"block": 3, "prompt": "Руссоның қоғамдық келісім теориясының негізгі идеясы қандай?", "answers": ["Биліктің көзі – халықтың жалпы еркі", "Билік тек монархқа тиесілі", "Тәртіп күшпен орнайды", "Адам барлық құқықтарынан бас тартуы керек", "Мемлекет шіркеуге бағынуы тиіс"]}, {"block": 3, "prompt": "Поппердің «Ашық қоғам» идеясы қандай?", "answers": ["Демократия, сын еркіндігі және пікір алуандығы", "Бір партияның билігі", "Қоғамдық пікірді бақылау", "Жеке еркіндікті шектеу", "Қоғамды өзгерістерден қорғау"]}, {"block": 3, "prompt": "Фрейд бойынша мәдениет қалай қалыптасады?", "answers": ["Инстинктерді шектеп, әлеуметтік нормаларға бейімдеу арқылы", "Материалдық өндіріс арқылы", "Ғылыми жаңалықтар арқылы", "Мемлекеттік заңдар арқылы", "Табиғи орта арқылы"]}, {"block": 3, "prompt": "Данилевскийдің мәдени-тарихи теориясы қандай идеяға негізделген? <variant> Әр өркениеттің өзіндік даму жолы бар", "answers": ["Барлық халық бірдей дамиды", "Өркениет тек экономикаға тәуелді", "Мәдениет тек діннен қалыптасады", "Барлық мәдениет бірігеді"]}, {"block": 3, "prompt": "Шпенглердің негізгі тұжырымы қандай?", "answers": ["Мәдениет туып, өсіп, қартаяды", "Мәдениет үнемі бір бағытта дамиды", "Барлық мәдениет бірдей", "Мәдениет тек техникаға байланысты", "Өркениет шексіз дамиды"]}, {"block": 3, "prompt": "Леви-Стросс қандай әдісті қолданды?", "answers": ["Құрылымдық әдіс", "Тарихи әдіс", "Эксперименттік әдіс", "Математикалық әдіс", "Діни әдіс"]}, {"block": 3, "prompt": "Толстойдың зорлық-зомбылық жасамау идеясы қандай?", "answers": ["Адамгершілік пен сүйіспеншілікті ұстану", "Күш қолдану", "Мемлекеттік зорлықты күшейту", "Соғысты қолдау", "Қарулы күрес жүргізу"]}, {"block": 3, "prompt": "Тоталитаризмнің басты белгісі қандай?", "answers": ["Мемлекеттің қоғамды толық бақылауы", "Азаматтардың еркіндігінің артуы", "Демократияның дамуы", "Биліктің бөлінуі", "Сөз бостандығы"]}, {"block": 3, "prompt": "Дәстүрлі қоғамның ерекшелігі қандай?", "answers": ["Құндылықтардың ұрпақтан-ұрпаққа берілуі", "Техникалық жаңалықтардың басымдығы", "Ақпараттық технологиялар", "Автоматтандырылған өндіріс", "Қызмет көрсету саласы"]}, {"block": 3, "prompt": "Индустриалды қоғамның ерекшелігі қандай?", "answers": ["Өнеркәсіп пен техниканың дамуы", "Ауыл шаруашылығының басымдығы", "Ақпараттық технологиялардың үстемдігі", "Қол еңбегінің басымдығы", "Дәстүрлі шаруашылық"]}, {"block": 3, "prompt": "Постиндустриалды қоғамның ерекшелігі қандай?", "answers": ["Ғылым, білім және ақпараттық технологиялардың дамуы", "Ауыл шаруашылығының басымдығы", "Өнеркәсіптің жалғыз рөлі", "Натуралды шаруашылық", "Қол еңбегі"]}, {"block": 3, "prompt": "Ақпараттық қоғамның негізгі ерекшелігі қандай?", "answers": ["Ақпарат пен білімнің басты ресурсқа айналуы", "Қол еңбегінің басымдығы", "Ақпарат алмасудың шектелуі", "Қоғамның оқшаулануы", "Дәстүрлі шаруашылық"]}, {"block": 3, "prompt": "Уақыт пен тарих қалай байланысты?", "answers": ["Уақыт тарихи оқиғаларды түсіндіруге көмектеседі", "Биологиялық үдерістерге ғана әсер етеді", "Қоғам үшін маңызды емес", "Тек күнтізбемен анықталады", "Табиғи құбылыстарды ғана сипаттайды"]}, {"block": 3, "prompt": "Мифтік уақыт дегеніміз не?", "answers": ["Өткен мен бүгінді байланыстыратын циклдік уақыт", "Сызықтық уақыт", "Математикалық уақыт", "Тек қазіргі уақыт", "Тек болашаққа бағытталған уақыт"]}, {"block": 3, "prompt": "Тарих философиясы нені зерттейді?", "answers": ["Тарихтың мәні мен даму заңдылықтарын", "Табиғат құбылыстарын", "Адамның дене құрылысын", "Мемлекеттік басқаруды", "Археологиялық заттарды"]}, {"block": 3, "prompt": "А. Тойнби нені зерттеді?", "answers": ["Өркениеттердің дамуы мен құлдырауын", "Экономикалық жүйелерді", "Саяси институттарды", "Әлемдік діндерді", "Техникалық прогресті"]}, {"block": 3, "prompt": "Антикалық философияда уақыт қалай түсіндірілді?", "answers": ["Циклдік қайталану ретінде", "Түзу сызықты даму ретінде", "Өзгеріссіздік ретінде", "Құдайлық құтқарылу ретінде", "Таптық күрес ретінде"]}, {"block": 3, "prompt": "Орта ғасырларда тарих қалай түсіндірілді?", "answers": ["Құдайдың еркі және құтқарылу арқылы", "Экономика арқылы", "Ғылым арқылы", "Табиғи циклдер арқылы", "Зайырлы көзқарас арқылы"]}, {"block": 3, "prompt": "Қайта өрлеу дәуірінің ерекшелігі қандай?", "answers": ["Адам мен оның шығармашылығын жоғары бағалау", "Адам еркіндігін жоққа шығару", "Діни аңыздарға сүйену", "Ғылымды теріске шығару", "Өзгерісті қабылдамау"]}, {"block": 3, "prompt": "Гегельдің тарих философиясындағы негізгі идея қандай?", "answers": ["Тарих – абсолюттік рухтың дамуы", "Тарих – кездейсоқ оқиғалар", "Тарих табиғатқа ғана тәуелді", "Тарихта заңдылық жоқ", "Тарихтың мақсаты – байлық"]}, {"block": 3, "prompt": "Гегель бойынша тарихи дамудың қозғаушы күші қандай?", "answers": ["Диалектикалық қайшылықтар", "Табиғи апаттар", "Географиялық орналасу", "Діни рәсімдер", "Биологиялық ерекшеліктер"]}, {"block": 3, "prompt": "Марксистік тарих философиясының негізі қандай?", "answers": ["Қоғам материалдық өндіріс арқылы дамиды", "Қоғам дін арқылы дамиды", "Тарихты тек ұлы тұлғалар жасайды", "Тарих кездейсоқ құбылыстардан тұрады", "Тарих климатқа ғана тәуелді"]}, {"block": 3, "prompt": "Қоғамдық-экономикалық формация дегеніміз не?", "answers": ["Өндіріс тәсіліне негізделген қоғамның даму кезеңі", "Мемлекеттің аумақтық бөлінісі", "Діни сенімдер жүйесі", "Географиялық ерекшелік", "Өнер мен әдебиет кезеңі"]}, {"block": 3, "prompt": "Ясперстің «осьтік уақыт» ұғымы нені білдіреді?", "answers": ["Б.з.д. VIII–II ғасырлардағы рухани өзгерістерді", "Индустриалды қоғамның қалыптасуын", "Орта ғасырлардағы діни соғыстарды", "Қайта өрлеу дәуірін", "Бірінші дүниежүзілік соғыстан кейінгі өзгерістерді"]}, {"block": 3, "prompt": "«Тарихтың соңы» идеясы кіммен байланысты?", "answers": ["Фрэнсис Фукуяма", "Карл Маркс", "Вильгельм Дильтей", "Освальд Шпенглер", "Томас Гоббс"]}, {"block": 3, "prompt": "Асан Қайғының «Жерұйық» идеясы нені білдіреді?", "answers": ["Үйлесімді қоғам мен бақытты өмір идеалын", "Экономикалық дамуды", "Техникалық прогресті", "Халықаралық саясатты", "Өнеркәсіптің дамуын"]}, {"block": 3, "prompt": "Тарихты зерттеудің негізгі әдістерінің бірі қандай?", "answers": ["Тарихи-салыстырмалы әдіс", "Зертханалық эксперимент", "Биологиялық бақылау", "Математикалық өлшеу", "Физиологиялық диагностика"]}, {"block": 3, "prompt": "Революциялық даму дегеніміз не?", "answers": ["Қоғамның қысқа уақытта түбегейлі өзгеруі", "Біртіндеп өзгеруі", "Дамудың тоқтауы", "Дәстүрлердің сақталуы", "Табиғи құбылыстардың қайталануы"]}, {"block": 3, "prompt": "Эволюциялық даму дегеніміз не?", "answers": ["Қоғамның біртіндеп өзгеруі", "Қоғамның күшпен өзгеруі", "Мемлекеттік жүйенің жойылуы", "Дәстүрлердің жойылуы", "Дамудың тоқтауы"]}, {"block": 3, "prompt": "Тарихи прогресс дегеніміз не?", "answers": ["Қоғамның сапалық дамуы", "Бұрынғы жағдайға оралу", "Құндылықтардың жойылуы", "Қоғамның өзгермеуі", "Ғылымның тоқтауы"]}, {"block": 3, "prompt": "Тарихи регресс дегеніміз не?", "answers": ["Қоғамдық дамудың кері кетуі", "Қоғамның жетілуі", "Техниканың дамуы", "Еркіндіктің артуы", "Демократияның дамуы"]}, {"block": 3, "prompt": "Хантингтонның «Өркениеттер қақтығысы» идеясы қандай?", "answers": ["Мәдени айырмашылықтар қақтығысқа себеп болады", "Барлық мемлекет бір мәдениетке бірігеді", "Өркениеттердің айырмашылығы жойылады", "Қақтығысқа тек экономика әсер етеді", "Тарихтың дамуы тоқтайды"]}, {"block": 3, "prompt": "Қазіргі өркениеттің негізгі ерекшелігі мен мәселесі қандай?", "answers": ["Технологиялық даму, жаһандану және экологиялық мәселелер", "Технологияның тоқтауы", "Әлемдік байланыстың жойылуы", "Табиғатқа тәуелділіктің толық жойылуы", "Мәдени айырмашылықтардың жоғалуы"]}, {"block": 3, "prompt": "Философиялық тұрғыдан дінді тек Құдайға сенумен шектеу неліктен жеткіліксіз?", "answers": ["Діннің мазмұны Құдайға сенуден кең", "Өйткені дін тек тарихи деректерді жинақтайды", "Өйткені дін тек құқықтық нормалардан тұрады", "Өйткені дін тек өнердің бір түрі болып саналады", "Өйткені дін тек жеке эмоцияның көрінісі"]}, {"block": 3, "prompt": "Дін философиясының зерттеу нысанына қай мәселе жатады?", "answers": ["Сенім мен ақылдың арақатынасы", "Діни ғимараттардың сәулеттік стилі ғана", "Тек діни мерекелердің күнтізбесі", "Тек діни ұйымдардың әкімшілік құрылымы", "Тек діни мәтіндердің тілдік құрылымы"]}, {"block": 3, "prompt": "Эдвард Тейлор діннің бастапқы формасын немен байланыстырды?", "answers": ["Анимизммен", "Деизммен", "Секуляризммен", "Экзистенциализммен", "Тотемизммен"]}, {"block": 3, "prompt": "Клод Леви-Стросстың структуралистік тәсілі діни мифтерді қалай түсіндіреді?", "answers": ["Мифтердің логикалық құрылымы мен қарама-қарсылығын", "Мифтерді тарихи дәлелдердің дәл көшірмесі деп санайды", "Мифтерді тек жеке адамның қиялы деп қабылдайды", "Мифтердің қоғамға еш қатысы жоқ деп есептейді", "Мифтерді кездейсоқ әрі құрылымсыз әңгімелер деп түсіндіреді"]}, {"block": 3, "prompt": "Буддизмдегі нирвана ұғымының дәрістегі мағынасы қандай?", "answers": ["Құмарлықтан арылу", "Саяси билікке жету", "Діни ұйым құру", "Табиғатты құдайландыру", "Жанның жаңа денеге көшуі"]}, {"block": 3, "prompt": "Христиандықтың негізгі тарихи бағыттары қай қатарда дұрыс берілген?", "answers": ["Католицизм, православие, протестантизм", "Тхеравада, Махаяна, Ваджраяна", "Суннизм, шиизм, сопылық", "Теизм, деизм, пантеизм", "Конфуцийшілдік, даосизм және синтоизм бағыттары"]}, {"block": 3, "prompt": "Ислам дүниетанымындағы таухид қағидасы нені білдіреді?", "answers": ["Құдайдың бірлігін", "Табиғат пен Құдайдың толық сәйкестігін", "Діннің қоғамнан бөлінуін", "Адам жанының қайта тууын", "Құдайдың әлемге араласпайтынын"]}, {"block": 3, "prompt": "Фридрих Шлейермахер діннің негізін немен байланыстырды?", "answers": ["Абсолютті тәуелділік сезімімен", "Құқықтық міндетпен", "Экономикалық мүддемен", "Тек рационалдық дәлелдеумен", "Табиғат пен Құдайдың сәйкестігімен"]}, {"block": 3, "prompt": "Сёрен Кьеркегор философиясында сенім қалай түсіндіріледі?", "answers": ["Өмірлік таңдау және Құдаймен жеке қатынас ретінде", "Тек теориялық білім ретінде", "Ғылыми эксперименттің нәтижесі ретінде", "Қоғамдық рәсімдердің жиынтығы ретінде", "Қоғамдық беделге сөзсіз бағынудың міндетті формасы ретінде"]}, {"block": 3, "prompt": "Секуляризация ұғымына сәйкес келетін анықтаманы таңдаңыз.", "answers": ["Қоғамның діннен салыстырмалы ажырауын", "Діннің жаңа мәдени жағдайда қайта көрінуі", "Құдай мен табиғатты теңестіру", "Әлемдік діндердің бірігуі", "Қоғамдағы діннің күшею үдерісі"]}, {"block": 3, "prompt": "Зайырлылық қағидасының дәрістегі дұрыс түсіндірмесі қайсы?", "answers": ["Мемлекет пен діннің бөлінуін", "Дінді толық жоққа шығару", "Бір ғана дінді мемлекеттік деңгейде міндеттеу", "Діни сенім туралы кез келген пікірге тыйым салу", "Діни ұйымдардың мемлекеттік билікті толық басқаруы"]}, {"block": 3, "prompt": "Діни сауаттылық пен сыни ойлаудың байланысын дәл көрсететін тұжырым қайсы?", "answers": ["Ақпарат көздері мен дәлелдерді салыстырып бағалауға мүмкіндік береді", "Сыни ойлау діни ақпаратты тек жаттауға үйретеді", "Діни сауаттылық барлық көзқарасты бірдей ақиқат деп қабылдауды талап етеді", "Сыни ойлау діни еркіндікті шектейді", "Сыни ойлау тек бір ақпарат көзіне сенуді талап етеді"]}, {"block": 3, "prompt": "Қазақтың дәстүрлі дүниетанымындағы Тәңіршілдіктің ерекшелігі неде?", "answers": ["Адам мен табиғаттың біртұтастығында", "Адамды табиғаттан толық бөлек қарастыруында", "Тек жазба заңдарға сүйенуінде", "Ғибадаттың барлық түрін терістеуінде", "Табиғатты адамға толық бағындыруында"]}, {"block": 3, "prompt": "Исламның қазақ рухани мәдениетіне ықпалы дәрісте қалай сипатталады?", "answers": ["Ислам мен дәстүрдің рухани ықпалдасуы", "Дәстүрлі дүниетанымды толық жойды", "Ұлттық мәдениетке әсер етпеді", "Тек саяси институттарды өзгертті", "Қазақ мәдениетін өзге рухани ықпалдардан толық оқшаулады"]}, {"block": 3, "prompt": "Ыбырай Алтынсарин дін мәселесін қандай құндылықтармен байланыстырды?", "answers": ["Білім, еңбек және адамгершілікпен", "Тек мистикалық тәжірибемен", "Билік пен байлықпен", "Табиғатты бағындырумен", "Діни рәсімдерді жаттап, бұлжытпай қайталаумен"]}, {"block": 3, "prompt": "Абай түсінігіндегі иманның мазмұнын дәл беретін жауапты таңдаңыз.", "answers": ["Ішкі сенім және адамгершілік", "Иман тек сыртқы рәсімдердің орындалуы", "Иман тек тарихи дәстүрді қайталау", "Иман ақылдан толық бас тарту", "Иман тек діни ұйымға мүшелік"]}, {"block": 3, "prompt": "Абайдың «толық адам» идеясы қандай үйлесімге негізделеді?", "answers": ["Ақыл, қайрат, жүрек үйлесіміне", "Дене, байлық және атақ үйлесіміне", "Сезім, қиял және билік үйлесіміне", "Дәстүр, рәсім және ұйым үйлесіміне", "Ақыл, ерік және байлық үйлесіміне"]}, {"block": 3, "prompt": "Қазақ ойшылдарының шығармаларында дін мәселесі көбіне қандай ұғымдармен сабақтасады?", "answers": ["Иман, ақыл және адамгершілікпен", "Тек әскери күш пен билікпен", "Тек табиғи ресурстармен", "Тек құқықтық жаза жүйесімен", "Тек шаруашылық пен сауда мәселелерімен"]}, {"block": 3, "prompt": "Дәстүрлі дүниетаным мен Абай философиясын біріктіретін ортақ бағдарды таңдаңыз.", "answers": ["Рухани-адамгершілік кемелденуді маңызды деп тану", "Адамның табиғат және қоғаммен байланысын жоққа шығару", "Сыртқы рәсімді ішкі сенімнен жоғары қою", "Ақыл мен жауапкершілікті терістеу", "Адамгершілікті тек сыртқы бақылаумен қамтамасыз ету"]}, {"block": 3, "prompt": "Макс Вебер діннің қоғам өміріндегі рөлін немен байланыстырды?", "answers": ["Әлеуметтік тәртіппен", "Тек діни рәсімдермен", "Табиғи құбылыстармен", "Өнердің дамуымен", "Биологиялық өзгерістермен"]}, {"block": 3, "prompt": "Діни плюрализм ұғымы нені білдіреді?", "answers": ["Діни сенімдердің қатар өмір сүруін", "Бір дінді міндетті түрде қабылдауды", "Діни сенімге тыйым салуды", "Діннің қоғамнан жойылуын", "Діни ұйымдардың бірігуін"]}, {"block": 3, "prompt": "Экзистенциалистік философияда діни сенімнің ерекшелігі неде?", "answers": ["Жеке таңдау мен рухани ізденісте", "Ғылыми дәлелдерге сүйенуде", "Қоғамдық ережелерді қайталауда", "Материалдық байлыққа ұмтылуда", "Саяси билікке бағынуда"]}, {"block": 3, "prompt": "Діни толеранттылықтың негізгі қағидасы қандай?", "answers": ["Діни әртүрлілікті құрметтеу", "Діндерді біріктіру", "Өзге сенімдерді теріске шығару", "Діни дәстүрлерді жою", "Бір дінді міндеттеу"]}, {"block": 3, "prompt": "Қазіргі қоғамдағы діннің мәдени қызметі неден көрінеді?", "answers": ["Рухани мұраны сақтаудан", "Ғылыми дамуды тоқтатудан", "Қоғамдық қатынастарды шектеуден", "Ұлттық дәстүрлерді жоюдан", "Діни ұйымдарды басқарудан"]}, {"block": 3, "prompt": "Цифрлық трансформацияны тек техникалық жаңару деп қарастыру неліктен жеткіліксіз?", "answers": ["Ол адам болмысы мен қоғамдық қатынастарды да өзгертеді", "Ол тек құрылғылардың бағасын өзгертеді", "Ол қоғамдық қатынастарға әсер етпейді", "Ол тек өндірістік саламен шектеледі", "Ол тек ақпаратты қағаздан электрондық форматқа көшіреді"]}, {"block": 3, "prompt": "Жан Бодрийяр философиясындағы симулякр ұғымының дәрістегі мәні қандай?", "answers": ["Шынайылықты алмастыра алатын белгі немесе бейне", "Түпнұсқаның дәл әрі бейтарап көшірмесі", "Тек тарихи ескерткіш", "Ақпаратты сақтау құрылғысы", "Шынайылықты өзгеріссіз сақтайтын техникалық белгі"]}, {"block": 3, "prompt": "Гиперреалдылық мәселесі цифрлық ортада қалай көрінеді?", "answers": ["Нақты және цифрлық бейненің шекарасы күрделенеді", "Ақпарат көлемі толық азаяды", "Адамның цифрлық бейнесі жойылады", "Шынайылық туралы сұрақтар маңызын жоғалтады", "Нақты өмір цифрлық бейнеден әрқашан толық оқшауланады"]}, {"block": 3, "prompt": "Мишель Фуконың идеялары цифрлық бақылауды түсіндіруге қалай көмектеседі?", "answers": ["Биліктің норма, білім және бақылау арқылы ықпалын көрсетеді", "Билік тек мемлекеттік заң арқылы жүзеге асады деп түсіндіреді", "Цифрлық технологияда билік қатынастары болмайды деп тұжырымдайды", "Жеке деректердің философиялық маңызы жоқ деп санайды", "Бақылау адамның мінез-құлқына әсер етпейді деп түсіндіреді"]}, {"block": 3, "prompt": "«Өзін қалыптастыру технологиялары» идеясына қазіргі қай құбылыс мысал бола алады?", "answers": ["Цифрлық өзін-өзі бақылау", "Тек қағаз кітап оқу", "Табиғи ресурстарды өндіру", "Көлік жолдарын салу", "Табиғи ортадағы маусымдық өзгерістер"]}, {"block": 3, "prompt": "Цифрлық егіз дегеніміз не?", "answers": ["Нақты нысанның цифрлық моделі", "Нақты объектіге қатысы жоқ көркем бейне", "Адамның әлеуметтік желідегі лақап аты", "Компьютердің резервтік көшірмесі ғана", "Кез келген виртуалды ойын кейіпкері"]}, {"block": 3, "prompt": "Жасанды интеллект этикасының дәрісте аталған негізгі қағидаларының бірі қайсы?", "answers": ["Адам қадір-қасиеті мен құқықтарын қорғау", "Алгоритм шешімін адам бақылауынан толық шығару", "Деректерді шектеусіз пайдалану", "Экологиялық салдарды елемеу", "Технологиялық тиімділікті адам құқықтарынан жоғары қою"]}, {"block": 3, "prompt": "Жасанды интеллектке қатысты философиялық мәселенің дұрыс қойылымын таңдаңыз.", "answers": ["Технологиямен өзара тәуелділікте адам субъектілігін сақтау", "ЖИ адамды қашан толық алмастырады? деген сұрақпен ғана шектелу", "Технологиялық жүйелерде жауапкершілік болмайды деп қабылдау", "Интеллект ұғымын тек есептеу жылдамдығына теңестіру", "Адам субъектілігін алгоритмге толық беру"]}, {"block": 3, "prompt": "Постгуманизмнің негізгі ерекшелігі қандай?", "answers": ["Адамды өзге болмыстармен байланыста қарастыру", "Адамды әлемнің абсолютті орталығы деп бекіту", "Технологияның барлық түрін терістеу", "Болашақты ғылыми зерттеуге тыйым салу", "Адам мен технология арасындағы байланысты терістеу"]}, {"block": 3, "prompt": "Трансгуманизм нені қолдайды?", "answers": ["Технологиямен адам мүмкіндіктерін кеңейтуді", "Адам мүмкіндіктерін өзгеріссіз сақтауды ғана", "Цифрлық технологиядан толық бас тартуды", "Тек саяси институттарды жаңғыртуды", "Адамның биологиялық мүмкіндіктерін әдейі шектеуді"]}, {"block": 3, "prompt": "Тұрақты даму идеясының өзегін қандай тепе-теңдік құрайды?", "answers": ["Қазіргі және болашақ ұрпақ мүдделерінің тепе-теңдігі", "Технология мен табиғатты толық қарама-қарсы қою", "Экономикалық өсім мен мәдени мұраны жою арасындағы тепе-теңдік", "Жеке мүдде мен ақпараттық бақылау арасындағы тепе-теңдік", "Қазіргі ұрпақ мүддесін болашақтан толық жоғары қою"]}, {"block": 3, "prompt": "Цифрлық технологиялардың экологиялық рөлі дәрісте қалай бағаланады?", "answers": ["Пайдалы әрі ресурсты қажет ететін технология", "Тек жағымды құбылыс ретінде", "Тек зиянды құбылыс ретінде", "Экологияға қатысы жоқ құбылыс ретінде", "Экологиялық салдары жоқ бейтарап құрал ретінде"]}, {"block": 3, "prompt": "Футурологияның зерттеу нысаны қайсы?", "answers": ["Болашақ өзгерістердің бағыттары", "Тек өткен дәуірлердің мәдениеті", "Тек адамның биологиялық құрылысы", "Діни рәсімдердің тарихы", "Тек қазіргі саяси оқиғаларды сипаттау"]}, {"block": 3, "prompt": "Алгоритмдік шешімдерге байланысты жауапкершілік мәселесі неліктен туындайды?", "answers": ["Алгоритмдер адам әрекетіне ықпал етуі мүмкін", "Алгоритмдер әлеуметтік шешімдерге мүлде қатыспайды", "Алгоритмдер әрқашан қателеспейді", "Жауапкершілік тек техникалық жылдамдықпен өлшенеді", "Алгоритмдер тек бейтарап деректерді сақтайды және ешкімге ықпал етпейді"]}, {"block": 3, "prompt": "Жаһандану жағдайында ұлттық құндылықтарды сақтау дегеніміз не?", "answers": ["Құндылықтарды жаңа жағдайға бейімдей отырып сақтау", "Дәстүрді өзгеріссіз механикалық қайталау", "Өзге мәдениеттермен байланысты толық тоқтату", "Ұлттық тілді тек тұрмыстық деңгейде қалдыру", "Ұлттық құндылықтарды цифрлық кеңістіктен алып тастау"]}, {"block": 3, "prompt": "Қазақ қоғамының ұлттық өзіндік санасының маңызды элементтері қай қатарда берілген?", "answers": ["Тіл, жады, дәстүр және мәдени мұра", "Тек экономикалық көрсеткіштер", "Тек цифрлық құрылғылар саны", "Жеке рейтинг пен қаралым саны", "Тек жеке адамның уақытша тұтынушылық талғамдары"]}, {"block": 3, "prompt": "Цифрлық дәуірде қазақ мәдениетін сақтаудың тиімді философиялық-мәдени жолы қайсы?", "answers": ["Қазақ тіліндегі цифрлық контент пен ресурстарды дамыту", "Мәдени мұраны цифрлық кеңістіктен алып тастау", "Ұлттық бірегейлікті тек физикалық кеңістікпен шектеу", "Тарихи жадыны алгоритмдерге толық тапсыру", "Қазақ тіліндегі контентті қысқартып, тек аудармаға сүйену"]}, {"block": 3, "prompt": "«Әділетті Қазақстан» идеясының философиялық негізіне не жатады?", "answers": ["Әділеттілік пен азаматтық жауапкершілік", "Тек технологиялық жылдамдық", "Қоғамдық пікірді шектеу", "Азаматтың субъектілігін әлсірету", "Тек экономикалық өсім мен әкімшілік бақылау"]}, {"block": 3, "prompt": "«Адал адам – Адал азамат – Адал табыс» тұжырымдамасы қандай байланысты білдіреді?", "answers": ["Адалдық, жауапкершілік және адал еңбек", "Тек материалдық табысқа ұмтылысты", "Мемлекет пен азаматтың толық ажырауын", "Ұлттық мәдениеттен бас тартуды", "Жеке адалдық пен қоғамдық жауапкершілікті бір-бірінен ажыратуды"]}, {"block": 3, "prompt": "«Жаңа Қазақстан» идеясын философиялық тұрғыдан қалай түсіндіруге болады?", "answers": ["Мемлекет пен азамат қатынасын әділетті жаңарту", "Тек әкімшілік атауларды өзгерту ретінде", "Технологияны адамнан жоғары қою ретінде", "Ұлттық құндылықтарды жаһанданудан оқшаулау ретінде", "Азаматтың қоғамдық қатысуын шектеу ретінде"]}, {"block": 3, "prompt": "Цифрлық болмыс ұғымы нені білдіреді?", "answers": ["Цифрлық ортадағы өмір мен қарым-қатынасты", "Адамның тек материалдық әлемде өмір сүруін", "Технологиялардың өндірісте қолданылуын", "Виртуалды кеңістіктен бас тартуды", "Ақпаратты қағазда сақтау үдерісін"]}, {"block": 3, "prompt": "Цифрландыру жағдайында адамның еркіндігіне қандай қауіп туындауы мүмкін?", "answers": ["Цифрлық бақылаудың күшеюі", "Ақпаратқа қолжетімділіктің артуы", "Білім алу мүмкіндіктерінің кеңеюі", "Мәдени байланыстардың күшеюі", "Қашықтан жұмыс істеу мүмкіндігі"]}, {"block": 3, "prompt": "Ұлттық мәдениеттің цифрлық кеңістікте ұсынылуы неліктен маңызды?", "answers": ["Мәдени мұраны сақтау", "Дәстүрді толығымен алмастыру", "Ұлттық тілді шектеу", "Мәдени байланыстарды тоқтату", "Тарихи құндылықтарды өзгерту"]}, {"block": 3, "prompt": "Қазіргі философияда адам субъектілігі ұғымы қандай мағынаға ие?", "answers": ["Таңдау мен шешім қабылдау қабілеті", "Технологияға тәуелділік", "Қоғамнан оқшаулану", "Шешімді ЖИ-ге тапсыру", "Биологиялық тіршілік ету"]}, {"block": 3, "prompt": "Технологиялық прогресті философиялық тұрғыдан бағалаудың негізгі шарты қандай?", "answers": ["Адам мен табиғатқа әсерін бағалау", "Даму жылдамдығын ескеру", "Экономикалық тиімділікті арттыру", "Технологияға бейімделу", "Жаңалықтарды шектеусіз енгізу"]}, {"block": 3, "prompt": "Ш. Уәлиханов сот реформасында қандай идея ұсынды?", "answers": ["Билер сотын сақтап, заманға сай жетілдіру", "Дауларды тек империялық заңдармен шешу", "Шариғат пен діни соттардың рөлін арттыру", "Сот билігін әкімшілік органдарға біріктіру", "Әдет-ғұрып заңдарын өзгертпей сақтау"]}, {"block": 3, "prompt": "Яссауи іліміндегі «төрт асу» нені білдіреді?", "answers": ["Рухани кемелдену мен адамгершілік тазару сатыларын", "Мемлекеттік билік тармақтарының деңгейлерін", "Қоғамның әлеуметтік-экономикалық даму кезеңдерін", "Адамның жасына байланысты таным қабілеттерін", "Ғылыми зерттеу әдістерін"]}, {"block": 3, "prompt": "Қазақ этикасындағы «Сабыр» ұғымы нені білдіреді?", "answers": ["Қиындыққа төзу, ашуды жеңу және ақылмен әрекет ету", "Қоғамнан алшақтап, тыныштықта өмір сүру", "Тағдырға көніп, әрекетсіз күту", "Өз пікірін жасырын ұстау", "Шешім қабылдауды кейінге қалдыру"]}, {"block": 3, "prompt": "Абайдың «Адамзаттың бәрін сүй бауырым деп» қағидасы нені білдіреді?", "answers": ["Барлық адамды ұлты мен дініне қарамай сүю", "Туыстық және рулық бірлікті нығайту", "Ортақ әлемдік мәдениетке бейімделу", "Мүлікті барлығына ортақ бөлу", "Жеке мүддені қоғамға бағындыру"]}, {"block": 3, "prompt": "Абай мен Шәкәрім философиясындағы ортақ идея қандай?", "answers": ["Рухани кемелдену, ар тазалығы, еңбек пен білім арқылы ізгілікке жету", "Билікті реформалап, әділ заңдар қабылдау", "Отырықшы мәдениетке көшіп, тұрмысты жақсарту", "Саяси және ағартушылық ұйымдар құру", "Тарихты экономика арқылы түсіндіру"]}, {"block": 3, "prompt": "Ә. Бөкейхан, А. Байтұрсынұлы және М. Дулатұлы еңбектерінің ортақ идеясы қандай?", "answers": ["Халық білімді, саналы, біртұтас және рухани дербес болуы керек", "Дәстүрді өзгертіп, өнеркәсіпті дамыту", "Билікті бір орталыққа шоғырландыру", "Шетелдік басқару үлгілерін енгізу", "Ескі әдет-ғұрыптарды жаңғырту"]}, {"block": 3, "prompt": "Жүсіп Баласағұнның «Құтты білік» еңбегіндегі «Құт» ұғымы нені білдіреді?", "answers": ["Әділет, білім, ізгілік және адал еңбек", "Әскери күш, билік және саяси бедел", "Сауда, байлық және дәулет", "Тағдыр, сәттілік және сабыр", "Дәстүр, шежіре және туыстық"]}, {"block": 3, "prompt": "Яссауи ілімінде мәңгілік өмір мен рухани еркіндікке қалай жетеді?", "answers": ["Нәпсіні жеңу, хақты сүю және адамдарға қайырымдылық жасау арқылы", "Қоғамнан оқшауланып, табиғатта өмір сүру арқылы", "Ғылымды меңгеріп, дүниені ақылмен тану арқылы", "Ел басқарып, әділ заңдарды жүзеге асыру арқылы", "Дәстүрлер мен діни рәсімдерді орындау арқылы"]}, {"block": 3, "prompt": "Шәкәрімнің «Үш анық» еңбегіндегі негізгі ой қандай?", "answers": ["Жанның мәңгілігін түсіну және ар-ұжданмен өмір сүру", "Дүниенің негізі – материалдық заттар мен табиғат заңдары", "Прогрестің негізі – ғылым мен өндірістің дамуы", "Бақыттың негізі – еркіндік пен саяси құқықтар", "Тарихи дамудың негізі – ұлттық дәстүр мен мәдениет"]}, {"block": 3, "prompt": "Көшпелі қазақ қоғамында тарихи жады қалай сақталды?", "answers": ["Шежіре, жыраулар поэзиясы, аңыздар және ауызша дәстүр арқылы", "Тас жазулар мен мұрағат құжаттары арқылы", "Медреселер мен кітапханалар арқылы", "Саяхатшылар жазбалары мен карталар арқылы", "Діни кітаптар мен заң жинақтары арқылы"]}, {"block": 3, "prompt": "Көшпелі қоғамдағы дауларды қандай институт реттеді?", "answers": ["Әдет-ғұрып заңдарына негізделген билер соты", "Әскери және әкімшілік аппарат", "Халық сайлаған заң шығарушы кеңес", "Шариғат соттары", "Жазбаша заңдарға негізделген бақылау қызметі"]}, {"block": 3, "prompt": "«Ұлттық идея» дегеніміз не?", "answers": ["Халықтың тарихын, мәдени құндылықтарын және болашақ мақсатын біріктіретін рухани бағдар", "Сыртқы саясат пен экономиканы реттейтін жоспар", "Әлеуметтік топтардың мүддесін біріктіретін саяси бағдарлама", "Ұлттық мәдениетті сыртқы ықпалдан қорғайтын жүйе", "Дәстүрлерді өзгеріссіз сақтайтын ереже"]}, {"block": 3, "prompt": "Асан Қайғының «Жерұйық» идеясы нені білдіреді?", "answers": ["Бірлігі жарасқан, әділетті, бейбіт және табиғатпен үйлесімді қоғам құру", "Қуатты әскери империя құру", "Сауда мен қалаларды дамыту", "Билеушілердің билігін күшейту", "Табиғи байлықты игеріп, әл-ауқатты арттыру"]}, {"block": 3, "prompt": "Асан Қайғының «Жерұйық» идеясы қай ойшылдардың көзқарастарымен үндеседі?", "answers": ["Томас Мор мен Томмазо Кампанелланың әділетті қоғам туралы утопиялық идеяларымен", "Макиавеллидің мемлекеттік билік туралы ілімімен", "Гоббстың қоғамдық келісім туралы тұжырымымен", "Маркстің қоғамдық-экономикалық даму теориясымен", "Тойнбидің өркениеттердің даму теориясымен"]}, {"block": 3, "prompt": "Түркі халықтарының тілі, тарихы мен мәдениетін жүйелеген «Диуани лұғат ат-түрк» еңбегінің авторы кім?", "answers": ["Махмұд Қашғари", "Жүсіп Баласағұн", "Қожа Ахмет Ясауи", "Қадырғали Жалайыри", "Мұхаммед Хайдар Дулати"]}];
+
+    const STORAGE_KEY = 'filosofiya_quiz_2026_history_v1';
+    const $ = id => document.getElementById(id);
+
+    const TIMER_LABELS = {
+      none: 'Таймерсіз',
+      q30: '30 сек / сұрақ',
+      q45: '45 сек / сұрақ',
+      t5: 'Жалпы 5 мин',
+      t10: 'Жалпы 10 мин',
+      t20: 'Жалпы 20 мин'
+    };
+
+    let state = {
+      pool: [],
+      current: 0,
+      score: 0,
+      answers: [],
+      locked: false,
+      block: 'all',
+      timerMode: 'q30',
+      timerId: null,
+      secondsLeft: 0,
+      startedAt: 0,
+      elapsedSec: 0,
+      reviewFilter: 'all'
+    };
+
+    let modalAction = null;
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
+      } catch {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function stopTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function showView(name) {
+      ['setup', 'quiz', 'end', 'stats'].forEach(v => {
+        $('view-' + v).hidden = v !== name;
+      });
+      $('nav-setup').classList.toggle('active', name === 'setup' || name === 'quiz' || name === 'end');
+      $('nav-stats').classList.toggle('active', name === 'stats');
+      window.scrollTo(0, 0);
+    }
+
+    function refreshCountChoices() {
+      const block = $('block-select').value;
+      const total = block === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.block === Number(block)).length;
+      const sel = $('count-select');
+      for (const opt of sel.options) {
+        if (opt.value !== 'all') {
+          opt.disabled = Number(opt.value) > total;
+        } else {
+          opt.textContent = `Барлығы (${total} сұрақ)`;
+        }
+      }
+      if (sel.selectedOptions[0]?.disabled) {
+        sel.value = 'all';
+      }
+    }
+
+    function updateHomeSummary() {
+      const history = loadHistory();
+      if (history.length === 0) {
+        $('home-best-pct').textContent = '—';
+        $('quick-stats-bar').hidden = true;
+        return;
+      }
+      const best = Math.max(...history.map(h => h.percent));
+      const last = history[0];
+      $('home-best-pct').textContent = best + '%';
+      $('quick-stats-bar').hidden = false;
+      $('quick-stats-text').textContent = `Тапсырылған тест: ${history.length} · Соңғысы: ${last.percent}% (${last.score}/${last.total})`;
+    }
+
+    function updateTimerBadge() {
+      const badge = $('hud-timer');
+      if (state.timerMode === 'none') {
+        badge.hidden = true;
+        return;
+      }
+      badge.hidden = false;
+      badge.textContent = formatTime(state.secondsLeft);
+      badge.classList.remove('warn', 'danger');
+      if (state.secondsLeft <= 10) {
+        badge.classList.add('danger');
+      } else if (state.secondsLeft <= 20) {
+        badge.classList.add('warn');
+      }
+    }
+
+    function startQuestionTimerIfNeeded() {
+      if (!state.timerMode.startsWith('q')) return;
+      stopTimer();
+      state.secondsLeft = state.timerMode === 'q30' ? 30 : 45;
+      updateTimerBadge();
+      state.timerId = setInterval(() => {
+        state.secondsLeft--;
+        updateTimerBadge();
+        if (state.secondsLeft <= 0) {
+          stopTimer();
+          handleAnswer(null, true);
+        }
+      }, 1000);
+    }
+
+    function startTotalTimerIfNeeded() {
+      if (!state.timerMode.startsWith('t')) return;
+      stopTimer();
+      const mins = Number(state.timerMode.slice(1));
+      state.secondsLeft = mins * 60;
+      updateTimerBadge();
+      state.timerId = setInterval(() => {
+        state.secondsLeft--;
+        updateTimerBadge();
+        if (state.secondsLeft <= 0) {
+          stopTimer();
+          finishQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function startQuiz() {
+      stopTimer();
+      const block = $('block-select').value;
+      const countVal = $('count-select').value;
+      const timerMode = $('timer-select').value;
+
+      const filtered = QUESTIONS.filter(q => block === 'all' || q.block === Number(block));
+      const count = countVal === 'all' ? filtered.length : Math.min(Number(countVal), filtered.length);
+
+      const pool = shuffle(filtered).slice(0, count).map(q => ({
+        ...q,
+        choices: shuffle(q.answers.map((text, idx) => ({ text, correct: idx === 0 })))
+      }));
+
+      state = {
+        pool,
+        current: 0,
+        score: 0,
+        answers: [],
+        locked: false,
+        block,
+        timerMode,
+        timerId: null,
+        secondsLeft: 0,
+        startedAt: Date.now(),
+        elapsedSec: 0,
+        reviewFilter: 'all'
+      };
+
+      showView('quiz');
+      if (timerMode === 'none') {
+        $('hud-timer').hidden = true;
+      } else if (timerMode.startsWith('t')) {
+        startTotalTimerIfNeeded();
+      }
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.pool[state.current];
+      const idx = state.current;
+      const total = state.pool.length;
+
+      state.locked = false;
+      $('hud-progress').textContent = `Сұрақ ${idx + 1} / ${total}`;
+      $('hud-score').textContent = `${state.score} ұпай`;
+      const pct = Math.round((idx / total) * 100);
+      $('progress-fill').style.width = pct + '%';
+      document.querySelector('.progress-track').setAttribute('aria-valuenow', String(pct));
+
+      $('q-block-tag').textContent = `${q.block}-блок`;
+      $('q-num-tag').textContent = `${idx + 1} / ${total}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const choicesEl = $('q-choices');
+      choicesEl.replaceChildren();
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice';
+        const key = document.createElement('span');
+        key.className = 'choice-key';
+        key.setAttribute('aria-hidden', 'true');
+        key.textContent = String.fromCharCode(65 + i);
+        const txt = document.createElement('span');
+        txt.textContent = choice.text;
+        btn.append(key, txt);
+        btn.addEventListener('click', () => handleAnswer(i, false));
+        choicesEl.appendChild(btn);
+      });
+
+      $('q-feedback').hidden = true;
+      $('next-btn').hidden = true;
+      $('skip-btn').hidden = false;
+
+      if (state.timerMode.startsWith('q')) {
+        startQuestionTimerIfNeeded();
+      }
+    }
+
+    function handleAnswer(choiceIndex, timedOut) {
+      if (state.locked) return;
+      state.locked = true;
+      if (state.timerMode.startsWith('q')) {
+        stopTimer();
+      }
+
+      const q = state.pool[state.current];
+      const chosen = choiceIndex === null ? null : q.choices[choiceIndex];
+      const ok = Boolean(chosen && chosen.correct);
+      if (ok) state.score++;
+
+      state.answers.push({
+        q,
+        selected: chosen ? chosen.text : null,
+        timedOut: Boolean(timedOut),
+        ok
+      });
+
+      const buttons = $('q-choices').querySelectorAll('.choice');
+      q.choices.forEach((c, idx) => {
+        buttons[idx].disabled = true;
+        if (c.correct) buttons[idx].classList.add('correct');
+        else if (idx === choiceIndex) buttons[idx].classList.add('wrong');
+      });
+
+      const fb = $('q-feedback');
+      fb.hidden = false;
+      fb.classList.toggle('bad', !ok);
+      if (ok) {
+        fb.textContent = 'Дұрыс! Жарайсың.';
+      } else if (timedOut) {
+        fb.textContent = 'Уақыт аяқталды! Дұрыс жауап жасыл түспен белгіленді.';
+      } else if (choiceIndex === null) {
+        fb.textContent = 'Сұрақ өткізілді. Дұрыс жауап жасыл түспен белгіленді.';
+      } else {
+        fb.textContent = 'Қате жауап. Дұрыс жауап жасыл түспен белгіленді.';
+      }
+
+      $('hud-score').textContent = `${state.score} ұпай`;
+      $('skip-btn').hidden = true;
+      $('next-btn').hidden = false;
+      $('next-btn').textContent = state.current === state.pool.length - 1 ? 'Нәтижені көру →' : 'Келесі →';
+    }
+
+    function nextQuestion() {
+      if (!state.locked) return;
+      state.current++;
+      if (state.current >= state.pool.length) {
+        finishQuiz(false);
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function finishQuiz(totalTimedOut) {
+      stopTimer();
+      state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+
+      // Fill any unanswered questions if total timer expired
+      if (totalTimedOut) {
+        for (let i = state.answers.length; i < state.pool.length; i++) {
+          state.answers.push({
+            q: state.pool[i],
+            selected: null,
+            timedOut: true,
+            ok: false
+          });
+        }
+      }
+
+      const total = state.pool.length;
+      const percent = total > 0 ? Math.round((state.score / total) * 100) : 0;
+
+      // Record per-block breakdown
+      const blockBreakdown = {};
+      state.answers.forEach(a => {
+        const b = a.q.block;
+        if (!blockBreakdown[b]) blockBreakdown[b] = { total: 0, correct: 0 };
+        blockBreakdown[b].total++;
+        if (a.ok) blockBreakdown[b].correct++;
+      });
+
+      const history = loadHistory();
+      history.unshift({
+        id: Date.now(),
+        date: new Date().toISOString(),
+        block: state.block,
+        score: state.score,
+        total,
+        percent,
+        elapsedSec: state.elapsedSec,
+        timerMode: state.timerMode,
+        blockBreakdown
+      });
+      saveHistory(history);
+      updateHomeSummary();
+
+      $('end-heading').textContent = totalTimedOut ? 'Уақыт аяқталды!' : (percent >= 80 ? 'Тамаша нәтиже!' : percent >= 50 ? 'Жақсы талпыныс!' : 'Тағы жаттығып көр!');
+      $('end-ring').textContent = percent + '%';
+      $('end-summary').textContent = `${total} сұрақтың ${state.score}-іне дұрыс жауап бердің.`;
+      $('end-correct').textContent = `${state.score} / ${total}`;
+      $('end-time').textContent = formatTime(state.elapsedSec);
+      $('end-mode').textContent = TIMER_LABELS[state.timerMode] || 'Таймерсіз';
+
+      $('review-section').hidden = true;
+      $('toggle-review-btn').textContent = 'Жауаптарды қарау';
+      state.reviewFilter = 'all';
+      renderReviewList();
+      showView('end');
+    }
+
+    function renderReviewList() {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.reviewFilter);
+      });
+
+      const list = $('review-list');
+      list.replaceChildren();
+
+      const items = state.answers.filter(a => {
+        if (state.reviewFilter === 'wrong') return !a.ok;
+        if (state.reviewFilter === 'correct') return a.ok;
+        return true;
+      });
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Бұл сүзгі бойынша сұрақтар жоқ.';
+        list.appendChild(empty);
+        return;
+      }
+
+      items.forEach((a, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        const title = document.createElement('b');
+        title.textContent = `${idx + 1}. [${a.q.block}-блок] ${a.q.prompt}`;
+
+        const yours = document.createElement('p');
+        yours.className = a.ok ? 'ok' : 'no';
+        if (a.selected === null) {
+          yours.textContent = a.timedOut ? 'Жауабың: уақыт бітті' : 'Жауабың: өткізілді';
+        } else {
+          yours.textContent = `Жауабың: ${a.selected}`;
+        }
+
+        const correct = document.createElement('p');
+        correct.textContent = `Дұрыс жауап: ${a.q.answers[0]}`;
+
+        div.append(title, yours, correct);
+        list.appendChild(div);
+      });
+    }
+
+    function renderStatsView() {
+      const history = loadHistory();
+      const rounds = history.length;
+      const totalQ = history.reduce((acc, h) => acc + h.total, 0);
+      const totalCorrect = history.reduce((acc, h) => acc + h.score, 0);
+      const avg = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) : 0;
+      const best = rounds > 0 ? Math.max(...history.map(h => h.percent)) : 0;
+
+      $('st-rounds').textContent = String(rounds);
+      $('st-avg').textContent = avg + '%';
+      $('st-best').textContent = best + '%';
+      $('st-total-q').textContent = String(totalQ);
+
+      // Block breakdown
+      const blockStats = {};
+      for (let b = 1; b <= 3; b++) blockStats[b] = { total: 0, correct: 0 };
+      history.forEach(h => {
+        if (!h.blockBreakdown) return;
+        Object.entries(h.blockBreakdown).forEach(([b, val]) => {
+          if (blockStats[b]) {
+            blockStats[b].total += val.total || 0;
+            blockStats[b].correct += val.correct || 0;
+          }
+        });
+      });
+
+      const blockList = $('block-stats-list');
+      blockList.replaceChildren();
+      for (let b = 1; b <= 3; b++) {
+        const st = blockStats[b];
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'block-row';
+
+        const label = document.createElement('span');
+        label.style.fontWeight = '700';
+        label.textContent = `${b}-блок`;
+
+        const barBg = document.createElement('div');
+        barBg.className = 'bar-bg';
+        const barVal = document.createElement('div');
+        barVal.className = 'bar-val';
+        barVal.style.width = pct + '%';
+        barBg.appendChild(barVal);
+
+        const val = document.createElement('span');
+        val.style.color = 'var(--ink-muted)';
+        val.style.fontVariantNumeric = 'tabular-nums';
+        val.textContent = st.total > 0 ? `${pct}% (${st.correct}/${st.total})` : '—';
+
+        row.append(label, barBg, val);
+        blockList.appendChild(row);
+      }
+
+      // History list
+      const histList = $('history-list');
+      histList.replaceChildren();
+      if (history.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Әзірге аяқталған тесттер жоқ. Алғашқы тестті тапсырып көр!';
+        histList.appendChild(empty);
+      } else {
+        history.slice(0, 20).forEach(h => {
+          const item = document.createElement('div');
+          item.className = 'history-item';
+
+          const left = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'history-item-title';
+          title.textContent = h.block === 'all' ? 'Барлық блок (аралас)' : `${h.block}-блок`;
+
+          const meta = document.createElement('div');
+          meta.className = 'history-item-meta';
+          const d = new Date(h.date);
+          const dateStr = isNaN(d.getTime()) ? '' : d.toLocaleDateString('kk-KZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+          meta.textContent = `${dateStr} · ${h.score}/${h.total} дұрыс · ${formatTime(h.elapsedSec || 0)}`;
+
+          left.append(title, meta);
+
+          const badge = document.createElement('span');
+          badge.className = 'history-badge';
+          badge.textContent = `${h.percent}%`;
+
+          item.append(left, badge);
+          histList.appendChild(item);
+        });
+      }
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      $('modal-title').textContent = title;
+      $('modal-desc').textContent = desc;
+      modalAction = onConfirm;
+      $('confirm-modal').hidden = false;
+    }
+
+    function closeConfirmModal() {
+      $('confirm-modal').hidden = true;
+      modalAction = null;
+    }
+
+    // Event bindings
+    $('block-select').addEventListener('change', refreshCountChoices);
+    $('start-btn').addEventListener('click', startQuiz);
+    $('skip-btn').addEventListener('click', () => handleAnswer(null, false));
+    $('next-btn').addEventListener('click', nextQuestion);
+
+    $('quit-btn').addEventListener('click', () => {
+      openConfirmModal('Тесттен шығу', 'Ағымдағы ойын нәтижесі сақталмайды. Шығуды растайсыз ба?', () => {
+        stopTimer();
+        showView('setup');
+      });
+    });
+
+    $('retry-btn').addEventListener('click', startQuiz);
+    $('to-setup-btn').addEventListener('click', () => showView('setup'));
+    $('to-stats-btn').addEventListener('click', () => {
+      renderStatsView();
+      showView('stats');
+    });
+
+    $('toggle-review-btn').addEventListener('click', () => {
+      const sec = $('review-section');
+      sec.hidden = !sec.hidden;
+      $('toggle-review-btn').textContent = sec.hidden ? 'Жауаптарды қарау' : 'Жауаптарды жасыру';
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    $('nav-setup').addEventListener('click', () => {
+      if (!$('view-quiz').hidden) {
+        openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Баптау бетіне ораласыз ба?', () => {
+          stopTimer();
+          showView('setup');
+        });
+      } else {
+        showView('setup');
+      }
+    });
+
+    $('nav-stats').addEventListener('click', () => {
+      if (!$('view-quiz').hidden) {
+        openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Статистика бетіне өтесіз бе?', () => {
+          stopTimer();
+          renderStatsView();
+          showView('stats');
+        });
+      } else {
+        renderStatsView();
+        showView('stats');
+      }
+    });
+
+    $('quick-stats-btn').addEventListener('click', () => {
+      renderStatsView();
+      showView('stats');
+    });
+
+    $('clear-stats-btn').addEventListener('click', () => {
+      openConfirmModal('Тарихты тазалау', 'Барлық сақталған тест нәтижелері мен статистика өшіріледі. Жалғастырасыз ба?', () => {
+        saveHistory([]);
+        updateHomeSummary();
+        renderStatsView();
+      });
+    });
+
+    $('modal-cancel').addEventListener('click', closeConfirmModal);
+    $('modal-confirm').addEventListener('click', () => {
+      if (modalAction) modalAction();
+      closeConfirmModal();
+    });
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener('keydown', e => {
+      if ($('view-quiz').hidden || !$('confirm-modal').hidden) return;
+      if (e.key >= '1' && e.key <= '5') {
+        const idx = Number(e.key) - 1;
+        const buttons = $('q-choices').querySelectorAll('.choice');
+        if (buttons[idx] && !buttons[idx].disabled) buttons[idx].click();
+      } else if (e.key === 'Enter' && !$('next-btn').hidden) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    refreshCountChoices();
+    updateHomeSummary();
+  </script>
+</body>
+</html>

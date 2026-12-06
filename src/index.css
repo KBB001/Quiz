@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-2: #f9f8f4;
+  --ink: #1e1e32;
+  --ink-muted: #66657a;
+  --ink-soft: #757489;
+  --border: #e4e2dc;
+  --border-strong: #d1ced8;
+  --accent: #5448a8;
+  --accent-hover: #42378f;
+  --accent-soft: #eeecfa;
+  --accent-ring: rgba(84, 72, 168, 0.24);
+  --ok: #1f6b49;
+  --ok-bg: #eaf7f0;
+  --ok-border: #78be9b;
+  --bad: #a12d3a;
+  --bad-bg: #fff1f2;
+  --bad-border: #e0929a;
+  --warn: #9a5b08;
+  --warn-bg: #fff8e7;
+  --warn-border: #e9c275;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  select,
+  input {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--accent-ring);
+    outline-offset: 2px;
+  }
+}
+
+.card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 14px 44px rgba(30, 30, 50, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

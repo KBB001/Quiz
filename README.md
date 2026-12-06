@@ -1,11 +1,23 @@
-<div align="center">
+# Quiz Trainer — Оқу тренажері
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Интерактивный тест-тренажёр для подготовки к экзаменам с поддержкой нескольких предметов, режимом работы над ошибками, базой вопросов/SQL-задач и экспортом автономного однофайлового `.html`.
 
-  <h1>Built with AI Studio</h2>
+## Публикация на GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Проект полностью статический и готов к публикации на GitHub Pages (как для корневого домена `https://<username>.github.io/`, так и для репозитория вида `https://<username>.github.io/<repo-name>/`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### Автоматический деплой через GitHub Actions (рекомендуется)
 
-</div>
+1. Загрузите код в репозиторий GitHub (в ветку `main` или `master`).
+2. Откройте на GitHub **Settings → Pages**.
+3. В разделе **Build and deployment → Source** выберите **GitHub Actions**.
+4. Workflow `.github/workflows/deploy.yml` автоматически соберёт `dist/` и опубликует сайт. При необходимости его можно запустить вручную во вкладке **Actions → Deploy to GitHub Pages → Run workflow**.
+
+### Локальная сборка
+
+```bash
+npm install
+npm run build
+```
+
+Готовые статические файлы появятся в папке `dist/`.

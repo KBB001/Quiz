@@ -1,0 +1,6 @@
+{
+  "name": "Философия Quiz 2026 — Оқу тренажері",
+  "description": "Философия пәні бойынша 397 сұрақтан тұратын интерактивті емтиханға дайындық тренажері",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

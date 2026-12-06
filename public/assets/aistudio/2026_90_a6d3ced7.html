@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Деректер базасы 2026 — 90 емтихан сұрағы</title>
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-2: #f9f8f4;
+      --ink: #1e1e32;
+      --ink-muted: #66657a;
+      --ink-soft: #878699;
+      --border: #e4e2dc;
+      --border-strong: #d1ced8;
+      --accent: #5448a8;
+      --accent-hover: #42378f;
+      --accent-soft: #eeecfa;
+      --accent-ring: rgba(84, 72, 168, 0.22);
+      --ok: #1f6b49;
+      --ok-bg: #eaf7f0;
+      --ok-border: #78be9b;
+      --bad: #a12d3a;
+      --bad-bg: #fff1f2;
+      --bad-border: #e0929a;
+      --warn: #9a5b08;
+      --warn-bg: #fff8e7;
+      --warn-border: #e9c275;
+      --code-bg: #1e1e2e;
+      --code-ink: #cdd6f4;
+      --radius: 18px;
+      --shadow: 0 14px 44px rgba(30, 30, 50, 0.06);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent-ring);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #5448a8, #7064c9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(84, 72, 168, 0.25);
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #eae8e1;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(30, 30, 50, 0.06);
+    }
+
+    .main { flex: 1; padding: 34px 0 44px; }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      margin: 12px 0 16px;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 490px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric-box b { display: block; font-size: 24px; letter-spacing: -0.03em; }
+    .metric-box span { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+
+    .quick-banner {
+      margin-top: 14px;
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .quick-banner.stats { background: var(--accent-soft); border: 1px solid #dcd7f5; color: #413885; }
+    .quick-banner.mistakes { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad); }
+
+    .quick-banner button {
+      border: 0;
+      background: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      color: inherit;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 { font-size: 22px; letter-spacing: -0.03em; margin: 8px 0 6px; }
+    .card-sub { font-size: 14px; color: var(--ink-muted); margin: 0 0 20px; line-height: 1.5; }
+
+    .field { display: block; margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+
+    select, input[type="search"], textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 14px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 46px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #eceaf5; color: #3c347a; }
+    .btn-secondary:hover { background: #e1ddf0; }
+    .btn-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .btn-danger { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-ghost { background: transparent; color: var(--ink-muted); }
+    .btn-ghost:hover { background: #efeee9; color: var(--ink); }
+    .btn-full { width: 100%; margin-top: 6px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .pill.mistake-mode { background: var(--bad-bg); color: var(--bad); }
+    .pill.timer { background: #efeee9; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pill.timer.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .pill.timer.danger { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+
+    /* Quiz / Flashcard Practice */
+    .quiz-wrap { max-width: 800px; margin: 0 auto; }
+    .quiz-hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .progress-track { height: 8px; background: #e3e1eb; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #5448a8, #7b6fd4); transition: width 0.25s ease; }
+
+    .q-title { font-size: clamp(19px, 2.5vw, 24px); line-height: 1.4; margin: 10px 0 18px; }
+
+    .answer-panel {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #154d34;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    pre.sql-code {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .grade-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .grade-actions .btn { flex: 1; min-width: 150px; }
+
+    /* Study Mode */
+    .stats-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stats-head h1 { font-size: 28px; letter-spacing: -0.03em; margin: 6px 0 0; }
+    .study-controls { display: grid; grid-template-columns: 1fr 250px auto; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .study-list { display: grid; gap: 12px; }
+
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+    }
+
+    .study-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .study-card-title { font-size: 16px; font-weight: 700; line-height: 1.45; margin: 0; }
+
+    .study-answer-hidden {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* End & Stats */
+    .end-wrap { max-width: 760px; margin: 0 auto; text-align: center; }
+    .score-ring {
+      width: 136px; height: 136px; margin: 18px auto; border-radius: 50%;
+      background: var(--accent-soft); border: 10px solid #d7d1f3;
+      display: grid; place-items: center; font-size: 32px; font-weight: 800; color: var(--accent);
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 18px; }
+    .kpi-card b { display: block; font-size: 26px; letter-spacing: -0.03em; }
+    .kpi-card span { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    .stats-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+    .block-list, .history-list { display: grid; gap: 10px; }
+    .block-row { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 12px; font-size: 13px; }
+    .bar-bg { height: 8px; background: #eceaf3; border-radius: 999px; overflow: hidden; }
+    .bar-val { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+    }
+
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--ink-muted); font-size: 14px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 20, 35, 0.45);
+      display: grid; place-items: center; padding: 20px; z-index: 50;
+    }
+    .modal-box { background: var(--surface); border-radius: 18px; padding: 24px; max-width: 400px; width: 100%; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    .footer { text-align: center; font-size: 12px; color: var(--ink-soft); padding: 16px 0 24px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 820px) {
+      .home-grid, .stats-columns { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .study-controls { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { padding: 0 16px; }
+      .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .nav-tabs { justify-content: space-between; }
+      .nav-tab { flex: 1; text-align: center; padding: 8px 6px; font-size: 12px; }
+      .card { padding: 20px; }
+      .split-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SQL</div>
+        <span>Деректер базасы 2026</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Негізгі мәзір">
+        <button id="nav-setup" class="nav-tab active" type="button">Жаттығу</button>
+        <button id="nav-study" class="nav-tab" type="button">Оқу режимі (90)</button>
+        <button id="nav-stats" class="nav-tab" type="button">Статистика</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- SETUP -->
+      <section id="view-setup" class="home-grid">
+        <div class="hero">
+          <div class="eyebrow">АЖ-дегі деректер базасы · 2026–27</div>
+          <h1>Емтиханға<br>дайындал.</h1>
+          <p>Барлық 90 емтихан сұрағы толық жауаптарымен және дайын SQL кодтарымен: 1–30 теория, 31–60 салыстыру, 61–90 практикалық SQL тапсырмалары.</p>
+
+          <div class="metrics-row">
+            <div class="metric-box"><b>90</b><span>емтихан сұрағы</span></div>
+            <div class="metric-box"><b>3</b><span>негізгі бөлім</span></div>
+            <div class="metric-box"><b id="home-best-pct">—</b><span>үздік нәтиже</span></div>
+          </div>
+
+          <div id="quick-mistakes-bar" class="quick-banner mistakes" hidden>
+            <span id="quick-mistakes-text"></span>
+            <button id="quick-mistakes-btn" type="button">Қайталау керек →</button>
+          </div>
+
+          <div id="quick-stats-bar" class="quick-banner stats" hidden>
+            <span id="quick-stats-text"></span>
+            <button id="quick-stats-btn" type="button">Статистика →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Өзін-өзі тексеру</div>
+          <h2>Жаттығуды баптау</h2>
+          <p class="card-sub">Бөлімді, сұрақ санын және таймерді таңдап, біліміңді тексер.</p>
+
+          <label class="field">
+            <span class="field-label">Бөлімді таңдау</span>
+            <select id="block-select">
+              <option value="all">Барлық бөлім · 90 сұрақ</option>
+              <option value="1">1-блок · Теория негіздері (1–30)</option>
+              <option value="2">2-блок · Салыстыру және талдау (31–60)</option>
+              <option value="3">3-блок · Практикалық SQL (61–90)</option>
+            </select>
+          </label>
+
+          <div class="split-2">
+            <label class="field">
+              <span class="field-label">Сұрақ саны</span>
+              <select id="count-select">
+                <option value="10">10 сұрақ</option>
+                <option value="15">15 сұрақ</option>
+                <option value="30" selected>30 сұрақ</option>
+                <option value="all">Барлығы</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Уақыт шектеуі</span>
+              <select id="timer-select">
+                <option value="none" selected>Таймерсіз (еркін)</option>
+                <option value="t15">Жалпы 15 минут</option>
+                <option value="t30">Жалпы 30 минут</option>
+                <option value="t45">Жалпы 45 минут</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="start-btn" class="btn btn-primary btn-full" type="button">Жаттығуды бастау →</button>
+          <button id="go-study-btn" class="btn btn-outline btn-full" style="margin-top:10px;" type="button">Барлық 90 сұрақ пен жауапты оқу</button>
+        </div>
+      </section>
+
+      <!-- PRACTICE / QUIZ -->
+      <section id="view-quiz" class="quiz-wrap" hidden>
+        <div class="quiz-hud">
+          <div class="hud-left">
+            <span id="hud-progress">Сұрақ 1 / 30</span>
+            <span id="hud-mistake-badge" class="pill mistake-mode" hidden>Қайталау режимі</span>
+          </div>
+          <div class="hud-right">
+            <span id="hud-timer" class="pill timer" hidden>15:00</span>
+            <span id="hud-score" class="pill">0 білдім</span>
+            <button id="quit-btn" class="btn btn-ghost" style="min-height:34px;padding:6px 10px;font-size:12px;" type="button">Шығу</button>
+          </div>
+        </div>
+
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span id="q-block-tag" class="pill">1-блок</span>
+            <span id="q-id-tag" style="font-size:12px;color:var(--ink-soft);font-weight:700;">№1</span>
+          </div>
+
+          <h2 id="q-prompt" class="q-title"></h2>
+
+          <label class="field" style="margin-bottom:0;">
+            <span class="field-label" style="color:var(--ink-muted);font-size:12px;">Өз жауабыңды немесе SQL кодыңды жазып тексер (міндетті емес):</span>
+            <textarea id="q-scratchpad" placeholder="Мысалы: SELECT ... FROM ... WHERE ..."></textarea>
+          </label>
+
+          <button id="reveal-btn" class="btn btn-secondary btn-full" type="button">Дұрыс жауапты көрсету</button>
+
+          <div id="q-answer-box" class="answer-panel" hidden></div>
+
+          <div id="grade-actions" class="grade-actions" hidden>
+            <button id="mark-miss-btn" class="btn btn-danger" type="button">Қайталау керек ✘</button>
+            <button id="mark-ok-btn" class="btn btn-ok" type="button">Білдім ✔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- END -->
+      <section id="view-end" class="end-wrap" hidden>
+        <div class="card">
+          <div class="eyebrow">Жаттығу аяқталды</div>
+          <h1 style="font-size:32px;letter-spacing:-0.03em;margin:8px 0;">Нәтиже</h1>
+          <div class="score-ring" id="end-ring">0%</div>
+          <p id="end-summary" class="card-sub"></p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button id="retry-mistakes-btn" class="btn btn-danger" type="button" hidden>Қайталау керектерін шешу</button>
+            <button id="retry-btn" class="btn btn-primary" type="button">Қайта бастау</button>
+            <button id="to-setup-btn" class="btn btn-ghost" type="button">Басты бетке</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY MODE -->
+      <section id="view-study" hidden>
+        <div class="stats-head">
+          <div>
+            <div class="eyebrow">Шпаргалка & SQL мысалдары</div>
+            <h1>Барлық 90 сұрақ пен жауап</h1>
+          </div>
+          <button id="study-flashcard-btn" class="btn btn-secondary" style="min-height:40px;padding:8px 14px;font-size:13px;" type="button">Жауапты жасыру: Өшірулі</button>
+        </div>
+
+        <div class="study-controls">
+          <input id="study-search" type="search" placeholder="Сұрақ, термин немесе SQL (мысалы: JOIN, 3ҚФ, GRANT) іздеу...">
+          <select id="study-block-select">
+            <option value="all">Барлық бөлім (90)</option>
+            <option value="1">1-блок · Теория (1–30)</option>
+            <option value="2">2-блок · Салыстыру (31–60)</option>
+            <option value="3">3-блок · SQL практика (61–90)</option>
+          </select>
+          <span id="study-count-pill" class="pill">90 сұрақ</span>
+        </div>
+
+        <div id="study-list" class="study-list"></div>
+      </section>
+
+      <!-- STATS -->
+      <section id="view-stats" hidden>
+        <div class="stats-head">
+          <div>
+            <div class="eyebrow">Оқу үлгерімі</div>
+            <h1>Статистика және тарих</h1>
+          </div>
+          <button id="clear-stats-btn" class="btn btn-danger" style="min-height:40px;padding:8px 14px;font-size:13px;" type="button">Тарихты тазалау</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><b id="st-rounds">0</b><span>жаттығу саны</span></div>
+          <div class="kpi-card"><b id="st-avg">0%</b><span>орташа меңгеру</span></div>
+          <div class="kpi-card"><b id="st-best">0%</b><span>үздік нәтиже</span></div>
+          <div class="kpi-card"><b id="st-mistakes">0</b><span>қайталау тізімінде</span></div>
+        </div>
+
+        <div class="stats-columns">
+          <div class="card">
+            <h2 style="margin-top:0;font-size:19px;">Блоктар бойынша меңгеру</h2>
+            <div id="block-stats-list" class="block-list" style="margin-top:16px;"></div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top:0;font-size:19px;">Соңғы жаттығулар</h2>
+            <div id="history-list" class="history-list" style="margin-top:16px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Ақпараттық жүйелердегі деректер базасы · 90 емтихан сұрағы · Интернетсіз жұмыс істейді</footer>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-title" style="margin:0 0 8px;">Растау</h3>
+      <p id="modal-desc" style="margin:0 0 16px;color:var(--ink-muted);font-size:14px;"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">Болдырмау</button>
+        <button id="modal-confirm" class="btn btn-danger" type="button">Иә</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const QA_DATA = [{"id": 1, "block": 1, "q": "Деректер базасы дегеніміз не? Оның негізгі мақсатын түсіндіріңіз.", "a": "Деректер базасы (ДБ) — белгілі бір пәндік облысқа қатысты реттелген, өзара байланысты деректердің компьютер жадында сақталған жиынтығы. Негізгі мақсаты — деректерді орталықтандырып сақтау, жылдам іздеу, жаңарту, қайталануды азайту және көптеген пайдаланушыларға қауіпсіз қолжетімділік беру."}, {"id": 2, "block": 1, "q": "Дерек, ақпарат және деректер базасы ұғымдарының айырмашылығын атаңыз.", "a": "Дерек — өңделмеген шикі фактілер, сандар немесе таңбалар (мысалы, «25», «Алматы»). Ақпарат — өңделген, мағынасы бар және шешім қабылдауға жарамды деректер. Деректер базасы — сол деректерді жүйелі сақтайтын және басқаратын құрылымдалған қойма."}, {"id": 3, "block": 1, "q": "ДҚБЖ дегеніміз не және ол қандай негізгі қызметтер атқарады?", "a": "ДҚБЖ (Деректер қорын басқару жүйесі) — деректер базасын құру, сақтау, өңдеу және қорғауға арналған бағдарламалық кешен (MySQL, PostgreSQL, Oracle). Негізгі қызметтері: деректерді сипаттау (DDL), өңдеу (DML), сұраныстарды орындау, транзакцияларды басқару, резервтік көшіру және қауіпсіздікті қамтамасыз ету."}, {"id": 4, "block": 1, "q": "ДҚБЖ-ның тілдік құралдарына қандай SQL командаларының топтары жатады?", "a": "SQL тілдік құралдары 4 негізгі топқа бөлінеді: DDL (Data Definition Language — құрылымды анықтау: CREATE, ALTER, DROP), DML (Data Manipulation Language — деректерді өңдеу: SELECT, INSERT, UPDATE, DELETE), DCL (Data Control Language — құқықтарды басқару: GRANT, REVOKE) және TCL (Transaction Control Language — транзакциялар: COMMIT, ROLLBACK, SAVEPOINT)."}, {"id": 5, "block": 1, "q": "Деректер базасының архитектурасы ұғымын түсіндіріңіз.", "a": "Деректер базасының архитектурасы — деректерді сақтау, өңдеу және пайдаланушыға ұсыну деңгейлерінің құрылымдық сұлбасы. Классикалық ANSI-SPARC үш деңгейлі архитектурасы сыртқы (пайдаланушы көріністері), тұжырымдамалық (жалпы логикалық құрылым) және ішкі (физикалық сақтау) деңгейлерден тұрады."}, {"id": 6, "block": 1, "q": "Логикалық және физикалық деректер тәуелсіздігі дегеніміз не?", "a": "Логикалық тәуелсіздік — тұжырымдамалық сұлбаны (жаңа баған/кесте қосу) өзгерткенде сыртқы көріністер мен қолданбалы бағдарламаларды қайта жазуды қажет етпеуі. Физикалық тәуелсіздік — деректерді дискіде сақтау тәсілін, индекстерді немесе файл орналасуын өзгерткенде логикалық сұлбаның өзгеріссіз қалуы."}, {"id": 7, "block": 1, "q": "Деректер моделі дегеніміз не? Негізгі модельдерді атаңыз.", "a": "Деректер моделі — деректердің құрылымын, олардың арасындағы байланыстарды және шектеулерді сипаттайтын ережелер жиынтығы. Негізгі модельдер: иерархиялық (ағаш тәрізді), желілік (граф), реляциялық (кестелік), объектілі-бағытталған және NoSQL (құжаттық, кілт-мән, бағандық, графтық)."}, {"id": 8, "block": 1, "q": "Реляциялық деректер моделінің негізгі ерекшелігін түсіндіріңіз.", "a": "Эдгар Кодд ұсынған реляциялық модельде барлық деректер екі өлшемді кестелер (қатынастар) түрінде сақталады. Кестедегі әр жол бірегей, бағандардағы деректер бір типті болады, ал кестелер арасындағы байланыс бастапқы (PRIMARY KEY) және сыртқы (FOREIGN KEY) кілттер арқылы орнатылады."}, {"id": 9, "block": 1, "q": "Кесте, жол, баған және атрибут ұғымдарын түсіндіріңіз.", "a": "Кесте (қатынас) — бір түрдегі объектілер туралы деректер жиынтығы. Жол (жазба, кортеж) — бір нақты объектіні сипаттайтын деректер жиыны. Баған (өріс) — кестенің тік бағыттағы бөлігі. Атрибут — объектінің қасиетін білдіретін баған атауы (мысалы, LastName, Price)."}, {"id": 10, "block": 1, "q": "Бастапқы және сыртқы кілттердің қызметін атаңыз?", "a": "Бастапқы кілт (PRIMARY KEY) — кестедегі әрбір жолды бірегей анықтайды, қайталанбайды және NULL мән қабылдамайды. Сыртқы кілт (FOREIGN KEY) — бір кестенің бағанын екінші кестенің бастапқы кілтімен байланыстырып, сілтемелік тұтастықты қамтамасыз етеді."}, {"id": 11, "block": 1, "q": "Реляциялық алгебра дегеніміз не? Негізгі операцияларын атаңыз.", "a": "Реляциялық алгебра — реляциялық кестелермен орындалатын формалды операциялар жүйесі. Негізгі операциялары: таңдау (σ — жолдарды сүзу), проекция (π — бағандарды таңдау), біріктіру (∪), қиылысу (∩), айырым (−), декарттық көбейтінді (×) және қосу (JOIN)."}, {"id": 12, "block": 1, "q": "Деректер тұтастығының негізгі түрлерін атаңыз.", "a": "1) Мәндер тұтастығы (Entity Integrity) — PRIMARY KEY NULL және қайталанбайтын болуы; 2) Сілтемелік тұтастық (Referential Integrity) — FOREIGN KEY бар мәнге сілтеме жасауы; 3) Домендік тұтастық — мәндердің типке, форматқа және CHECK/NOT NULL шектеулеріне сәйкес болуы."}, {"id": 13, "block": 1, "q": "Деректер базасын жобалаудың негізгі кезеңдерін атаңыз.", "a": "1) Талаптарды талдау; 2) Тұжырымдамалық (концептуалды) жобалау — ER-модель құру; 3) Логикалық жобалау — кестелерге көшіру және қалыпқа келтіру (1ҚФ–3ҚФ); 4) Физикалық жобалау — ДҚБЖ таңдау, индекстер мен сақтау құрылымын баптау; 5) Іске асыру және тестілеу."}, {"id": 14, "block": 1, "q": "ER-модельдегі мән, атрибут және байланыс ұғымдарын түсіндіріңіз?", "a": "Мән (Entity) — жүйеде сақталатын дербес объект немесе түсінік (мысалы, Student, Order). Атрибут — мәннің қасиеті (мысалы, Name, Date). Байланыс (Relationship) — мәндер арасындағы логикалық қатынас (1:1, 1:N, M:N)."}, {"id": 15, "block": 1, "q": "Кестелерді қалыпқа келтірудің мақсаты қандай?", "a": "Қалыпқа келтіру (нормализация) — деректердің артық қайталануын жою, жазу/жаңарту/өшіру кезіндегі аномалияларды болдырмау және деректер базасының логикалық құрылымын тиімді әрі тұтас ету."}, {"id": 16, "block": 1, "q": "1ҚФ, 2ҚФ және 3ҚФ ұғымдарын қысқаша түсіндіріңіз.", "a": "1ҚФ: барлық ұяшықтар атомарлы (бөлінбейтін) мәндерден тұрады, қайталанатын топтар жоқ. 2ҚФ: 1ҚФ орындалады және кілттік емес атрибуттар құрамдас кілттің барлық бөлігіне толық тәуелді. 3ҚФ: 2ҚФ орындалады және кілттік емес атрибуттар арасында транзитивтік тәуелділік жоқ."}, {"id": 17, "block": 1, "q": "Логикалық жобалау дегеніміз не?", "a": "Логикалық жобалау — тұжырымдамалық ER-модельді нақты деректер моделіне (әдетте реляциялық кестелерге) аудару, бастапқы және сыртқы кілттерді анықтау, деректер типтерін белгілеу және кестелерді 3ҚФ деңгейіне дейін қалыпқа келтіру кезеңі."}, {"id": 18, "block": 1, "q": "Физикалық жобалау дегеніміз не және оның негізгі міндеттері қандай?", "a": "Физикалық жобалау — логикалық сұлбаны нақты ДҚБЖ ортасында тиімді орналастыру кезеңі. Негізгі міндеттері: нақты деректер типтерін таңдау, индекстер құру, дискілік кеңістікті және партициялауды баптау, сұраныс өнімділігін оңтайландыру және қауіпсіздік шараларын енгізу."}, {"id": 19, "block": 1, "q": "SQL дегеніміз не және оның негізгі қызметі қандай?", "a": "SQL (Structured Query Language) — реляциялық деректер базаларын құруға, деректерді енгізуге, іздеуге, жаңартуға, өшіруге және қолжетімділік құқықтарын басқаруға арналған стандартталған сұраныстар тілі."}, {"id": 20, "block": 1, "q": "DDL, DML, DCL және TCL командалар топтарын атаңыз?", "a": "DDL (құрылым): CREATE, ALTER, DROP, TRUNCATE. DML (деректер): SELECT, INSERT, UPDATE, DELETE. DCL (қолжетімділік): GRANT, REVOKE. TCL (транзакциялар): COMMIT, ROLLBACK, SAVEPOINT, START TRANSACTION."}, {"id": 21, "block": 1, "q": "SELECT сұранысының негізгі құрылымын жазыңыз.", "a": "SELECT бағандар FROM кесте_атауы [JOIN ...] [WHERE шарт] [GROUP BY баған] [HAVING топ_шарты] [ORDER BY баған ASC|DESC] [LIMIT сан];", "is_sql": true}, {"id": 22, "block": 1, "q": "WHERE және ORDER BY операторларының қызметін түсіндіріңіз.", "a": "WHERE операторы берілген шарт бойынша жолдарды сүзіп алу үшін қолданылады (топтауға дейін орындалады). ORDER BY операторы сұраныс нәтижесін бір немесе бірнеше баған бойынша өсу (ASC) не кему (DESC) ретімен сұрыптайды."}, {"id": 23, "block": 1, "q": "Транзакция дегеніміз не?", "a": "Транзакция — деректер базасында біртұтас логикалық бірлік ретінде орындалатын операциялар тізбегі. Ол не толығымен орындалады (COMMIT), не қате туындағанда бастапқы күйіне толық қайтарылады (ROLLBACK)."}, {"id": 24, "block": 1, "q": "COMMIT және ROLLBACK командаларының қызметін түсіндіріңіз.", "a": "COMMIT — транзакция барысында жасалған барлық өзгерістерді деректер базасында тұрақты бекітеді. ROLLBACK — транзакция аяқталмай тұрып немесе қате шыққанда барлық өзгерістерді жойып, базаны бастапқы күйіне қайтарады."}, {"id": 25, "block": 1, "q": "Авторизация және аутентификация ұғымдарының айырмашылығын түсіндіріңіз.", "a": "Аутентификация — пайдаланушының кім екенін тексеру процесі (логин, пароль, токен арқылы «сен кімсің?»). Авторизация — аутентификациядан өткен пайдаланушыға қандай ресурсқа және қандай әрекеттерге (SELECT, INSERT, т.б.) рұқсат барын анықтау («саған не істеуге болады?»)."}, {"id": 26, "block": 1, "q": "ДҚБЖ-дегі пайдаланушы, рөл және құқық ұғымдарын атаңыз.", "a": "Пайдаланушы (User) — ДҚБЖ-ге қосылатын нақты аккаунт. Құқық (Privilege) — белгілі бір объектіге (кесте, VIEW) операция жасау рұқсаты. Рөл (Role) — пайдаланушыларға топтап тағайындауға ыңғайлы құқықтар жиынтығы (мысалы, db_operator)."}, {"id": 27, "block": 1, "q": "Индекс және VIEW ұғымдарын түсіндіріңіз.", "a": "Индекс — кестедегі деректерді іздеуді жылдамдататын арнайы іздеу құрылымы (кітаптың мазмұны сияқты). VIEW (көрініс) — сақталған SELECT сұранысына негізделген виртуалды кесте; ол деректерді бөлек сақтамайды, тек қауіпсіздік пен сұранысты жеңілдету үшін қолданылады."}, {"id": 28, "block": 1, "q": "Сақталған процедура мен триггердің қызметін атаңыз.", "a": "Сақталған процедура (Stored Procedure) — ДҚБЖ-де сақталып, CALL командасымен шақырылатын дайын SQL сценарийі. Триггер (Trigger) — кестеде INSERT, UPDATE немесе DELETE оқиғасы орын алғанда автоматты түрде іске қосылатын процедура."}, {"id": 29, "block": 1, "q": "Бұлттық деректер базасы дегеніміз не?", "a": "Бұлттық деректер базасы — бұлттық платформаларда (AWS RDS, Google Cloud SQL, Azure SQL) орналасқан және интернет арқылы басқарылатын ДБ. Ол автоматты масштабтау, резервтік көшіру және жоғары қолжетімділік береді."}, {"id": 30, "block": 1, "q": "NoSQL деректер базаларының негізгі түрлерін атаңыз", "a": "NoSQL ДБ 4 негізгі түрі бар: 1) Кілт-мән (Key-Value — Redis); 2) Құжаттық (Document — MongoDB); 3) Бағандық (Column-family — Cassandra); 4) Графтық (Graph — Neo4j)."}, {"id": 31, "block": 2, "q": "Файлдық жүйе мен деректер базасында ақпарат сақтауды салыстырыңыз.", "a": "Файлдық жүйеде деректер жеке файлдарда сақталады, қайталануы көп, іздеу баяу және бір уақытта бірнеше пайдаланушының өзгертуі қиын. Деректер базасында деректер орталықтандырылған, тұтастық пен қауіпсіздік сақталады, транзакциялар мен жылдам SQL іздеуі бар."}, {"id": 32, "block": 2, "q": "Деректер базасын қолданудың артықшылықтары мен ықтимал кемшіліктерін талдаңыз.", "a": "Артықшылықтары: деректердің қайталанбауы, жоғары тұтастық, жылдам іздеу, көппайдаланушылық қолжетімділік, қауіпсіздік. Кемшіліктері: аппараттық/бағдарламалық ресурстарға жоғары талап, енгізу мен қолдау күрделілігі, білікті мамандар қажеттілігі."}, {"id": 33, "block": 2, "q": "MySQL, PostgreSQL және Microsoft Access жүйелерінің қолданылу салаларын салыстырыңыз.", "a": "MySQL — веб-қосымшалар мен жоғары жүктемелі оқу/интернет-жобаларда кең таралған. PostgreSQL — күрделі корпоративтік, аналитикалық және геоақпараттық жүйелерге арналған қуатты ДҚБЖ. MS Access — шағын кеңселік және оқу-десктоптық жергілікті базалар үшін қолданылады."}, {"id": 34, "block": 2, "q": "ДҚБЖ құрамындағы сұраныстар процессоры, сақтау менеджері және транзакциялар менеджерінің қызметін түсіндіріңіз.", "a": "Сұраныстар процессоры SQL сұранысын талдап, оңтайлы орындау жоспарын құрады. Сақтау менеджері дискідегі деректер мен буферлік жадыны басқарады. Транзакциялар менеджері ACID қасиеттерін, бұғаттауларды (locks) және апаттан қалпына келтіруді қамтамасыз етеді."}, {"id": 35, "block": 2, "q": "ANSI-SPARC архитектурасының сыртқы, тұжырымдамалық және ішкі деңгейлерін салыстырыңыз.", "a": "Сыртқы деңгей — әр пайдаланушы көретін жеке көріністер (VIEW). Тұжырымдамалық деңгей — бүкіл базаның ортақ логикалық құрылымы (кестелер мен байланыстар). Ішкі деңгей — деректердің дискідегі физикалық сақталу тәсілі мен индекстер."}, {"id": 36, "block": 2, "q": "Логикалық тәуелсіздік пен физикалық тәуелсіздіктің айырмашылығын мысалмен түсіндіріңіз.", "a": "Физикалық тәуелсіздік: Products кестесіне индекс қоссақ немесе файлды басқа дискіге көшірсек, SELECT сұранысы өзгермейді. Логикалық тәуелсіздік: Students кестесіне жаңа Email бағанын қоссақ, бұрынғы VIEW немесе студенттер тізімін шығаратын бағдарлама бұзылмай жұмыс істей береді."}, {"id": 37, "block": 2, "q": "Иерархиялық және желілік деректер модельдерін салыстырыңыз.", "a": "Иерархиялық модельде деректер «ата-ана — бала» (1:N) ағаш құрылымында сақталады, әр түйіннің тек бір ата-анасы болады. Желілік модельде (граф) бір түйіннің бірнеше ата-анасы болуы мүмкін (M:N байланысын тікелей қолдайды), бірақ навигациясы күрделірек."}, {"id": 38, "block": 2, "q": "Реляциялық және объектілі-бағытталған модельдердің айырмашылығын талдаңыз.", "a": "Реляциялық модель деректерді кестелерде сақтап, математикалық жиындар теориясына сүйенеді. Объектілі-бағытталған модель деректерді объектілер түрінде (атрибуттар + әдістер) сақтап, инкапсуляция мен мұрагерлікті қолдайды, мультимедиа мен күрделі құрылымдарға тиімді."}, {"id": 39, "block": 2, "q": "PRIMARY KEY, UNIQUE және FOREIGN KEY шектеулерін салыстырыңыз.", "a": "PRIMARY KEY — кестеде біреу ғана болады, бірегей және NULL болмайды. UNIQUE — мәндердің бірегейлігін тексереді, кестеде бірнешеу бола алады және NULL мәнге рұқсат бере алады. FOREIGN KEY — басқа кестенің PRIMARY KEY/UNIQUE бағанына сілтеме жасап, байланыс орнатады."}, {"id": 40, "block": 2, "q": "Сілтемелік тұтастықтың бұзылу жағдайларын мысалмен түсіндіріңіз.", "a": "Сілтемелік тұтастық: 1) Orders кестесіне Customers кестесінде жоқ CustomerID = 999 жазбасын қосқанда; 2) Тапсырыстары бар клиентті Customers кестесінен ON DELETE CASCADE немесе алдын ала өшірусіз тікелей жойғанда бұзылады."}, {"id": 41, "block": 2, "q": "Реляциялық алгебра мен реляциялық есептеудің айырмашылығын түсіндіріңіз.", "a": "Реляциялық алгебра — процедуралық тіл (нәтижені алу үшін қандай операцияларды қандай ретпен орындау керектігін көрсетеді). Реляциялық есептеу — декларативті тіл (қалай орындауды емес, тек қандай нәтиже керектігін сипаттайды; SQL соған жақын)."}, {"id": 42, "block": 2, "q": "Таңдау, проекция және біріктіру операцияларын SQL операторларымен сәйкестендіріңіз.", "a": "Таңдау (σ — жолдарды сүзу) → WHERE операторы. Проекция (π — бағандарды алу) → SELECT баған1, баған2. Біріктіру (∪) → UNION операторы, ал кестелерді байланыстыру (⋈) → JOIN операторы."}, {"id": 43, "block": 2, "q": "Тұжырымдамалық, логикалық және физикалық жобалауды салыстырыңыз.", "a": "Тұжырымдамалық жобалау — ДҚБЖ-ға тәуелсіз ER-диаграмма құру. Логикалық жобалау — ER-модельді кестелерге айналдыру және 3ҚФ-қа келтіру. Физикалық жобалау — нақты ДҚБЖ-де типтер, индекстер және сақтау параметрлерін баптау."}, {"id": 44, "block": 2, "q": "ER-модельдегі 1:1, 1:N және M:N байланыстарын мысалдармен түсіндіріңіз.", "a": "1:1 (бірге-бір): Адам — Жеке куәлік. 1:N (бірге-көп): Топ — Студенттер (бір топта көп студент). M:N (көпке-көп): Тапсырыс — Тауар (аралық OrderItems кестесі арқылы шешіледі)."}, {"id": 45, "block": 2, "q": "1ҚФ пен 2ҚФ талаптарының айырмашылығын талдаңыз.", "a": "1ҚФ тек бағандардың атомарлы болуын (бір ұяшықта бір ғана мән) талап етеді. 2ҚФ 1ҚФ-тың орындалуын және құрамдас бастапқы кілті бар кестеде барлық кілттік емес бағандардың сол кілттің бір бөлігіне емес, бүкіл кілтке толық тәуелді болуын талап етеді."}, {"id": 46, "block": 2, "q": "Функционалдық және транзитивтік тәуелділіктің қалыпқа келтірудегі рөлін түсіндіріңіз.", "a": "Функционалдық тәуелділік (A → B) 2ҚФ-та жартылай тәуелділікті жою үшін талданады. Транзитивтік тәуелділік (A → B және B → C) 3ҚФ-та жойылады: яғни кілттік емес баған басқа кілттік емес бағанға тәуелді болмауы тиіс, ол жеке кестеге шығарылады."}, {"id": 47, "block": 2, "q": "Логикалық және физикалық жобалаудың айырмашылығын салыстырыңыз.", "a": "Логикалық жобалау «не сақталады?» деген сұраққа жауап береді (кестелер, кілттер, қалыпқа келтіру). Физикалық жобалау «қалай жылдам әрі тиімді сақталады?» деген сұраққа жауап береді (индекстер, дискілік блоктар, партициялар, нақты ДҚБЖ типтері)."}, {"id": 48, "block": 2, "q": "Индекс пен кесте құрылымының сұраныс өнімділігіне әсерін талдаңыз.", "a": "Дұрыс таңдалған индекс WHERE, JOIN және ORDER BY операцияларын ондаған есе жылдамдатады (толық кестені сканерлеудің орнына B-Tree іздеу). Ал артық индекстер INSERT/UPDATE/DELETE жылдамдығын төмендетеді және қосымша жады алады."}, {"id": 49, "block": 2, "q": "CREATE, INSERT, GRANT және COMMIT командаларын тиісті SQL топтарына бөліп, қызметін түсіндіріңіз.", "a": "CREATE → DDL (кесте/БД құру); INSERT → DML (жаңа жол қосу); GRANT → DCL (пайдаланушыға құқық беру); COMMIT → TCL (транзакция өзгерістерін бекіту)."}, {"id": 50, "block": 2, "q": "DELETE, TRUNCATE және DROP командаларының айырмашылығын салыстырыңыз?", "a": "DELETE (DML) — WHERE шартымен нақты жолдарды өшіреді, ROLLBACK жасауға болады. TRUNCATE (DDL) — кестенің барлық жолдарын жылдам тазартады, құрылымын сақтайды. DROP (DDL) — кестені деректерімен және құрылымымен бірге толық жояды."}, {"id": 51, "block": 2, "q": "WHERE, GROUP BY және HAVING операторларының орындалу логикасын салыстырыңыз.", "a": "Алдымен WHERE жеке жолдарды сүзеді; содан кейін GROUP BY сүзілген жолдарды топтарға біріктіреді; соңында HAVING агрегаттық функциялар (COUNT, SUM) арқылы дайын топтарды сүзеді."}, {"id": 52, "block": 2, "q": "COUNT, SUM, AVG, MIN және MAX агрегаттық функцияларының қолданылуын түсіндіріңіз.", "a": "COUNT — жолдар санын есептейді; SUM — сандық мәндердің қосындысын; AVG — орташа мәнді; MIN — ең кіші мәнді; MAX — ең үлкен мәнді табады. Әдетте GROUP BY операторымен бірге қолданылады."}, {"id": 53, "block": 2, "q": "ACID қасиеттерін түсіндіріп, олардың маңызын талдаңыз.", "a": "Atomicity (Атомдық — бәрі немесе ештеңе), Consistency (Тұтастық — шектеулер сақталады), Isolation (Оқшаулану — параллель транзакциялар біріне-бірі кедергі жасамайды), Durability (Тұрақтылық — COMMIT-тен кейін деректер өшпейді). Банк және қаржы жүйелерінде сенімділікті қамтамасыз етеді."}, {"id": 54, "block": 2, "q": "COMMIT, ROLLBACK және SAVEPOINT қолданылатын жағдайларды салыстырыңыз.", "a": "COMMIT барлық операциялар сәтті өткенде нәтижені бекіту үшін; ROLLBACK қате кеткенде бүкіл транзакцияны болдырмау үшін; SAVEPOINT транзакция ішінде аралық нүкте қойып, қажет кезде тек сол нүктеге дейін (ROLLBACK TO) қайтару үшін қолданылады."}, {"id": 55, "block": 2, "q": "GRANT және REVOKE командаларының қызметін салыстырыңыз.", "a": "GRANT — пайдаланушыға немесе рөлге кестеге/көрініске белгілі бір құқықтарды (SELECT, INSERT, UPDATE) береді. REVOKE — бұрын берілген құқықтарды қайтарып алады."}, {"id": 56, "block": 2, "q": "Ең аз құқық беру принципінің деректер базасы қауіпсіздігіндегі маңызын талдаңыз.", "a": "Ең аз құқық беру принципі (Least Privilege) — пайдаланушыға тек өзінің қызметтік міндетін орындауға қажетті ең минималды құқықтарды ғана беру. Бұл деректердің кездейсоқ өшірілуін, ұрлануын және шабуыл залалын барынша азайтады."}, {"id": 57, "block": 2, "q": "Индекстің артықшылықтары мен кемшіліктерін талдаңыз.", "a": "Артықшылықтары: SELECT, WHERE, JOIN, ORDER BY сұраныстарын айтарлықтай жылдамдатады. Кемшіліктері: дискіде қосымша орын алады және деректерді өзгерту (INSERT, UPDATE, DELETE) кезінде индексті де жаңарту қажет болғандықтан жазу жылдамдығын баяулатады."}, {"id": 58, "block": 2, "q": "Сақталған процедура мен триггердің орындалу тәсілдерін салыстырыңыз.", "a": "Сақталған процедура бағдарламашы немесе қосымша тарапынан CALL командасымен қолмен/арнайы шақырылғанда ғана орындалады және параметр қабылдай алады. Триггер оқиғаға (BEFORE/AFTER INSERT, UPDATE, DELETE) байланысты ДҚБЖ тарапынан автоматты іске қосылады."}, {"id": 59, "block": 2, "q": "Реляциялық және NoSQL деректер базаларын салыстырыңыз.", "a": "Реляциялық ДБ (SQL) қатаң сұлбаға, кестелерге, JOIN-ға және ACID транзакцияларына сүйенеді. NoSQL ДБ икемді сұлбамен жұмыс істейді, үлкен көлемді құрылымдалмаған деректерді көлденең масштабтауға (sharding) және жоғары жылдамдыққа бейімделген."}, {"id": 60, "block": 2, "q": "Бұлттық және жергілікті ДҚБЖ-ның артықшылықтары мен тәуекелдерін талдаңыз.", "a": "Бұлттық ДҚБЖ: жылдам масштабтау, сервер күтімінсіз дайын инфрақұрылым; тәуекелі — интернетке тәуелділік, тұрақты төлем, деректерді сыртқы провайдерге сеніп тапсыру. Жергілікті (On-premise) ДҚБЖ: деректерге толық бақылау; тәуекелі — жабдық пен қолдау шығындары жоғары."}, {"id": 61, "block": 3, "q": "CREATE DATABASE University командасын жазыңыз. Students кестесін StudentID, LastName, FirstName, BirthDate, Phone, Address өрістерімен құрып, оған бес жазба енгізіңіз.", "a": "CREATE DATABASE University;\nUSE University;\n\nCREATE TABLE Students (\n  StudentID INT PRIMARY KEY AUTO_INCREMENT,\n  LastName VARCHAR(50) NOT NULL,\n  FirstName VARCHAR(50) NOT NULL,\n  BirthDate DATE,\n  Phone VARCHAR(20),\n  Address VARCHAR(150)\n);\n\nINSERT INTO Students (LastName, FirstName, BirthDate, Phone, Address) VALUES\n('Ахметов', 'Арман', '2005-03-14', '+77011112233', 'Алматы, Абай 10'),\n('Сәтова', 'Айдана', '2005-07-22', '+77022223344', 'Астана, Достық 5'),\n('Нұрланов', 'Бекзат', '2004-11-05', '+77053334455', 'Шымкент, Тәуке хан 12'),\n('Қасымова', 'Дана', '2006-01-19', '+77074445566', 'Алматы, Сәтбаев 22'),\n('Ермеков', 'Мадияр', '2005-09-30', '+77085556677', 'Қарағанды, Бұқар жырау 8');"}, {"id": 62, "block": 3, "q": "Кітапхана деректер базасын құрып, Authors және Books кестелерінің құрылымын анықтаңыз; PRIMARY KEY және FOREIGN KEY арқылы байланыстыратын SQL кодын жазыңыз.", "a": "CREATE DATABASE LibraryDB;\nUSE LibraryDB;\n\nCREATE TABLE Authors (\n  AuthorID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL,\n  Country VARCHAR(50)\n);\n\nCREATE TABLE Books (\n  BookID INT PRIMARY KEY AUTO_INCREMENT,\n  Title VARCHAR(150) NOT NULL,\n  PublishYear INT,\n  AuthorID INT NOT NULL,\n  FOREIGN KEY (AuthorID) REFERENCES Authors(AuthorID)\n);"}, {"id": 63, "block": 3, "q": "Orders кестесін OrderID, CustomerName, OrderDate, TotalAmount өрістерімен құратын SQL сұранысын жазыңыз; деректер типтері мен шектеулерді дұрыс таңдаңыз.", "a": "CREATE TABLE Orders (\n  OrderID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerName VARCHAR(100) NOT NULL,\n  OrderDate DATE NOT NULL DEFAULT (CURRENT_DATE),\n  TotalAmount DECIMAL(10, 2) NOT NULL CHECK (TotalAmount >= 0)\n);"}, {"id": 64, "block": 3, "q": "Products(ProductID, ProductName, Manufacturer, ProductCount, Price) кестесін құрып, INSERT INTO арқылы кемінде төрт тауар енгізіңіз.", "a": "CREATE TABLE Products (\n  ProductID INT PRIMARY KEY AUTO_INCREMENT,\n  ProductName VARCHAR(100) NOT NULL,\n  Manufacturer VARCHAR(80) NOT NULL,\n  ProductCount INT DEFAULT 0 CHECK (ProductCount >= 0),\n  Price DECIMAL(10, 2) NOT NULL CHECK (Price > 0)\n);\n\nINSERT INTO Products (ProductName, Manufacturer, ProductCount, Price) VALUES\n('Ноутбук IdeaPad', 'Lenovo', 12, 320000.00),\n('Смартфон Galaxy A55', 'Samsung', 25, 195000.00),\n('Монитор UltraSharp', 'Dell', 8, 145000.00),\n('Пернетақта K380', 'Logitech', 40, 24000.00);"}, {"id": 65, "block": 3, "q": "Flights(FlightID, FlightNumber, DepartureCity, ArrivalCity, DepartureTime) және Passengers(PassengerID, FullName, FlightID) кестелерін құрып, FOREIGN KEY байланысын орнатыңыз.", "a": "CREATE TABLE Flights (\n  FlightID INT PRIMARY KEY AUTO_INCREMENT,\n  FlightNumber VARCHAR(20) NOT NULL UNIQUE,\n  DepartureCity VARCHAR(60) NOT NULL,\n  ArrivalCity VARCHAR(60) NOT NULL,\n  DepartureTime DATETIME NOT NULL\n);\n\nCREATE TABLE Passengers (\n  PassengerID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL,\n  FlightID INT NOT NULL,\n  FOREIGN KEY (FlightID) REFERENCES Flights(FlightID)\n);"}, {"id": 66, "block": 3, "q": "Schedule кестесін ScheduleID, GroupName, SubjectName, TeacherName, LessonDate, Room өрістерімен құрыңыз және сабақ күні бойынша іздеуді жылдамдататын индекс жасаңыз.", "a": "CREATE TABLE Schedule (\n  ScheduleID INT PRIMARY KEY AUTO_INCREMENT,\n  GroupName VARCHAR(30) NOT NULL,\n  SubjectName VARCHAR(100) NOT NULL,\n  TeacherName VARCHAR(80) NOT NULL,\n  LessonDate DATE NOT NULL,\n  Room VARCHAR(20) NOT NULL\n);\n\nCREATE INDEX idx_schedule_date ON Schedule(LessonDate);"}, {"id": 67, "block": 3, "q": "FamilyMembers(MemberID, FullName, ParentID, BirthDate) кестесі арқылы иерархиялық байланысты көрсететін SQL кодын жазыңыз; ParentID сол кестенің MemberID өрісіне сілтеме жасасын.", "a": "CREATE TABLE FamilyMembers (\n  MemberID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL,\n  ParentID INT NULL,\n  BirthDate DATE,\n  FOREIGN KEY (ParentID) REFERENCES FamilyMembers(MemberID)\n);"}, {"id": 68, "block": 3, "q": "Иерархиялық санаттарды сақтау үшін Categories(CategoryID, CategoryName, ParentCategoryID) кестесін құрып, үш деңгейлі санаттарға INSERT мысалын жазыңыз.", "a": "CREATE TABLE Categories (\n  CategoryID INT PRIMARY KEY,\n  CategoryName VARCHAR(100) NOT NULL,\n  ParentCategoryID INT NULL,\n  FOREIGN KEY (ParentCategoryID) REFERENCES Categories(CategoryID)\n);\n\nINSERT INTO Categories (CategoryID, CategoryName, ParentCategoryID) VALUES\n(1, 'Электроника', NULL),          -- 1-деңгей\n(2, 'Компьютерлер', 1),            -- 2-деңгей\n(3, 'Ноутбуктер', 2);              -- 3-деңгей"}, {"id": 69, "block": 3, "q": "Customers(CustomerID, CustomerName) және Orders(OrderID, CustomerID, TotalAmount) кестелерін құрып, CustomerID арқылы бірден - көпке байланысын орнатыңыз.", "a": "CREATE TABLE Customers (\n  CustomerID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerName VARCHAR(100) NOT NULL\n);\n\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerID INT NOT NULL,\n  TotalAmount DECIMAL(10, 2) NOT NULL,\n  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);"}, {"id": 70, "block": 3, "q": "Products кестесін ProductID бастапқы кілтімен құрып, ProductName үшін UNIQUE, Price үшін CHECK және ManufacturerID үшін FOREIGN KEY шектеулерін жазыңыз.", "a": "CREATE TABLE Products (\n  ProductID INT PRIMARY KEY AUTO_INCREMENT,\n  ProductName VARCHAR(100) NOT NULL UNIQUE,\n  Price DECIMAL(10, 2) NOT NULL CHECK (Price > 0),\n  ManufacturerID INT NOT NULL,\n  FOREIGN KEY (ManufacturerID) REFERENCES Manufacturers(ManufacturerID)\n);"}, {"id": 71, "block": 3, "q": "EMPLOYEES кестесінен Petrov Alex қызметкерін өшіретін DELETE сұранысын және өшіруден кейінгі нәтижені тексеретін SELECT сұранысын жазыңыз.", "a": "DELETE FROM EMPLOYEES\nWHERE LASTNAME = 'Petrov' AND FIRSTNAME = 'Alex';\n\nSELECT * FROM EMPLOYEES;"}, {"id": 72, "block": 3, "q": "EMPLOYEES кестесінен жалақысы 230000-нан жоғары programmer қызметкерлерінің аты, тегі және жалақысын шығаратын SELECT сұранысын жазыңыз.", "a": "SELECT FIRSTNAME, LASTNAME, SALARY\nFROM EMPLOYEES\nWHERE POSITION = 'programmer' AND SALARY > 230000;\n-- Нәтиже: James Smith (261452.11)"}, {"id": 73, "block": 3, "q": "Университет пәндік облысы үшін Students, Groups, Teachers, Subjects және Grades кестелерін құратын SQL кодын жазыңыз; кілттер мен байланыстарды көрсетіңіз.", "a": "CREATE TABLE Groups (\n  GroupID INT PRIMARY KEY AUTO_INCREMENT,\n  GroupName VARCHAR(30) NOT NULL UNIQUE\n);\n\nCREATE TABLE Students (\n  StudentID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL,\n  GroupID INT NOT NULL,\n  FOREIGN KEY (GroupID) REFERENCES Groups(GroupID)\n);\n\nCREATE TABLE Teachers (\n  TeacherID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL\n);\n\nCREATE TABLE Subjects (\n  SubjectID INT PRIMARY KEY AUTO_INCREMENT,\n  SubjectName VARCHAR(100) NOT NULL,\n  TeacherID INT NOT NULL,\n  FOREIGN KEY (TeacherID) REFERENCES Teachers(TeacherID)\n);\n\nCREATE TABLE Grades (\n  GradeID INT PRIMARY KEY AUTO_INCREMENT,\n  StudentID INT NOT NULL,\n  SubjectID INT NOT NULL,\n  Score INT CHECK (Score BETWEEN 0 AND 100),\n  FOREIGN KEY (StudentID) REFERENCES Students(StudentID),\n  FOREIGN KEY (SubjectID) REFERENCES Subjects(SubjectID)\n);"}, {"id": 74, "block": 3, "q": "Интернет-дүкен үшін Customers, Products, Orders және OrderItems кестелерін құратын SQL кодын жазыңыз; M:N байланысты OrderItems арқылы жүзеге асырыңыз.", "a": "CREATE TABLE Customers (\n  CustomerID INT PRIMARY KEY AUTO_INCREMENT,\n  FullName VARCHAR(100) NOT NULL\n);\n\nCREATE TABLE Products (\n  ProductID INT PRIMARY KEY AUTO_INCREMENT,\n  ProductName VARCHAR(100) NOT NULL,\n  Price DECIMAL(10, 2) NOT NULL\n);\n\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerID INT NOT NULL,\n  OrderDate DATE NOT NULL,\n  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);\n\nCREATE TABLE OrderItems (\n  OrderID INT NOT NULL,\n  ProductID INT NOT NULL,\n  Quantity INT NOT NULL CHECK (Quantity > 0),\n  PRIMARY KEY (OrderID, ProductID),\n  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),\n  FOREIGN KEY (ProductID) REFERENCES Products(ProductID)\n);"}, {"id": 75, "block": 3, "q": "OrderData(OrderID, CustomerName, CustomerPhone, ProductID, ProductName, Price, Quantity) кестесін 3ҚФ-қа дейін бөліп, алынған кестелердің CREATE TABLE кодын жазыңыз.", "a": "CREATE TABLE Customers (\n  CustomerID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerName VARCHAR(100) NOT NULL,\n  CustomerPhone VARCHAR(20) NOT NULL\n);\n\nCREATE TABLE Products (\n  ProductID INT PRIMARY KEY,\n  ProductName VARCHAR(100) NOT NULL,\n  Price DECIMAL(10, 2) NOT NULL\n);\n\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY,\n  CustomerID INT NOT NULL,\n  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)\n);\n\nCREATE TABLE OrderDetails (\n  OrderID INT NOT NULL,\n  ProductID INT NOT NULL,\n  Quantity INT NOT NULL,\n  PRIMARY KEY (OrderID, ProductID),\n  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),\n  FOREIGN KEY (ProductID) REFERENCES Products(ProductID)\n);"}, {"id": 76, "block": 3, "q": "StudentCourse(StudentID, StudentName, GroupName, CourseID, CourseName, TeacherName) кестесін 3ҚФ-қа келтіріп, жаңа кестелер мен сыртқы кілттердің SQL кодын жазыңыз.", "a": "CREATE TABLE Groups (\n  GroupID INT PRIMARY KEY AUTO_INCREMENT,\n  GroupName VARCHAR(30) NOT NULL\n);\n\nCREATE TABLE Students (\n  StudentID INT PRIMARY KEY,\n  StudentName VARCHAR(100) NOT NULL,\n  GroupID INT NOT NULL,\n  FOREIGN KEY (GroupID) REFERENCES Groups(GroupID)\n);\n\nCREATE TABLE Teachers (\n  TeacherID INT PRIMARY KEY AUTO_INCREMENT,\n  TeacherName VARCHAR(100) NOT NULL\n);\n\nCREATE TABLE Courses (\n  CourseID INT PRIMARY KEY,\n  CourseName VARCHAR(100) NOT NULL,\n  TeacherID INT NOT NULL,\n  FOREIGN KEY (TeacherID) REFERENCES Teachers(TeacherID)\n);\n\nCREATE TABLE Enrollments (\n  StudentID INT NOT NULL,\n  CourseID INT NOT NULL,\n  PRIMARY KEY (StudentID, CourseID),\n  FOREIGN KEY (StudentID) REFERENCES Students(StudentID),\n  FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)\n);"}, {"id": 77, "block": 3, "q": "Orders кестесінің CustomerID және OrderDate бағандарына құрамдас индекс құрыңыз. Осы индексті пайдаланатын SELECT сұранысын жазыңыз.", "a": "CREATE INDEX idx_orders_customer_date ON Orders(CustomerID, OrderDate);\n\nSELECT OrderID, CustomerID, OrderDate, TotalAmount\nFROM Orders\nWHERE CustomerID = 10 AND OrderDate >= '2026-01-01';"}, {"id": 78, "block": 3, "q": "Products кестесінің Manufacturer және Price бағандары бойынша сұранысты жылдамдататын индекс құрып, EXPLAIN арқылы тексеру командасын жазыңыз.", "a": "CREATE INDEX idx_products_mfg_price ON Products(Manufacturer, Price);\n\nEXPLAIN SELECT ProductName, Price\nFROM Products\nWHERE Manufacturer = 'Samsung' AND Price < 250000;"}, {"id": 79, "block": 3, "q": "Products кестесін құрып, төрт жазба енгізіңіз; бір тауардың бағасын UPDATE арқылы өзгертіп, бір тауарды DELETE арқылы өшіріңіз.", "a": "CREATE TABLE Products (\n  ProductID INT PRIMARY KEY AUTO_INCREMENT,\n  ProductName VARCHAR(100) NOT NULL,\n  Price DECIMAL(10, 2) NOT NULL\n);\n\nINSERT INTO Products (ProductName, Price) VALUES\n('Тауар 1', 1000), ('Тауар 2', 2000), ('Тауар 3', 3000), ('Тауар 4', 4000);\n\nUPDATE Products SET Price = 2500 WHERE ProductID = 2;\nDELETE FROM Products WHERE ProductID = 4;"}, {"id": 80, "block": 3, "q": "Customers кестесін құрып, customer_operator пайдаланушысына SELECT және INSERT құқықтарын GRANT арқылы беріңіз, кейін INSERT құқығын REVOKE арқылы қайтарып алыңыз.", "a": "CREATE TABLE Customers (\n  CustomerID INT PRIMARY KEY AUTO_INCREMENT,\n  CustomerName VARCHAR(100) NOT NULL\n);\n\nGRANT SELECT, INSERT ON Customers TO 'customer_operator'@'localhost';\nREVOKE INSERT ON Customers FROM 'customer_operator'@'localhost';"}, {"id": 81, "block": 3, "q": "EMPLOYEES кестесіндегі Programmer қызметкерлерінің жалақысын 10 пайызға арттыратын UPDATE сұранысын жазыңыз және жаңартылған жолдарды шығарыңыз.", "a": "UPDATE EMPLOYEES\nSET SALARY = SALARY * 1.10\nWHERE POSITION = 'programmer';\n\nSELECT * FROM EMPLOYEES\nWHERE POSITION = 'programmer';"}, {"id": 82, "block": 3, "q": "BOOK кестесінен бағасы 500-ден төмен немесе 600-ден жоғары және барлық даналарының жалпы құны кемінде 5000 болатын кітаптарды шығаратын SELECT сұранысын жазыңыз.", "a": "SELECT title, author, price, amount, (price * amount) AS total_cost\nFROM BOOK\nWHERE (price < 500 OR price > 600)\n  AND (price * amount) >= 5000;"}, {"id": 83, "block": 3, "q": "Accounts(AccountID, Balance) кестесінде бір шоттан екіншісіне ақша аударуға арналған START TRANSACTION, екі UPDATE, COMMIT және қате жағдайындағы ROLLBACK командаларын жазыңыз.", "a": "START TRANSACTION;\n\nUPDATE Accounts SET Balance = Balance - 10000 WHERE AccountID = 1;\nUPDATE Accounts SET Balance = Balance + 10000 WHERE AccountID = 2;\n\n-- Сәтті болса:\nCOMMIT;\n-- Қате немесе қаражат жетпеген жағдайда:\n-- ROLLBACK;"}, {"id": 84, "block": 3, "q": "Orders және Products кестелерінде тапсырыс қосу мен қойма қалдығын азайтуды бір транзакцияда орындайтын SQL сценарийін жазыңыз; SAVEPOINT қолданыңыз.", "a": "START TRANSACTION;\n\nINSERT INTO Orders (CustomerID, OrderDate, TotalAmount)\nVALUES (1, CURRENT_DATE, 50000);\n\nSAVEPOINT after_order;\n\nUPDATE Products\nSET ProductCount = ProductCount - 2\nWHERE ProductID = 3 AND ProductCount >= 2;\n\n-- Қалдық жетпесе: ROLLBACK TO after_order;\nCOMMIT;"}, {"id": 85, "block": 3, "q": "db_operator рөлін құрып, оған Products кестесіне SELECT, INSERT және UPDATE құқықтарын беретін SQL командаларын жазыңыз.", "a": "CREATE ROLE db_operator;\n\nGRANT SELECT, INSERT, UPDATE ON Products TO db_operator;"}, {"id": 86, "block": 3, "q": "analyst пайдаланушысын құрып, оған SalesView көрінісін ғана оқу құқығын беріңіз; негізгі Sales кестесіне тікелей қолжетімділікті шектеңіз.", "a": "CREATE USER 'analyst'@'localhost' IDENTIFIED BY 'StrongPass123!';\n\nGRANT SELECT ON SalesView TO 'analyst'@'localhost';\nREVOKE ALL PRIVILEGES ON Sales FROM 'analyst'@'localhost';"}, {"id": 87, "block": 3, "q": "Products кестесі негізінде өндіруші атауы, өнім атауы және бағасын көрсететін ProductOverview VIEW құрыңыз; көріністен бағасы 100000-нан жоғары өнімдерді шығарыңыз.", "a": "CREATE VIEW ProductOverview AS\nSELECT Manufacturer, ProductName, Price\nFROM Products;\n\nSELECT * FROM ProductOverview\nWHERE Price > 100000;"}, {"id": 88, "block": 3, "q": "Orders кестесіне жаңа тапсырыс қосатын AddOrder сақталған процедурасын және Employees кестесіндегі UPDATE әрекетін EmployeeLogs кестесіне жазатын AFTER UPDATE триггерін жазыңыз.", "a": "DELIMITER //\nCREATE PROCEDURE AddOrder(IN p_cust INT, IN p_total DECIMAL(10,2))\nBEGIN\n  INSERT INTO Orders (CustomerID, OrderDate, TotalAmount)\n  VALUES (p_cust, CURRENT_DATE, p_total);\nEND //\n\nCREATE TRIGGER trg_emp_update\nAFTER UPDATE ON Employees\nFOR EACH ROW\nBEGIN\n  INSERT INTO EmployeeLogs (EmployeeID, OldSalary, NewSalary, ChangedAt)\n  VALUES (NEW.ID_EMPLOYEE, OLD.SALARY, NEW.SALARY, NOW());\nEND //\nDELIMITER ;"}, {"id": 89, "block": 3, "q": "BOOK кестесінен әр автор бойынша әртүрлі кітаптар санын, жалпы дана санын, минималды, максималды және орташа бағаны шығаратын GROUP BY сұранысын жазыңыз.", "a": "SELECT\n  author,\n  COUNT(DISTINCT title) AS books_count,\n  SUM(amount) AS total_amount,\n  MIN(price) AS min_price,\n  MAX(price) AS max_price,\n  ROUND(AVG(price), 2) AS avg_price\nFROM BOOK\nGROUP BY author;"}, {"id": 90, "block": 3, "q": "Products, Customers, Orders және OrderItems кестелерін INNER JOIN арқылы қосып, клиент, тауар, саны және тапсырыс сомасын шығаратын; сатып алынбаған өнімдерді LEFT JOIN арқылы жеке көрсететін SQL сұранысын жазыңыз.", "a": "-- 1) Сатып алынған тапсырыстар (INNER JOIN)\nSELECT c.CustomerName, p.ProductName, oi.Quantity,\n       (oi.Quantity * p.Price) AS OrderSum\nFROM Orders o\nINNER JOIN Customers c ON o.CustomerID = c.CustomerID\nINNER JOIN OrderItems oi ON o.OrderID = oi.OrderID\nINNER JOIN Products p ON oi.ProductID = p.ProductID;\n\n-- 2) Сатып алынбаған өнімдер (LEFT JOIN)\nSELECT p.ProductID, p.ProductName\nFROM Products p\nLEFT JOIN OrderItems oi ON p.ProductID = oi.ProductID\nWHERE oi.OrderID IS NULL;"}];
+    const KEY_HIST = 'db_exam_90_hist_v1';
+    const KEY_MISS = 'db_exam_90_miss_v1';
+    const $ = id => document.getElementById(id);
+
+    const BLOCK_NAMES = {
+      1: '1-блок · Теория',
+      2: '2-блок · Салыстыру',
+      3: '3-блок · SQL практика'
+    };
+
+    let state = {
+      pool: [],
+      cur: 0,
+      okCount: 0,
+      answers: [],
+      timerId: null,
+      secLeft: 0,
+      isMistakeMode: false,
+      roundMistakes: []
+    };
+
+    let studyHide = false;
+    let modalCb = null;
+
+    function safeGet(k, fb) {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    }
+
+    function shuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function fmtTime(s) {
+      const m = Math.floor(Math.max(0, s) / 60);
+      const r = Math.max(0, s) % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function stopTimer() {
+      if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
+    }
+
+    function showView(name) {
+      ['setup', 'quiz', 'end', 'study', 'stats'].forEach(v => { $('view-' + v).hidden = v !== name; });
+      $('nav-setup').classList.toggle('active', name === 'setup' || name === 'quiz' || name === 'end');
+      $('nav-study').classList.toggle('active', name === 'study');
+      $('nav-stats').classList.toggle('active', name === 'stats');
+      window.scrollTo(0, 0);
+    }
+
+    function renderAnswerContent(container, item) {
+      container.replaceChildren();
+      const isCode = item.block === 3 || item.is_sql;
+      if (isCode) {
+        const pre = document.createElement('pre');
+        pre.className = 'sql-code';
+        pre.textContent = item.a;
+        container.appendChild(pre);
+      } else {
+        const p = document.createElement('div');
+        p.textContent = item.a;
+        container.appendChild(p);
+      }
+    }
+
+    function updateHomeSummary() {
+      const hist = safeGet(KEY_HIST, []);
+      if (hist.length > 0) {
+        const best = Math.max(...hist.map(h => h.percent));
+        $('home-best-pct').textContent = best + '%';
+        $('quick-stats-bar').hidden = false;
+        $('quick-stats-text').textContent = `Жаттығу: ${hist.length} · Соңғысы: ${hist[0].percent}%`;
+      } else {
+        $('home-best-pct').textContent = '—';
+        $('quick-stats-bar').hidden = true;
+      }
+
+      const miss = safeGet(KEY_MISS, []);
+      if (miss.length > 0) {
+        $('quick-mistakes-bar').hidden = false;
+        $('quick-mistakes-text').textContent = `Қайталау керек сұрақтар: ${miss.length}`;
+      } else {
+        $('quick-mistakes-bar').hidden = true;
+      }
+    }
+
+    function refreshCounts() {
+      const b = $('block-select').value;
+      const tot = b === 'all' ? QA_DATA.length : QA_DATA.filter(x => x.block === Number(b)).length;
+      const sel = $('count-select');
+      for (const opt of sel.options) {
+        if (opt.value !== 'all') opt.disabled = Number(opt.value) > tot;
+        else opt.textContent = `Барлығы (${tot} сұрақ)`;
+      }
+      if (sel.selectedOptions[0]?.disabled) sel.value = 'all';
+    }
+
+    function startPractice(customIds, mistakeFlag) {
+      stopTimer();
+      let pool;
+      if (Array.isArray(customIds) && customIds.length > 0) {
+        const set = new Set(customIds);
+        pool = shuffle(QA_DATA.filter(x => set.has(x.id)));
+      } else {
+        const b = $('block-select').value;
+        const filtered = QA_DATA.filter(x => b === 'all' || x.block === Number(b));
+        const cntVal = $('count-select').value;
+        const cnt = cntVal === 'all' ? filtered.length : Math.min(Number(cntVal), filtered.length);
+        pool = shuffle(filtered).slice(0, cnt);
+      }
+
+      state = {
+        pool,
+        cur: 0,
+        okCount: 0,
+        answers: [],
+        timerId: null,
+        secLeft: 0,
+        isMistakeMode: Boolean(mistakeFlag),
+        roundMistakes: []
+      };
+
+      const tMode = $('timer-select').value;
+      if (tMode !== 'none') {
+        state.secLeft = Number(tMode.slice(1)) * 60;
+        $('hud-timer').hidden = false;
+        $('hud-timer').textContent = fmtTime(state.secLeft);
+        state.timerId = setInterval(() => {
+          state.secLeft--;
+          $('hud-timer').textContent = fmtTime(state.secLeft);
+          $('hud-timer').classList.toggle('danger', state.secLeft <= 60);
+          if (state.secLeft <= 0) { stopTimer(); finishPractice(); }
+        }, 1000);
+      } else {
+        $('hud-timer').hidden = true;
+      }
+
+      $('hud-mistake-badge').hidden = !state.isMistakeMode;
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.pool[state.cur];
+      const tot = state.pool.length;
+      $('hud-progress').textContent = `Сұрақ ${state.cur + 1} / ${tot}`;
+      $('hud-score').textContent = `${state.okCount} білдім`;
+      $('progress-fill').style.width = Math.round((state.cur / tot) * 100) + '%';
+      $('q-block-tag').textContent = BLOCK_NAMES[q.block];
+      $('q-id-tag').textContent = `№${q.id}`;
+      $('q-prompt').textContent = q.q;
+      $('q-scratchpad').value = '';
+      $('q-answer-box').hidden = true;
+      $('grade-actions').hidden = true;
+      $('reveal-btn').hidden = false;
+    }
+
+    function revealAnswer() {
+      const q = state.pool[state.cur];
+      renderAnswerContent($('q-answer-box'), q);
+      $('q-answer-box').hidden = false;
+      $('reveal-btn').hidden = true;
+      $('grade-actions').hidden = false;
+    }
+
+    function gradeQuestion(isOk) {
+      const q = state.pool[state.cur];
+      const missSet = new Set(safeGet(KEY_MISS, []));
+      if (isOk) {
+        state.okCount++;
+        if (state.isMistakeMode) missSet.delete(q.id);
+      } else {
+        missSet.add(q.id);
+        state.roundMistakes.push(q.id);
+      }
+      safeSet(KEY_MISS, Array.from(missSet));
+      state.answers.push({ id: q.id, block: q.block, ok: isOk });
+
+      state.cur++;
+      if (state.cur >= state.pool.length) finishPractice();
+      else renderQuestion();
+    }
+
+    function finishPractice() {
+      stopTimer();
+      const tot = state.answers.length || state.pool.length;
+      const pct = tot > 0 ? Math.round((state.okCount / tot) * 100) : 0;
+
+      const hist = safeGet(KEY_HIST, []);
+      const breakdown = {};
+      state.answers.forEach(a => {
+        if (!breakdown[a.block]) breakdown[a.block] = { total: 0, ok: 0 };
+        breakdown[a.block].total++;
+        if (a.ok) breakdown[a.block].ok++;
+      });
+
+      hist.unshift({
+        date: new Date().toISOString(),
+        ok: state.okCount,
+        total: tot,
+        percent: pct,
+        breakdown
+      });
+      safeSet(KEY_HIST, hist.slice(0, 50));
+      updateHomeSummary();
+
+      $('end-ring').textContent = pct + '%';
+      $('end-summary').textContent = `${tot} сұрақтың ${state.okCount}-ін сенімді білдің.`;
+      const rBtn = $('retry-mistakes-btn');
+      if (state.roundMistakes.length > 0) {
+        rBtn.hidden = false;
+        rBtn.textContent = `Қайталау керектерін шешу (${state.roundMistakes.length})`;
+      } else {
+        rBtn.hidden = true;
+      }
+      showView('end');
+    }
+
+    function renderStudy() {
+      const query = $('study-search').value.trim().toLowerCase();
+      const blk = $('study-block-select').value;
+      const filtered = QA_DATA.filter(item => {
+        if (blk !== 'all' && item.block !== Number(blk)) return false;
+        if (!query) return true;
+        return item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query) || String(item.id) === query;
+      });
+
+      $('study-count-pill').textContent = `${filtered.length} сұрақ`;
+      const list = $('study-list');
+      list.replaceChildren();
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Сұрақ табылмады.';
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'study-card';
+
+        const head = document.createElement('div');
+        head.className = 'study-card-head';
+        const title = document.createElement('h3');
+        title.className = 'study-card-title';
+        title.textContent = `${item.id}. ${item.q}`;
+        const tag = document.createElement('span');
+        tag.className = 'pill';
+        tag.textContent = BLOCK_NAMES[item.block];
+        head.append(title, tag);
+        card.appendChild(head);
+
+        if (studyHide) {
+          const hid = document.createElement('div');
+          hid.className = 'study-answer-hidden';
+          hid.innerHTML = '<span>Жауап жасырылған</span>';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-secondary';
+          btn.style.minHeight = '32px';
+          btn.style.padding = '5px 12px';
+          btn.style.fontSize = '12px';
+          btn.textContent = 'Көрсету';
+          btn.addEventListener('click', () => {
+            const ans = document.createElement('div');
+            ans.className = 'answer-panel';
+            ans.style.marginTop = '0';
+            renderAnswerContent(ans, item);
+            hid.replaceWith(ans);
+          });
+          hid.appendChild(btn);
+          card.appendChild(hid);
+        } else {
+          const ans = document.createElement('div');
+          ans.className = 'answer-panel';
+          ans.style.marginTop = '0';
+          renderAnswerContent(ans, item);
+          card.appendChild(ans);
+        }
+
+        list.appendChild(card);
+      });
+    }
+
+    function renderStats() {
+      const hist = safeGet(KEY_HIST, []);
+      const miss = safeGet(KEY_MISS, []);
+      $('st-rounds').textContent = String(hist.length);
+      const totQ = hist.reduce((s, h) => s + h.total, 0);
+      const totOk = hist.reduce((s, h) => s + h.ok, 0);
+      $('st-avg').textContent = (totQ ? Math.round((totOk / totQ) * 100) : 0) + '%';
+      $('st-best').textContent = (hist.length ? Math.max(...hist.map(h => h.percent)) : 0) + '%';
+      $('st-mistakes').textContent = String(miss.length);
+
+      const bStats = { 1: { total: 0, ok: 0 }, 2: { total: 0, ok: 0 }, 3: { total: 0, ok: 0 } };
+      hist.forEach(h => {
+        if (!h.breakdown) return;
+        Object.entries(h.breakdown).forEach(([b, v]) => {
+          if (bStats[b]) { bStats[b].total += v.total; bStats[b].ok += v.ok; }
+        });
+      });
+
+      const bList = $('block-stats-list');
+      bList.replaceChildren();
+      [1, 2, 3].forEach(b => {
+        const st = bStats[b];
+        const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'block-row';
+        row.innerHTML = `<span style="font-weight:700;">${b}-блок</span><div class="bar-bg"><div class="bar-val" style="width:${pct}%"></div></div><span style="color:var(--ink-muted);">${st.total ? pct + '%' : '—'}</span>`;
+        bList.appendChild(row);
+      });
+
+      const hList = $('history-list');
+      hList.replaceChildren();
+      if (!hist.length) {
+        hList.innerHTML = '<div class="empty-state">Әзірге жаттығулар жоқ.</div>';
+      } else {
+        hist.slice(0, 15).forEach(h => {
+          const d = new Date(h.date);
+          const item = document.createElement('div');
+          item.className = 'history-item';
+          item.innerHTML = `<div><div style="font-weight:700;font-size:14px;">${h.ok} / ${h.total} білдім</div><div style="font-size:12px;color:var(--ink-muted);">${d.toLocaleDateString('kk-KZ')}</div></div><span class="pill">${h.percent}%</span>`;
+          hList.appendChild(item);
+        });
+      }
+    }
+
+    function openModal(title, desc, cb) {
+      $('modal-title').textContent = title;
+      $('modal-desc').textContent = desc;
+      modalCb = cb;
+      $('confirm-modal').hidden = false;
+    }
+
+    $('block-select').addEventListener('change', refreshCounts);
+    $('start-btn').addEventListener('click', () => startPractice(null, false));
+    $('go-study-btn').addEventListener('click', () => { renderStudy(); showView('study'); });
+    $('reveal-btn').addEventListener('click', revealAnswer);
+    $('mark-ok-btn').addEventListener('click', () => gradeQuestion(true));
+    $('mark-miss-btn').addEventListener('click', () => gradeQuestion(false));
+
+    $('quit-btn').addEventListener('click', () => openModal('Шығу', 'Ағымдағы жаттығуды тоқтатасыз ба?', () => { stopTimer(); showView('setup'); }));
+    $('retry-btn').addEventListener('click', () => startPractice(null, false));
+    $('retry-mistakes-btn').addEventListener('click', () => startPractice(state.roundMistakes, true));
+    $('quick-mistakes-btn').addEventListener('click', () => startPractice(safeGet(KEY_MISS, []), true));
+    $('to-setup-btn').addEventListener('click', () => showView('setup'));
+
+    $('nav-setup').addEventListener('click', () => { stopTimer(); showView('setup'); });
+    $('nav-study').addEventListener('click', () => { stopTimer(); renderStudy(); showView('study'); });
+    $('nav-stats').addEventListener('click', () => { stopTimer(); renderStats(); showView('stats'); });
+    $('quick-stats-btn').addEventListener('click', () => { renderStats(); showView('stats'); });
+
+    $('study-search').addEventListener('input', renderStudy);
+    $('study-block-select').addEventListener('change', renderStudy);
+    $('study-flashcard-btn').addEventListener('click', () => {
+      studyHide = !studyHide;
+      $('study-flashcard-btn').textContent = studyHide ? 'Жауапты жасыру: Қосулы' : 'Жауапты жасыру: Өшірулі';
+      renderStudy();
+    });
+
+    $('clear-stats-btn').addEventListener('click', () => {
+      openModal('Тарихты тазалау', 'Барлық статистика мен қайталау тізімі өшіріледі.', () => {
+        safeSet(KEY_HIST, []);
+        safeSet(KEY_MISS, []);
+        updateHomeSummary();
+        renderStats();
+      });
+    });
+
+    $('modal-cancel').addEventListener('click', () => { $('confirm-modal').hidden = true; });
+    $('modal-confirm').addEventListener('click', () => { $('confirm-modal').hidden = true; if (modalCb) modalCb(); });
+
+    refreshCounts();
+    updateHomeSummary();
+  </script>
+</body>
+</html>
