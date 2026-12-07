@@ -1,6 +1,17 @@
 import React, { useRef } from 'react';
-import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, Download, FileUp, Trash2 } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  FileUp,
+  Play,
+  RotateCcw,
+  Trash2,
+} from 'lucide-react';
 import type {
+  ActiveQuizSession,
   BlockFilter,
   CountChoice,
   CountOptionState,
@@ -8,6 +19,7 @@ import type {
   QuizDeck,
   TimerMode,
 } from '../types/quiz';
+import { formatTime, isOpenEndedQuestion } from '../utils/quizLogic';
 
 interface SetupViewProps {
   decks: readonly QuizDeck[];
@@ -21,6 +33,8 @@ interface SetupViewProps {
   history: readonly HistoryEntry[];
   mistakeCount: number;
   importNotice: { ok: boolean; text: string } | null;
+  savedSession: ActiveQuizSession | null;
+  savedSessionDeckTitle: string | null;
   onSelectDeck: (deckId: string) => void;
   onImportDeckFile: (file: File) => void;
   onRequestDeleteCustomDeck: (deckId: string) => void;
@@ -28,6 +42,8 @@ interface SetupViewProps {
   onChangeCount: (count: CountChoice) => void;
   onChangeTimer: (timer: TimerMode) => void;
   onStartQuiz: () => void;
+  onResumeSession: () => void;
+  onDiscardSavedSession: () => void;
   onRetrySavedMistakes: () => void;
   onOpenStats: () => void;
   onOpenStudy: () => void;
@@ -46,6 +62,8 @@ export const SetupView: React.FC<SetupViewProps> = ({
   history,
   mistakeCount,
   importNotice,
+  savedSession,
+  savedSessionDeckTitle,
   onSelectDeck,
   onImportDeckFile,
   onRequestDeleteCustomDeck,
@@ -53,6 +71,8 @@ export const SetupView: React.FC<SetupViewProps> = ({
   onChangeCount,
   onChangeTimer,
   onStartQuiz,
+  onResumeSession,
+  onDiscardSavedSession,
   onRetrySavedMistakes,
   onOpenStats,
   onOpenStudy,
@@ -63,13 +83,64 @@ export const SetupView: React.FC<SetupViewProps> = ({
   const lastEntry = history.length > 0 ? history[0] : null;
   const totalQuestions = activeDeck.questions.length;
   const blockCount = blockIds.length;
+  const savedIsOpen = Boolean(savedSession && savedSession.pool[0] && isOpenEndedQuestion(savedSession.pool[0]));
 
   return (
-    <section
-      aria-label="Тестті баптау"
-      className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.05fr_0.95fr]"
-    >
-      <div>
+    <div className="space-y-7">
+      {savedSession && (
+        <div
+          id="resume-session-banner"
+          role="region"
+          aria-label="Аяқталмаған тест"
+          className="flex flex-col gap-4 rounded-[18px] border border-[#cfc7f5] bg-white p-4.5 shadow-[0_10px_28px_rgba(84,72,168,0.08)] sm:flex-row sm:items-center sm:justify-between sm:p-5"
+        >
+          <div className="flex min-w-0 items-start gap-3.5">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+              <Play className="h-4.5 w-4.5" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="m-0 text-[12px] font-bold tracking-[0.04em] text-[var(--accent)] uppercase">
+                Аяқталмаған тест сақталған
+              </p>
+              <p className="mt-1 mb-0 text-[15px] font-bold text-[var(--ink)]">
+                {savedSessionDeckTitle ?? 'Тест жинағы'}
+              </p>
+              <p id="resume-session-meta" className="tabular-nums mt-0.5 mb-0 text-[13px] text-[var(--ink-muted)]">
+                Сұрақ {savedSession.currentIndex + 1} / {savedSession.pool.length} · {savedSession.score}{' '}
+                {savedIsOpen ? 'білдім' : 'ұпай'}
+                {savedSession.timerMode !== 'none' && ` · Қалған уақыт: ${formatTime(savedSession.secondsLeft)}`}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <button
+              id="discard-session-btn"
+              type="button"
+              onClick={onDiscardSavedSession}
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[11px] border border-[var(--border-strong)] bg-white px-4 py-2 text-[13px] font-bold text-[var(--ink-muted)] transition-colors hover:border-[var(--bad-border)] hover:bg-[var(--bad-bg)] hover:text-[var(--bad)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Жаңадан бастау</span>
+            </button>
+            <button
+              id="resume-session-btn"
+              type="button"
+              onClick={onResumeSession}
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[11px] bg-[var(--accent)] px-4.5 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Жалғастыру</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <section
+        aria-label="Тестті баптау"
+        className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.05fr_0.95fr]"
+      >
+        <div>
         <p className="m-0 text-[12px] font-bold tracking-[0.06em] text-[var(--accent)]">
           {activeDeck.shortTitle} · Оқу тренажері
         </p>
@@ -332,5 +403,7 @@ export const SetupView: React.FC<SetupViewProps> = ({
         </div>
       </div>
     </section>
+    </div>
   );
 };
+

@@ -55,6 +55,7 @@ export function buildStandaloneOfflineHtml(
     deckId === 'filosofiya-2026'
       ? 'filosofiya_quiz_2026_mistakes_v1'
       : `quiz_trainer_${deckId}_mistakes_v1`;
+  const sessionKey = `quiz_trainer_${deckId}_active_session_v1`;
 
   const serializedQuestions = safeScriptJson(questions);
   const totalCount = questions.length;
@@ -121,6 +122,10 @@ export function buildStandaloneOfflineHtml(
     .metric-box span { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
     .quick-stats { margin-top: 18px; background: var(--accent-soft); border: 1px solid #dcd7f5; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #413885; flex-wrap: wrap; }
     .quick-stats button { border: 0; background: #fff; color: var(--accent); font-weight: 700; font-size: 12px; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+    .resume-banner { grid-column: 1 / -1; background: var(--surface); border: 1px solid #cfc7f5; border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 10px 28px rgba(84, 72, 168, 0.08); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .resume-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0 2px; }
+    .resume-meta { font-size: 13px; color: var(--ink-muted); margin: 0; font-variant-numeric: tabular-nums; }
+    .resume-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
     .card h2 { font-size: 23px; letter-spacing: -0.03em; margin: 8px 0 6px; }
     .card-sub { font-size: 14px; color: var(--ink-muted); margin: 0 0 22px; line-height: 1.5; }
@@ -234,6 +239,17 @@ export function buildStandaloneOfflineHtml(
     </header>
     <main class="main">
       <section id="view-setup" class="home-grid">
+        <div id="resume-session-banner" class="resume-banner" hidden>
+          <div>
+            <div class="eyebrow">Аяқталмаған тест сақталған</div>
+            <p class="resume-title">${escapeHtml(title)}</p>
+            <p id="resume-session-meta" class="resume-meta"></p>
+          </div>
+          <div class="resume-actions">
+            <button id="discard-session-btn" class="btn btn-outline" style="min-height:42px;padding:8px 16px;font-size:13px;" type="button">Жаңадан бастау</button>
+            <button id="resume-session-btn" class="btn btn-primary" style="min-height:42px;padding:8px 18px;font-size:13px;" type="button">Жалғастыру</button>
+          </div>
+        </div>
         <div class="hero">
           <div class="eyebrow">${escapeHtml(shortTitle)} · Оқу тренажері</div>
           <h1>Біліміңді сынап көр.</h1>
@@ -409,15 +425,47 @@ export function buildStandaloneOfflineHtml(
     const BLOCK_LABELS = ${safeScriptJson(blockLabels)};
     const STORAGE_KEY = ${safeScriptJson(historyKey)};
     const MISTAKES_STORAGE_KEY = ${safeScriptJson(mistakesKey)};
+    const SESSION_STORAGE_KEY = ${safeScriptJson(sessionKey)};
     const $ = id => document.getElementById(id);
     const TIMER_LABELS = { none: 'Таймерсіз', q30: '30 сек / сұрақ', q45: '45 сек / сұрақ', t5: 'Жалпы 5 мин', t10: 'Жалпы 10 мин', t20: 'Жалпы 20 мин' };
-    let state = { pool: [], current: 0, score: 0, answers: [], locked: false, block: 'all', timerMode: 'q30', sessionMode: 'normal', timerId: null, secondsLeft: 0, startedAt: 0, elapsedSec: 0, reviewFilter: 'all' };
+    let state = { pool: [], current: 0, score: 0, answers: [], locked: false, selectedChoiceIndex: null, currentTimedOut: false, block: 'all', timerMode: 'q30', sessionMode: 'normal', timerId: null, secondsLeft: 0, startedAt: 0, elapsedBase: 0, elapsedSec: 0, reviewFilter: 'all' };
     let modalAction = null;
     function getQuestionKey(q) { return q.block + '::' + q.prompt; }
     function loadHistory() { try { const r = localStorage.getItem(STORAGE_KEY); const p = r ? JSON.parse(r) : []; return Array.isArray(p) ? p : []; } catch { return []; } }
     function saveHistory(list) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 60))); } catch {} }
     function loadMistakes() { try { const r = localStorage.getItem(MISTAKES_STORAGE_KEY); const p = r ? JSON.parse(r) : []; return Array.isArray(p) ? p : []; } catch { return []; } }
     function saveMistakes(list) { try { localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(list)); } catch {} }
+    function getElapsedSecNow() { const active = state.startedAt > 0 ? Math.max(0, Math.round((Date.now() - state.startedAt) / 1000)) : 0; return (state.elapsedBase || 0) + active; }
+    function saveActiveSession() {
+      try {
+        if (!state.pool || !state.pool.length || $('view-quiz').hidden) return;
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+          pool: state.pool,
+          current: state.current,
+          score: state.score,
+          answers: state.answers,
+          locked: Boolean(state.locked),
+          selectedChoiceIndex: state.selectedChoiceIndex,
+          currentTimedOut: Boolean(state.currentTimedOut),
+          block: state.block,
+          timerMode: state.timerMode,
+          sessionMode: state.sessionMode,
+          secondsLeft: state.secondsLeft,
+          elapsedBase: getElapsedSecNow()
+        }));
+      } catch {}
+    }
+    function loadActiveSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        if (!p || !Array.isArray(p.pool) || !p.pool.length || !Array.isArray(p.answers)) return null;
+        if (typeof p.current !== 'number' || p.current < 0 || p.current >= p.pool.length) return null;
+        return p;
+      } catch { return null; }
+    }
+    function clearActiveSession() { try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch {} }
     function mergeMistakes(existing, answers) {
       const map = new Map();
       existing.forEach(item => { if (item && item.key) map.set(item.key, item); });
@@ -465,6 +513,15 @@ export function buildStandaloneOfflineHtml(
       const mistakeQs = getMistakeQuestions(loadMistakes());
       $('home-mistakes-bar').hidden = mistakeQs.length === 0;
       $('home-retry-mistakes-btn').textContent = 'Қателерді қайта тапсыру (' + mistakeQs.length + ')';
+      const saved = loadActiveSession();
+      const banner = $('resume-session-banner');
+      if (!saved) { banner.hidden = true; }
+      else {
+        banner.hidden = false;
+        const unit = isOpenQuestion(saved.pool[0]) ? 'білдім' : 'ұпай';
+        const timerTxt = saved.timerMode && saved.timerMode !== 'none' ? ' · Қалған уақыт: ' + formatTime(saved.secondsLeft || 0) : '';
+        $('resume-session-meta').textContent = 'Сұрақ ' + (saved.current + 1) + ' / ' + saved.pool.length + ' · ' + (saved.score || 0) + ' ' + unit + timerTxt;
+      }
     }
     function updateTimerBadge() {
       const b = $('hud-timer');
@@ -477,28 +534,58 @@ export function buildStandaloneOfflineHtml(
       else if (state.secondsLeft <= warnT) { b.classList.add('warn'); b.textContent = formatTime(state.secondsLeft); }
       else { b.textContent = formatTime(state.secondsLeft); }
     }
-    function startQuestionTimerIfNeeded() {
+    function startQuestionTimerIfNeeded(keepExisting) {
       if (!state.timerMode.startsWith('q')) return;
       stopTimer();
-      state.secondsLeft = state.timerMode === 'q30' ? 30 : 45;
+      if (!keepExisting) state.secondsLeft = state.timerMode === 'q30' ? 30 : 45;
       updateTimerBadge();
       state.timerId = setInterval(() => { state.secondsLeft--; updateTimerBadge(); if (state.secondsLeft <= 0) { stopTimer(); handleAnswer(null, true); } }, 1000);
     }
-    function startTotalTimerIfNeeded() {
+    function startTotalTimerIfNeeded(keepExisting) {
       if (!state.timerMode.startsWith('t')) return;
       stopTimer();
-      state.secondsLeft = Number(state.timerMode.slice(1)) * 60;
+      if (!keepExisting) state.secondsLeft = Number(state.timerMode.slice(1)) * 60;
       updateTimerBadge();
       state.timerId = setInterval(() => { state.secondsLeft--; updateTimerBadge(); if (state.secondsLeft <= 0) { stopTimer(); finishQuiz(true); } }, 1000);
     }
     function launchPool(questionsList, block, timerMode, sessionMode) {
       stopTimer();
       const pool = shuffle(questionsList).map(q => ({ ...q, choices: shuffle(q.answers.map((text, idx) => ({ text, correct: idx === 0 }))) }));
-      state = { pool, current: 0, score: 0, answers: [], locked: false, block, timerMode, sessionMode, timerId: null, secondsLeft: 0, startedAt: Date.now(), elapsedSec: 0, reviewFilter: 'all' };
+      const initSec = timerMode === 'q30' ? 30 : timerMode === 'q45' ? 45 : timerMode.startsWith('t') ? Number(timerMode.slice(1)) * 60 : 0;
+      state = { pool, current: 0, score: 0, answers: [], locked: false, selectedChoiceIndex: null, currentTimedOut: false, block, timerMode, sessionMode, timerId: null, secondsLeft: initSec, startedAt: Date.now(), elapsedBase: 0, elapsedSec: 0, reviewFilter: 'all' };
       showView('quiz');
       if (timerMode === 'none') $('hud-timer').hidden = true;
-      else if (timerMode.startsWith('t')) startTotalTimerIfNeeded();
+      else if (timerMode.startsWith('t')) startTotalTimerIfNeeded(false);
       renderQuestion();
+      saveActiveSession();
+    }
+    function resumeSavedSession() {
+      const saved = loadActiveSession();
+      if (!saved) return;
+      stopTimer();
+      const restoredSec = saved.timerMode !== 'none' && !saved.locked && (saved.secondsLeft || 0) <= 0 ? 1 : (saved.secondsLeft || 0);
+      state = {
+        pool: saved.pool,
+        current: saved.current,
+        score: saved.score || 0,
+        answers: saved.answers || [],
+        locked: Boolean(saved.locked),
+        selectedChoiceIndex: typeof saved.selectedChoiceIndex === 'number' ? saved.selectedChoiceIndex : null,
+        currentTimedOut: Boolean(saved.currentTimedOut),
+        block: saved.block || 'all',
+        timerMode: saved.timerMode || 'none',
+        sessionMode: saved.sessionMode === 'mistakes' ? 'mistakes' : 'normal',
+        timerId: null,
+        secondsLeft: restoredSec,
+        startedAt: Date.now(),
+        elapsedBase: saved.elapsedBase || 0,
+        elapsedSec: 0,
+        reviewFilter: 'all'
+      };
+      showView('quiz');
+      if (state.timerMode === 'none') $('hud-timer').hidden = true;
+      else if (state.timerMode.startsWith('t')) startTotalTimerIfNeeded(true);
+      renderQuestion(true);
     }
     function startQuiz() {
       const block = $('block-select').value;
@@ -526,14 +613,18 @@ export function buildStandaloneOfflineHtml(
         const div = document.createElement('div'); div.textContent = text; container.appendChild(div);
       }
     }
-    function renderQuestion() {
+    function renderQuestion(keepRestored) {
       const q = state.pool[state.current];
       const idx = state.current;
       const total = state.pool.length;
-      state.locked = false;
+      if (!keepRestored) {
+        state.locked = false;
+        state.selectedChoiceIndex = null;
+        state.currentTimedOut = false;
+      }
       $('hud-progress').textContent = 'Сұрақ ' + (idx + 1) + ' / ' + total;
       $('hud-score').textContent = state.score + ' ұпай';
-      const pct = Math.round((idx / total) * 100);
+      const pct = Math.round(((idx + (state.locked ? 1 : 0)) / total) * 100);
       $('progress-fill').style.width = pct + '%';
       document.querySelector('.progress-track').setAttribute('aria-valuenow', String(pct));
       $('q-block-tag').textContent = (state.sessionMode === 'mistakes' ? 'Қателермен жұмыс · ' : '') + formatBlockTag(q.block);
@@ -545,15 +636,20 @@ export function buildStandaloneOfflineHtml(
       choicesEl.hidden = openMode;
       $('q-open-wrap').hidden = !openMode;
       $('q-scratchpad').value = '';
-      $('q-scratchpad').disabled = false;
+      $('q-scratchpad').disabled = state.locked;
       $('q-open-answer').hidden = true;
       $('q-open-grade').hidden = true;
-      $('reveal-btn').hidden = !openMode;
+      $('reveal-btn').hidden = !openMode || state.locked;
       if (!openMode) {
         q.choices.forEach((choice, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'choice';
+          if (state.locked) {
+            btn.disabled = true;
+            if (choice.correct) btn.classList.add('correct');
+            else if (i === state.selectedChoiceIndex) btn.classList.add('wrong');
+          }
           const key = document.createElement('span');
           key.className = 'choice-key';
           key.setAttribute('aria-hidden', 'true');
@@ -564,11 +660,35 @@ export function buildStandaloneOfflineHtml(
           btn.addEventListener('click', () => handleAnswer(i, false));
           choicesEl.appendChild(btn);
         });
+      } else if (state.locked) {
+        renderOpenAnswer($('q-open-answer'), q);
+        $('q-open-answer').hidden = false;
       }
-      $('q-feedback').hidden = true;
-      $('next-btn').hidden = true;
-      $('skip-btn').hidden = false;
-      if (state.timerMode.startsWith('q')) startQuestionTimerIfNeeded();
+      if (state.locked) {
+        const fb = $('q-feedback');
+        fb.hidden = false;
+        const chosen = state.selectedChoiceIndex !== null ? q.choices[state.selectedChoiceIndex] : null;
+        const ok = !openMode && Boolean(chosen && chosen.correct);
+        fb.classList.toggle('bad', !ok);
+        fb.textContent = openMode
+          ? (state.currentTimedOut ? '✕ Уақыт аяқталды! Эталон жауап көрсетілді.' : '✕ Өткізілді. Эталон жауап көрсетілді.')
+          : ok
+            ? '✓ Дұрыс! Жарайсың.'
+            : state.currentTimedOut
+              ? '✕ Уақыт аяқталды! Дұрыс жауап жасыл түспен белгіленді.'
+              : state.selectedChoiceIndex === null
+                ? '✕ Өткізілді. Дұрыс жауап жасыл түспен белгіленді.'
+                : '✕ Қате жауап. Дұрыс жауап жасыл түспен белгіленді.';
+        $('skip-btn').hidden = true;
+        $('next-btn').hidden = false;
+        $('next-btn').textContent = state.current === state.pool.length - 1 ? 'Нәтижені көру →' : 'Келесі →';
+        updateTimerBadge();
+      } else {
+        $('q-feedback').hidden = true;
+        $('next-btn').hidden = true;
+        $('skip-btn').hidden = false;
+        if (state.timerMode.startsWith('q')) startQuestionTimerIfNeeded(Boolean(keepRestored));
+      }
     }
     function handleOpenReveal() {
       const q = state.pool[state.current];
@@ -588,11 +708,16 @@ export function buildStandaloneOfflineHtml(
       state.answers.push({ q, selected: draft || (ok ? 'Білдім' : 'Қайталау керек'), timedOut: false, ok });
       state.current++;
       if (state.current >= state.pool.length) finishQuiz(false);
-      else renderQuestion();
+      else {
+        renderQuestion();
+        saveActiveSession();
+      }
     }
     function handleAnswer(choiceIndex, timedOut) {
       if (state.locked) return;
       state.locked = true;
+      state.selectedChoiceIndex = choiceIndex;
+      state.currentTimedOut = Boolean(timedOut);
       if (state.timerMode.startsWith('q')) stopTimer();
       const q = state.pool[state.current];
       if (isOpenQuestion(q)) {
@@ -607,6 +732,7 @@ export function buildStandaloneOfflineHtml(
         $('skip-btn').hidden = true;
         $('next-btn').hidden = false;
         $('next-btn').textContent = state.current === state.pool.length - 1 ? 'Нәтижені көру →' : 'Келесі →';
+        saveActiveSession();
         return;
       }
       const chosen = choiceIndex === null ? null : q.choices[choiceIndex];
@@ -625,11 +751,13 @@ export function buildStandaloneOfflineHtml(
       $('skip-btn').hidden = true;
       $('next-btn').hidden = false;
       $('next-btn').textContent = state.current === state.pool.length - 1 ? 'Нәтижені көру →' : 'Келесі →';
+      saveActiveSession();
     }
-    function nextQuestion() { if (!state.locked) return; state.current++; if (state.current >= state.pool.length) finishQuiz(false); else renderQuestion(); }
+    function nextQuestion() { if (!state.locked) return; state.current++; if (state.current >= state.pool.length) finishQuiz(false); else { renderQuestion(); saveActiveSession(); } }
     function finishQuiz(totalTimedOut) {
       stopTimer();
-      state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+      clearActiveSession();
+      state.elapsedSec = Math.max(1, getElapsedSecNow());
       if (totalTimedOut) { for (let i = state.answers.length; i < state.pool.length; i++) state.answers.push({ q: state.pool[i], selected: null, timedOut: true, ok: false }); }
       const total = state.pool.length;
       const percent = total > 0 ? Math.round((state.score / total) * 100) : 0;
@@ -748,21 +876,25 @@ export function buildStandaloneOfflineHtml(
     function closeConfirmModal() { $('confirm-modal').hidden = true; modalAction = null; }
     $('block-select').addEventListener('change', refreshCountChoices);
     $('start-btn').addEventListener('click', startQuiz);
+    $('resume-session-btn').addEventListener('click', resumeSavedSession);
+    $('discard-session-btn').addEventListener('click', () => { clearActiveSession(); updateHomeSummary(); });
     $('home-retry-mistakes-btn').addEventListener('click', startSavedMistakesQuiz);
     $('skip-btn').addEventListener('click', () => handleAnswer(null, false));
     $('reveal-btn').addEventListener('click', handleOpenReveal);
     $('open-ok-btn').addEventListener('click', () => handleSelfGrade(true));
     $('open-miss-btn').addEventListener('click', () => handleSelfGrade(false));
     $('next-btn').addEventListener('click', nextQuestion);
-    $('quit-btn').addEventListener('click', () => openConfirmModal('Тесттен шығу', 'Ағымдағы ойын нәтижесі сақталмайды. Шығуды растайсыз ба?', () => { stopTimer(); showView('setup'); }));
+    $('quit-btn').addEventListener('click', () => openConfirmModal('Тесттен шығу', 'Ағымдағы ойын нәтижесі сақталмайды. Шығуды растайсыз ба?', () => { stopTimer(); clearActiveSession(); updateHomeSummary(); showView('setup'); }));
     $('retry-btn').addEventListener('click', () => { if (state.sessionMode === 'mistakes') startMistakesQuiz(state.pool.map(item => ({ block: item.block, prompt: item.prompt, answers: item.answers, isCode: item.isCode, sourceId: item.sourceId }))); else startQuiz(); });
     $('retry-mistakes-btn').addEventListener('click', () => { const wrong = state.answers.filter(a => !a.ok).map(a => a.q); startMistakesQuiz(wrong); });
-    $('to-setup-btn').addEventListener('click', () => showView('setup'));
+    $('to-setup-btn').addEventListener('click', () => { updateHomeSummary(); showView('setup'); });
     $('to-stats-btn').addEventListener('click', () => { renderStatsView(); showView('stats'); });
     $('toggle-review-btn').addEventListener('click', () => { const s = $('review-section'); s.hidden = !s.hidden; $('toggle-review-btn').textContent = s.hidden ? 'Жауаптарды қарау' : 'Жауаптарды жасыру'; });
     document.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => { state.reviewFilter = b.dataset.filter; renderReviewList(); }));
-    $('nav-setup').addEventListener('click', () => { if (!$('view-quiz').hidden) openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Баптау бетіне ораласыз ба?', () => { stopTimer(); showView('setup'); }); else showView('setup'); });
-    $('nav-stats').addEventListener('click', () => { if (!$('view-quiz').hidden) openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Статистика бетіне өтесіз бе?', () => { stopTimer(); renderStatsView(); showView('stats'); }); else { renderStatsView(); showView('stats'); } });
+    $('nav-setup').addEventListener('click', () => { if (!$('view-quiz').hidden) openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Баптау бетіне ораласыз ба?', () => { stopTimer(); clearActiveSession(); updateHomeSummary(); showView('setup'); }); else { updateHomeSummary(); showView('setup'); } });
+    $('nav-stats').addEventListener('click', () => { if (!$('view-quiz').hidden) openConfirmModal('Тесттен шығу', 'Ағымдағы ойын аяқталмады. Статистика бетіне өтесіз бе?', () => { stopTimer(); clearActiveSession(); renderStatsView(); showView('stats'); }); else { renderStatsView(); showView('stats'); } });
+    window.addEventListener('pagehide', saveActiveSession);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveActiveSession(); });
     $('quick-stats-btn').addEventListener('click', () => { renderStatsView(); showView('stats'); });
     $('clear-stats-btn').addEventListener('click', () => openConfirmModal('Тарихты тазалау', 'Барлық сақталған тест нәтижелері мен статистика өшіріледі. Жалғастырасыз ба?', () => { saveHistory([]); updateHomeSummary(); renderStatsView(); }));
     $('stats-retry-mistakes-btn').addEventListener('click', startSavedMistakesQuiz);

@@ -4,6 +4,7 @@ import { QUESTIONS } from '../data/questions';
 import {
   buildQuizPool,
   buildQuizPoolFromQuestions,
+  clearActiveQuizSession,
   computeBlockBreakdown,
   computeHistoryStats,
   filterByDeck,
@@ -18,10 +19,13 @@ import {
   getTimerDurationSeconds,
   getTimerSeverity,
   getUniqueBlockIds,
+  loadActiveQuizSession,
   mergeMistakes,
+  parseSavedQuizSession,
   resolveValidCountChoice,
+  saveActiveQuizSession,
 } from './quizLogic';
-import type { AnsweredItem, HistoryEntry } from '../types/quiz';
+import type { ActiveQuizSession, AnsweredItem, HistoryEntry } from '../types/quiz';
 
 test('question bank preserves all 397 questions across 3 blocks without tag artifacts', () => {
   assert.equal(QUESTIONS.length, 397);
@@ -194,3 +198,48 @@ test('getUniqueBlockIds, getBlockLabel, and filterByDeck isolate decks cleanly',
   assert.equal(filterByDeck(entries, 'filosofiya-2026').length, 1);
   assert.equal(filterByDeck(entries, 'madeniettanu').length, 1);
 });
+
+test('parseSavedQuizSession validates active quiz drafts and rejects corrupt payloads safely', () => {
+  const pool = buildQuizPool(QUESTIONS, '1', '10', () => 0.33);
+  const valid: ActiveQuizSession = {
+    deckId: 'filosofiya-2026',
+    block: '1',
+    timerMode: 'q30',
+    sessionMode: 'normal',
+    pool,
+    currentIndex: 3,
+    score: 2,
+    answers: [
+      { question: pool[0], selected: pool[0].answers[0], timedOut: false, ok: true },
+      { question: pool[1], selected: pool[1].answers[1], timedOut: false, ok: false },
+      { question: pool[2], selected: pool[2].answers[0], timedOut: false, ok: true },
+    ],
+    locked: true,
+    selectedChoiceIndex: 0,
+    currentTimedOut: false,
+    secondsLeft: 19,
+    elapsedSecBeforeSave: 42,
+    savedAt: '2026-12-06T20:00:00.000Z',
+  };
+
+  const parsed = parseSavedQuizSession(JSON.stringify(valid));
+  assert.ok(parsed);
+  assert.equal(parsed.deckId, 'filosofiya-2026');
+  assert.equal(parsed.currentIndex, 3);
+  assert.equal(parsed.score, 2);
+  assert.equal(parsed.answers.length, 3);
+  assert.equal(parsed.locked, true);
+  assert.equal(parsed.secondsLeft, 19);
+  assert.equal(parsed.pool[0].choices.length, pool[0].choices.length);
+
+  assert.equal(parseSavedQuizSession(null), null);
+  assert.equal(parseSavedQuizSession('{bad-json'), null);
+  assert.equal(parseSavedQuizSession(JSON.stringify({ ...valid, currentIndex: 99 })), null);
+  assert.equal(parseSavedQuizSession(JSON.stringify({ ...valid, pool: [] })), null);
+
+  // Storage helpers must never throw even when window/localStorage is unavailable
+  assert.doesNotThrow(() => saveActiveQuizSession(valid));
+  assert.equal(loadActiveQuizSession(), null);
+  assert.doesNotThrow(() => clearActiveQuizSession());
+});
+

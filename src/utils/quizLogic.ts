@@ -1,5 +1,6 @@
 import type {
   ActiveQuestion,
+  ActiveQuizSession,
   AnsweredItem,
   BlockBreakdownItem,
   BlockFilter,
@@ -18,6 +19,7 @@ export const STORAGE_KEY = 'filosofiya_quiz_2026_history_v1';
 export const MISTAKES_STORAGE_KEY = 'filosofiya_quiz_2026_mistakes_v1';
 export const CUSTOM_DECKS_STORAGE_KEY = 'quiz_trainer_custom_decks_v1';
 export const ACTIVE_DECK_STORAGE_KEY = 'quiz_trainer_active_deck_v1';
+export const ACTIVE_SESSION_STORAGE_KEY = 'quiz_trainer_active_session_v1';
 export const LEGACY_DECK_ID = 'filosofiya-2026';
 
 export const TIMER_LABELS: Record<TimerMode, string> = {
@@ -384,4 +386,74 @@ export function saveActiveDeckId(id: string): void {
     // Ignore storage quota or private browsing errors
   }
 }
+
+export function parseSavedQuizSession(raw: string | null): ActiveQuizSession | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<ActiveQuizSession> | null;
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (typeof parsed.deckId !== 'string' || !parsed.deckId) return null;
+    if (!Array.isArray(parsed.pool) || parsed.pool.length === 0) return null;
+    if (!Array.isArray(parsed.answers)) return null;
+    if (typeof parsed.currentIndex !== 'number' || !Number.isInteger(parsed.currentIndex)) return null;
+    if (parsed.currentIndex < 0 || parsed.currentIndex >= parsed.pool.length) return null;
+    if (typeof parsed.score !== 'number' || parsed.score < 0) return null;
+    if (typeof parsed.timerMode !== 'string') return null;
+
+    const firstQ = parsed.pool[0];
+    if (!firstQ || typeof firstQ.prompt !== 'string' || !Array.isArray(firstQ.choices)) return null;
+
+    return {
+      deckId: parsed.deckId,
+      block: typeof parsed.block === 'string' ? parsed.block : 'all',
+      timerMode: parsed.timerMode as TimerMode,
+      sessionMode: parsed.sessionMode === 'mistakes' ? 'mistakes' : 'normal',
+      pool: parsed.pool,
+      currentIndex: parsed.currentIndex,
+      score: parsed.score,
+      answers: parsed.answers,
+      locked: Boolean(parsed.locked),
+      selectedChoiceIndex:
+        typeof parsed.selectedChoiceIndex === 'number' ? parsed.selectedChoiceIndex : null,
+      currentTimedOut: Boolean(parsed.currentTimedOut),
+      secondsLeft:
+        typeof parsed.secondsLeft === 'number' && Number.isFinite(parsed.secondsLeft)
+          ? Math.max(0, Math.floor(parsed.secondsLeft))
+          : 0,
+      elapsedSecBeforeSave:
+        typeof parsed.elapsedSecBeforeSave === 'number' && Number.isFinite(parsed.elapsedSecBeforeSave)
+          ? Math.max(0, Math.floor(parsed.elapsedSecBeforeSave))
+          : 0,
+      savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function loadActiveQuizSession(): ActiveQuizSession | null {
+  try {
+    const raw = window.localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+    return parseSavedQuizSession(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function saveActiveQuizSession(session: ActiveQuizSession): void {
+  try {
+    window.localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify(session));
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
+export function clearActiveQuizSession(): void {
+  try {
+    window.localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
 

@@ -16,6 +16,10 @@ test('standalone offline HTML contains all 397 questions with zero external depe
   assert.ok(html.includes('Қателермен жұмыс'));
   assert.ok(html.includes('Қателерді қайта тапсыру'));
   assert.ok(html.includes('filosofiya_quiz_2026_mistakes_v1'));
+  assert.ok(html.includes('resume-session-banner'));
+  assert.ok(html.includes('Жалғастыру'));
+  assert.ok(html.includes('Жаңадан бастау'));
+  assert.ok(html.includes('quiz_trainer_filosofiya-2026_active_session_v1'));
 });
 
 test('standalone offline HTML builds cleanly for Madeniettanu (225 questions, 15 tests) and round-trips through importer', () => {

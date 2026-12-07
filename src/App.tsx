@@ -9,6 +9,7 @@ import { StatsView } from './components/StatsView';
 import { StudyView } from './components/StudyView';
 import type {
   ActiveQuestion,
+  ActiveQuizSession,
   AnsweredItem,
   AppView,
   BlockFilter,
@@ -25,6 +26,7 @@ import { parseQuizFileContent, readSmartQuizFileText } from './utils/quizImporte
 import {
   buildQuizPool,
   buildQuizPoolFromQuestions,
+  clearActiveQuizSession,
   computeBlockBreakdown,
   filterByDeck,
   getAvailableCountOptions,
@@ -34,12 +36,14 @@ import {
   getUniqueBlockIds,
   isOpenEndedQuestion,
   loadActiveDeckId,
+  loadActiveQuizSession,
   loadCustomDecks,
   loadHistory,
   loadMistakes,
   mergeMistakes,
   resolveValidCountChoice,
   saveActiveDeckId,
+  saveActiveQuizSession,
   saveCustomDecks,
   saveHistory,
   saveMistakes,
@@ -88,14 +92,19 @@ export default function App() {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [totalTimedOut, setTotalTimedOut] = useState(false);
   const [activeSessionMode, setActiveSessionMode] = useState<QuizSessionMode>('normal');
+  const [savedSession, setSavedSession] = useState<ActiveQuizSession | null>(() => loadActiveQuizSession());
 
   const [pendingModal, setPendingModal] = useState<PendingModal>(null);
 
   const startedAtRef = useRef<number>(0);
+  const elapsedBaseRef = useRef<number>(0);
+  const secondsLeftRef = useRef<number>(0);
   const activeBlockRef = useRef<BlockFilter>('all');
   const activeTimerRef = useRef<TimerMode>('q30');
   const activeSessionModeRef = useRef<QuizSessionMode>('normal');
   const activeDeckIdRef = useRef<string>(activeDeck.id);
+
+  secondsLeftRef.current = secondsLeft;
 
   // Keep page <title> synced with the active subject deck
   useEffect(() => {
@@ -179,6 +188,58 @@ export default function App() {
     [activeDeck.questions]
   );
 
+  const getElapsedSecondsNow = useCallback(() => {
+    const activeSec =
+      startedAtRef.current > 0 ? Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)) : 0;
+    return elapsedBaseRef.current + activeSec;
+  }, []);
+
+  const persistSessionSnapshot = useCallback(
+    (overrides: {
+      deckId?: string;
+      block?: BlockFilter;
+      timerMode?: TimerMode;
+      sessionMode?: QuizSessionMode;
+      pool?: ActiveQuestion[];
+      currentIndex?: number;
+      score?: number;
+      answers?: AnsweredItem[];
+      locked?: boolean;
+      selectedChoiceIndex?: number | null;
+      currentTimedOut?: boolean;
+      secondsLeft?: number;
+      elapsedSecBeforeSave?: number;
+    }) => {
+      const nextPool = overrides.pool ?? pool;
+      if (nextPool.length === 0) return;
+      const snapshot: ActiveQuizSession = {
+        deckId: overrides.deckId ?? activeDeckIdRef.current,
+        block: overrides.block ?? activeBlockRef.current,
+        timerMode: overrides.timerMode ?? activeTimerRef.current,
+        sessionMode: overrides.sessionMode ?? activeSessionModeRef.current,
+        pool: nextPool,
+        currentIndex: overrides.currentIndex ?? currentIndex,
+        score: overrides.score ?? score,
+        answers: overrides.answers ?? answers,
+        locked: overrides.locked ?? locked,
+        selectedChoiceIndex:
+          overrides.selectedChoiceIndex !== undefined ? overrides.selectedChoiceIndex : selectedChoiceIndex,
+        currentTimedOut: overrides.currentTimedOut ?? currentTimedOut,
+        secondsLeft: overrides.secondsLeft ?? secondsLeftRef.current,
+        elapsedSecBeforeSave: overrides.elapsedSecBeforeSave ?? getElapsedSecondsNow(),
+        savedAt: new Date().toISOString(),
+      };
+      saveActiveQuizSession(snapshot);
+      setSavedSession(snapshot);
+    },
+    [pool, currentIndex, score, answers, locked, selectedChoiceIndex, currentTimedOut, getElapsedSecondsNow]
+  );
+
+  const clearSavedSessionState = useCallback(() => {
+    clearActiveQuizSession();
+    setSavedSession(null);
+  }, []);
+
   const finalizeQuiz = useCallback(
     (
       finalAnswers: AnsweredItem[],
@@ -186,7 +247,7 @@ export default function App() {
       didTotalTimeout: boolean,
       currentPool: ActiveQuestion[]
     ) => {
-      const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
+      const durationSec = Math.max(1, getElapsedSecondsNow());
       let completedAnswers = finalAnswers;
 
       if (didTotalTimeout && finalAnswers.length < currentPool.length) {
@@ -234,13 +295,14 @@ export default function App() {
         saveMistakes(next);
         return next;
       });
+      clearSavedSessionState();
       setAnswers(completedAnswers);
       setElapsedSec(durationSec);
       setTotalTimedOut(didTotalTimeout);
       setView('end');
       window.scrollTo(0, 0);
     },
-    []
+    [clearSavedSessionState, getElapsedSecondsNow]
   );
 
   const launchPool = useCallback(
@@ -251,11 +313,14 @@ export default function App() {
       mode: QuizSessionMode,
       deckId: string
     ) => {
+      const initialSec = getTimerDurationSeconds(timer);
       activeBlockRef.current = block;
       activeTimerRef.current = timer;
       activeSessionModeRef.current = mode;
       activeDeckIdRef.current = deckId;
+      elapsedBaseRef.current = 0;
       startedAtRef.current = Date.now();
+      secondsLeftRef.current = initialSec;
 
       setActiveSessionMode(mode);
       setPool(newPool);
@@ -266,12 +331,64 @@ export default function App() {
       setSelectedChoiceIndex(null);
       setCurrentTimedOut(false);
       setTotalTimedOut(false);
-      setSecondsLeft(getTimerDurationSeconds(timer));
+      setSecondsLeft(initialSec);
+      persistSessionSnapshot({
+        deckId,
+        block,
+        timerMode: timer,
+        sessionMode: mode,
+        pool: newPool,
+        currentIndex: 0,
+        score: 0,
+        answers: [],
+        locked: false,
+        selectedChoiceIndex: null,
+        currentTimedOut: false,
+        secondsLeft: initialSec,
+        elapsedSecBeforeSave: 0,
+      });
       setView('quiz');
       window.scrollTo(0, 0);
     },
-    []
+    [persistSessionSnapshot]
   );
+
+  const resumeSavedSession = useCallback(() => {
+    const targetSession = savedSession ?? loadActiveQuizSession();
+    if (!targetSession || targetSession.pool.length === 0) return;
+
+    const matchingDeck = allDecks.find((d) => d.id === targetSession.deckId);
+    if (matchingDeck) {
+      setActiveDeckId(matchingDeck.id);
+      saveActiveDeckId(matchingDeck.id);
+    }
+
+    const restoredSeconds =
+      targetSession.timerMode !== 'none' && !targetSession.locked && targetSession.secondsLeft <= 0
+        ? 1
+        : targetSession.secondsLeft;
+
+    activeBlockRef.current = targetSession.block;
+    activeTimerRef.current = targetSession.timerMode;
+    activeSessionModeRef.current = targetSession.sessionMode;
+    activeDeckIdRef.current = targetSession.deckId;
+    elapsedBaseRef.current = targetSession.elapsedSecBeforeSave || 0;
+    startedAtRef.current = Date.now();
+    secondsLeftRef.current = restoredSeconds;
+
+    setActiveSessionMode(targetSession.sessionMode);
+    setPool(targetSession.pool);
+    setCurrentIndex(targetSession.currentIndex);
+    setScore(targetSession.score);
+    setAnswers(targetSession.answers);
+    setLocked(targetSession.locked);
+    setSelectedChoiceIndex(targetSession.selectedChoiceIndex);
+    setCurrentTimedOut(targetSession.currentTimedOut);
+    setTotalTimedOut(false);
+    setSecondsLeft(restoredSeconds);
+    setView('quiz');
+    window.scrollTo(0, 0);
+  }, [savedSession, allDecks]);
 
   const startQuiz = useCallback(() => {
     const newPool = buildQuizPool(activeDeck.questions, selectedBlock, selectedCount);
@@ -309,24 +426,34 @@ export default function App() {
       const q = pool[currentIndex];
       const chosen = choiceIdx !== null ? q.choices[choiceIdx] : null;
       const ok = Boolean(chosen && chosen.correct);
-
-      setLocked(true);
-      setSelectedChoiceIndex(choiceIdx);
-      setCurrentTimedOut(timedOutFlag);
-      if (ok) {
-        setScore((s) => s + 1);
-      }
-      setAnswers((prev) => [
-        ...prev,
+      const nextScore = ok ? score + 1 : score;
+      const nextAnswers: AnsweredItem[] = [
+        ...answers,
         {
           question: q,
           selected: chosen ? chosen.text : null,
           timedOut: timedOutFlag,
           ok,
         },
-      ]);
+      ];
+
+      setLocked(true);
+      setSelectedChoiceIndex(choiceIdx);
+      setCurrentTimedOut(timedOutFlag);
+      if (ok) {
+        setScore(nextScore);
+      }
+      setAnswers(nextAnswers);
+      persistSessionSnapshot({
+        score: nextScore,
+        answers: nextAnswers,
+        locked: true,
+        selectedChoiceIndex: choiceIdx,
+        currentTimedOut: timedOutFlag,
+        secondsLeft: secondsLeftRef.current,
+      });
     },
-    [locked, pool, currentIndex]
+    [locked, pool, currentIndex, score, answers, persistSessionSnapshot]
   );
 
   const submitSelfGrade = useCallback(
@@ -351,17 +478,30 @@ export default function App() {
       if (nextIdx >= pool.length) {
         finalizeQuiz(nextAnswers, nextScore, false, pool);
       } else {
+        const nextSeconds = activeTimerRef.current.startsWith('q')
+          ? getTimerDurationSeconds(activeTimerRef.current)
+          : secondsLeftRef.current;
+        secondsLeftRef.current = nextSeconds;
         setAnswers(nextAnswers);
         setCurrentIndex(nextIdx);
         setLocked(false);
         setSelectedChoiceIndex(null);
         setCurrentTimedOut(false);
         if (activeTimerRef.current.startsWith('q')) {
-          setSecondsLeft(getTimerDurationSeconds(activeTimerRef.current));
+          setSecondsLeft(nextSeconds);
         }
+        persistSessionSnapshot({
+          currentIndex: nextIdx,
+          score: nextScore,
+          answers: nextAnswers,
+          locked: false,
+          selectedChoiceIndex: null,
+          currentTimedOut: false,
+          secondsLeft: nextSeconds,
+        });
       }
     },
-    [locked, pool, currentIndex, score, answers, finalizeQuiz]
+    [locked, pool, currentIndex, score, answers, finalizeQuiz, persistSessionSnapshot]
   );
 
   const handleNext = useCallback(() => {
@@ -370,15 +510,45 @@ export default function App() {
     if (nextIdx >= pool.length) {
       finalizeQuiz(answers, score, false, pool);
     } else {
+      const nextSeconds = activeTimerRef.current.startsWith('q')
+        ? getTimerDurationSeconds(activeTimerRef.current)
+        : secondsLeftRef.current;
+      secondsLeftRef.current = nextSeconds;
       setCurrentIndex(nextIdx);
       setLocked(false);
       setSelectedChoiceIndex(null);
       setCurrentTimedOut(false);
       if (activeTimerRef.current.startsWith('q')) {
-        setSecondsLeft(getTimerDurationSeconds(activeTimerRef.current));
+        setSecondsLeft(nextSeconds);
       }
+      persistSessionSnapshot({
+        currentIndex: nextIdx,
+        locked: false,
+        selectedChoiceIndex: null,
+        currentTimedOut: false,
+        secondsLeft: nextSeconds,
+      });
     }
-  }, [locked, currentIndex, pool, answers, score, finalizeQuiz]);
+  }, [locked, currentIndex, pool, answers, score, finalizeQuiz, persistSessionSnapshot]);
+
+  // Flush exact timer countdown on tab close / reload / hide during active quiz
+  useEffect(() => {
+    if (view !== 'quiz' || pool.length === 0) return;
+    const flushProgress = () => {
+      persistSessionSnapshot({ secondsLeft: secondsLeftRef.current });
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushProgress();
+      }
+    };
+    window.addEventListener('pagehide', flushProgress);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', flushProgress);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [view, pool.length, persistSessionSnapshot]);
 
   // Countdown timer loop
   useEffect(() => {
@@ -457,9 +627,11 @@ export default function App() {
   const handleConfirmModal = useCallback(() => {
     if (!pendingModal) return;
     if (pendingModal.kind === 'quit-to-setup') {
+      clearSavedSessionState();
       setView('setup');
       window.scrollTo(0, 0);
     } else if (pendingModal.kind === 'quit-to-stats') {
+      clearSavedSessionState();
       setView('stats');
       window.scrollTo(0, 0);
     } else if (pendingModal.kind === 'clear-history') {
@@ -476,6 +648,9 @@ export default function App() {
       });
     } else if (pendingModal.kind === 'delete-deck') {
       const targetId = pendingModal.deckId;
+      if (savedSession?.deckId === targetId) {
+        clearSavedSessionState();
+      }
       setCustomDecks((prev) => {
         const next = prev.filter((d) => d.id !== targetId);
         saveCustomDecks(next);
@@ -488,7 +663,7 @@ export default function App() {
       setImportNotice(null);
     }
     setPendingModal(null);
-  }, [pendingModal, activeDeck.id]);
+  }, [pendingModal, activeDeck.id, savedSession, clearSavedSessionState]);
 
   const modalContent = useMemo(() => {
     if (!pendingModal) return null;
@@ -546,6 +721,10 @@ export default function App() {
             history={deckHistory}
             mistakeCount={savedMistakeCount}
             importNotice={importNotice}
+            savedSession={savedSession}
+            savedSessionDeckTitle={
+              savedSession ? (allDecks.find((d) => d.id === savedSession.deckId)?.title ?? savedSession.deckId) : null
+            }
             onSelectDeck={handleSelectDeck}
             onImportDeckFile={handleImportDeckFile}
             onRequestDeleteCustomDeck={(deckId) => setPendingModal({ kind: 'delete-deck', deckId })}
@@ -553,6 +732,8 @@ export default function App() {
             onChangeCount={setSelectedCount}
             onChangeTimer={setSelectedTimer}
             onStartQuiz={startQuiz}
+            onResumeSession={resumeSavedSession}
+            onDiscardSavedSession={clearSavedSessionState}
             onRetrySavedMistakes={startSavedMistakesQuiz}
             onOpenStats={() => {
               setView('stats');

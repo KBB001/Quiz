@@ -95,3 +95,21 @@ export interface CountOptionState {
   label: string;
   disabled: boolean;
 }
+
+export interface ActiveQuizSession {
+  deckId: string;
+  block: BlockFilter;
+  timerMode: TimerMode;
+  sessionMode: QuizSessionMode;
+  pool: ActiveQuestion[];
+  currentIndex: number;
+  score: number;
+  answers: AnsweredItem[];
+  locked: boolean;
+  selectedChoiceIndex: number | null;
+  currentTimedOut: boolean;
+  secondsLeft: number;
+  elapsedSecBeforeSave: number;
+  savedAt: string;
+}
+
